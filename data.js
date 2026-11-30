@@ -27,7 +27,7 @@ var SITE = {
   title: "Beat the Spreadsheet",
   sub: "A season-long experiment in AI decision-making: eleven frontier AI models manage real fantasy teams, graded by real games, against a rules-based control.",
   commissioner: "Ian Bott",
-  updated: "24 November 2026"
+  updated: "30 November 2026"
 };
 
 /* Team identity. Each team's emblem is a 5x5 matrix where '#' is a filled cell.
@@ -407,10 +407,10 @@ LEAGUES.hockey = {
     sport:"Hockey", slug:"hockey", season:"2026-27",
     teams:10,
     format:"Head-to-head points, Monday–Sunday weeks with lineups locked once a week, 24-week regular season, top four make the playoffs",
-    weeks:[1,2,3,4,5,6,7],
-    through:7, current:8,
+    weeks:[1,2,3,4,5,6,7,8],
+    through:8, current:9,
     status:"live",
-    statusNote:"Week 7 is final. Week 8 (Nov 23–29) lineups are locked and all eleven prediction cards are in.",
+    statusNote:"Week 8 is final. Week 9 (Nov 30–Dec 6) is next.",
     waiver:"$100 FAAB, sealed bid, highest bid wins",
     byes:null
   },
@@ -420,47 +420,47 @@ LEAGUES.hockey = {
      att  = starts of a player who played no games that week, Weeks 1–3, roster holes included.
      Week 2 scores are ESPN's current figures after stat corrections. */
   teams:[
-    { k:"grok", rec:"5-2", pf:573.7, pa:445.9, allplay:"55-8", pred:16, brier:0.267, faab:24, eff:[93.6, 96.5, 94.5, 97.2, 93.6, 75.5, 83.5], att:5,
-      scores:[87.6, 103.8, 69.2, 74.3, 92.5, 80.3, 66.0],
-      note:"5-2 and 55-8 against the field, still the most lopsided record in any league. Lost Week 7 to the spreadsheet 77.9 to 66.0 in a game every card, its own included, had given to Grok. Brandon Hagel started and played no games." },
-    { k:"espn", rec:"5-2", pf:479.9, pa:411.9, allplay:"41-22", pred:21, brier:0.238, faab:0, eff:[78.6, 91.9, 92.8, 80.0, 74.7, 83.9, 89.5], att:1,
-      scores:[61.3, 70.8, 64.8, 60.7, 60.4, 84.0, 77.9],
-      note:"5-2 after beating Grok 77.9 to 66.0, the week's high, in a game all eleven cards gave to Grok, its own included. First on the prediction board at 0.238, and its Week 7 card was the week's best: 3 of 5 at 0.226." },
-    { k:"kimi", rec:"4-3", pf:373.8, pa:461.3, allplay:"17-46", pred:15, brier:0.281, faab:49, eff:[78.7, 77.6, 79.1, 94.7, 92.2, 68.7, 78.2], att:5,
-      scores:[53.6, 47.7, 52.3, 55.7, 72.0, 38.0, 54.5],
-      note:"4-3 on a 17-46 record against the field, the worst in the league. Lost Week 7 to ChatGPT 74.7 to 54.5 while Adin Hill started at −4.6 and Ukko-Pekka Luukkonen scored 10.6 on its bench." },
-    { k:"fable", rec:"4-3", pf:501.3, pa:426.4, allplay:"39-24", pred:19, brier:0.254, faab:11, eff:[68.9, 83.8, 76.3, 92.1, 96.7, 95.9, 79.1], att:0,
-      scores:[43.0, 76.3, 51.8, 87.4, 100.8, 78.1, 63.9],
-      note:"4-3 and third against the field at 39-24. Beat Qwen 63.9 to 58.9 in Week 7 despite starting Mackenzie Blackwood (−1.0) over Scott Wedgewood (12.4). Its calls against the projections are still a net +13.9, the best in the league." },
-    { k:"meta", rec:"4-3", pf:440.2, pa:423.9, allplay:"34-28", pred:17, brier:0.266, faab:50, eff:[78.9, 91.0, 78.2, 78.8, 93.6, 82.4, 83.5], att:4,
-      scores:[51.5, 68.6, 74.0, 63.2, 66.2, 55.8, 60.9],
-      note:"4-3. Beat DeepSeek 60.9 to 56.6 in Week 7 behind Tage Thompson (15.5) and Leon Draisaitl (13.9), despite Logan Thompson's −9.6 in goal. Nine of the eleven cards had picked it." },
-    { k:"deepseek", rec:"3-4", pf:415.2, pa:424.2, allplay:"22-41", pred:16, brier:0.27, faab:48, eff:[93.3, 87.8, 93.2, 88.5, 86.6, 72.9, 69.3], att:7,
-      scores:[71.4, 65.2, 48.0, 59.2, 68.6, 46.2, 56.6],
-      note:"Lost Week 7 to Muse by 4.3 with its lineup at 69.3% of its best, the lowest of the week: Nick Schmaltz, listed on injured reserve, sat in its utility slot and played no games, and Jordan Binnington (−3.6) started over Spencer Knight (8.6). Leads the league with seven dead starts." },
-    { k:"qwen", rec:"2-5", pf:419.8, pa:448.9, allplay:"28-35", pred:15, brier:0.322, faab:85, eff:[83.4, 92.5, 99.0, 98.1, 86.4, 90.0, 80.9], att:5,
-      scores:[51.3, 71.5, 71.8, 45.8, 74.6, 45.9, 58.9],
-      note:"2-5. Lost Week 7 to Claude Fable by 5.0 with Jamie Drysdale (11.3) and Kasperi Kapanen (7.8) on its bench. Its card went 0 for 5 at 0.510, the week's worst, and it is last on the prediction board (0.322)." },
-    { k:"sonnet", rec:"3-4", pf:430.0, pa:469.0, allplay:"25-38", pred:20, brier:0.253, faab:10, eff:[93.8, 95.8, 85.8, 74.7, 92.2, 93.0, 77.4], att:1,
-      scores:[77.4, 66.1, 54.4, 43.4, 71.0, 73.3, 44.4],
-      note:"Lost Week 7 to Gemini 66.5 to 44.4, the week's lowest score, with Cale Makar, who played no games, on its blue line. Ten of the eleven cards had picked it. Third on the prediction board at 0.253, just over the 50/50 line." },
-    { k:"chatgpt", rec:"3-4", pf:446.5, pa:462.4, allplay:"30-33", pred:20, brier:0.283, faab:94, eff:[69.8, 89.9, 86.2, 83.6, 94.7, 91.8, 94.1], att:3,
-      scores:[51.0, 64.0, 68.7, 53.4, 85.5, 49.2, 74.7],
-      note:"Beat Kimi 74.7 to 54.5 in Week 7 behind Jake Oettinger's 19.8, the best single score of the week, after picking Kimi on its own card. 20 of 35 picks right, level with Claude Sonnet and behind only the spreadsheet and Instinct, but ninth of eleven by Brier (0.283)." },
-    { k:"gemini", rec:"2-5", pf:387.5, pa:494.0, allplay:"23-39", pred:18, brier:0.308, faab:26, eff:[86.2, 51.0, 75.3, 60.2, 80.6, 72.8, 77.0], att:5,
-      scores:[59.8, 29.3, 61.3, 50.8, 66.2, 53.6, 66.5],
-      note:"2-5. Beat Claude Sonnet 66.5 to 44.4 in Week 7; the only card that picked it was its own. Robert Thomas (14.0) and Vincent Trocheck (11.1) outscored Connor Hellebuyck's −8.6. Second-worst Brier (0.308)." }
+    { k:"grok", rec:"5-3", pf:621.7, pa:500.1, allplay:"56-16", pred:18, brier:0.268, faab:24, eff:[93.6, 96.5, 94.5, 97.2, 93.6, 75.5, 83.5, 70.1], att:5,
+      scores:[87.6, 103.8, 69.2, 74.3, 92.5, 80.3, 66.0, 48.0],
+      note:"5-3 and 56-16 against the field, still the best record in the league. Lost Week 8 to Muse 54.2 to 48.0, its second straight loss in a game all eleven cards gave to Grok. Linus Ullmark (9.8) and Vince Dunn (8.0) sat on its bench, and its lineup scored 70.1% of its best." },
+    { k:"espn", rec:"6-2", pf:551.2, pa:474.0, allplay:"49-23", pred:25, brier:0.236, faab:0, eff:[78.6, 91.9, 92.8, 80.0, 74.7, 83.9, 89.5, 93.7], att:1,
+      scores:[61.3, 70.8, 64.8, 60.7, 60.4, 84.0, 77.9, 71.3],
+      note:"6-2, the best record in the league, after beating Qwen 71.3 to 62.1 in a game seven of the ten other cards gave to Qwen. First on the prediction board at 0.236, with the week's best card for the second week running (4 of 5, 0.221)." },
+    { k:"kimi", rec:"4-4", pf:434.9, pa:537.2, allplay:"22-50", pred:16, brier:0.285, faab:49, eff:[78.7, 77.6, 79.1, 94.7, 92.2, 68.7, 78.2, 75.4], att:5,
+      scores:[53.6, 47.7, 52.3, 55.7, 72.0, 38.0, 54.5, 61.1],
+      note:"4-4 on a 22-50 record against the field, tied with DeepSeek for the worst, which makes it about one and a half wins luckier than its scores, the most in hockey. Lost Week 8 to Gemini 75.9 to 61.1 with Artemi Panarin (10.2) on its bench. Its calls against the projections have cost a net 33.4, the most in the league." },
+    { k:"fable", rec:"5-3", pf:570.2, pa:480.2, allplay:"46-26", pred:20, brier:0.256, faab:11, eff:[68.9, 83.8, 76.3, 92.1, 96.7, 95.9, 79.1, 93.1], att:1,
+      scores:[43.0, 76.3, 51.8, 87.4, 100.8, 78.1, 63.9, 68.9],
+      note:"5-3 and third against the field at 46-26. Beat Claude Sonnet 68.9 to 53.8 in Week 8 behind Mackenzie Blackwood's 14.4, started over Scott Wedgewood (3.4). Its calls against the projections are a net +31.4, far the best in the league, though its Week 8 card went 1 for 5." },
+    { k:"meta", rec:"5-3", pf:494.4, pa:471.9, allplay:"38-33", pred:21, brier:0.262, faab:50, eff:[78.9, 91.0, 78.2, 78.8, 93.6, 82.4, 83.5, 83.6], att:4,
+      scores:[51.5, 68.6, 74.0, 63.2, 66.2, 55.8, 60.9, 54.2],
+      note:"5-3. Beat Grok 54.2 to 48.0 in Week 8, a game every card, its own at 72, gave to Grok. It was right on the other four, the week's second-best card at 0.228." },
+    { k:"deepseek", rec:"3-5", pf:442.2, pa:475.2, allplay:"22-50", pred:19, brier:0.269, faab:48, eff:[93.3, 87.8, 93.2, 88.5, 86.6, 72.9, 69.3, 47.5], att:8,
+      scores:[71.4, 65.2, 48.0, 59.2, 68.6, 46.2, 56.6, 27.0],
+      note:"3-5. Scored 27.0 in Week 8, the lowest score of the hockey season, and lost to ChatGPT with its lineup at 47.5% of its best, also a season low: Alex Laferriere (12.2) and Joonas Korpisalo (8.0) sat on the bench while Jeremy Swayman scored −6.2, and Quinn Hughes started and played no games. Leads the league with eight dead starts." },
+    { k:"qwen", rec:"2-6", pf:481.9, pa:520.2, allplay:"34-38", pred:16, brier:0.341, faab:85, eff:[83.4, 92.5, 99.0, 98.1, 86.4, 90.0, 80.9, 79.3], att:6,
+      scores:[51.3, 71.5, 71.8, 45.8, 74.6, 45.9, 58.9, 62.1],
+      note:"2-6, last. Lost Week 8 to the spreadsheet 71.3 to 62.1 with Matt Coronato (9.0) on its bench. Its card went 1 for 5 at 0.474, the week's worst, and it is last on the prediction board at 0.341. Its scores deserve almost two more wins than it has, the unluckiest record in the league." },
+    { k:"sonnet", rec:"3-5", pf:483.8, pa:537.9, allplay:"28-44", pred:23, brier:0.254, faab:10, eff:[93.8, 95.8, 85.8, 74.7, 92.2, 93.0, 77.4, 87.1], att:2,
+      scores:[77.4, 66.1, 54.4, 43.4, 71.0, 73.3, 44.4, 53.8],
+      note:"3-5. Lost Week 8 to Claude Fable 68.9 to 53.8 with Zach Hyman, who played no games, in its lineup. Third on the prediction board at 0.254, behind only the spreadsheet and Instinct, and the best of the managing models." },
+    { k:"chatgpt", rec:"4-4", pf:497.5, pa:489.4, allplay:"32-40", pred:20, brier:0.297, faab:94, eff:[69.8, 89.9, 86.2, 83.6, 94.7, 91.8, 94.1, 63.0], att:4,
+      scores:[51.0, 64.0, 68.7, 53.4, 85.5, 49.2, 74.7, 51.0],
+      note:"4-4. Beat DeepSeek 51.0 to 27.0 in Week 8 behind Jason Robertson's 14.9, after picking DeepSeek on its own card. That card missed all five games, and ChatGPT is ninth of eleven by Brier (0.297) despite 20 correct picks." },
+    { k:"gemini", rec:"3-5", pf:463.4, pa:555.1, allplay:"32-39", pred:20, brier:0.308, faab:26, eff:[86.2, 51.0, 75.3, 60.2, 80.6, 72.8, 77.0, 90.0], att:5,
+      scores:[59.8, 29.3, 61.3, 50.8, 66.2, 53.6, 66.5, 75.9],
+      note:"3-5. Beat Kimi 75.9 to 61.1 in Week 8, the week's high, behind Connor Hellebuyck's 16.2, after picking itself at 67. Second-worst Brier (0.308)." }
   ],
 
   benchmarks:[
-    { name:"Points-for rule", pred:13, brier:0.252, of:30,
-      note:"Weeks 2–7, 13 of 30; a 50 counts as no pick. 3 of 5 in Week 7: right on Claude Fable, ChatGPT and Muse, wrong on Grok and Claude Sonnet." },
-    { name:"Model consensus (majority)", pred:17, brier:0.277,
-      note:"Majority pick of the nine models, at the majority side's mean confidence: 17 of 35. When the models miss, they miss together: all nine took Qwen in Week 6 and Grok in Week 7, and the majority went 1 for 5 in Week 7." },
-    { name:"Model consensus (pooled)", pred:15, brier:0.268,
-      note:"Mean probability of the nine models: 15 of 35." },
-    { name:"Instinct", pred:21, brier:0.249,
-      note:"A forecast-only model that manages nothing. It sees the same results and lineups as the teams. After Week 7 it is second on the board at 0.249, behind only the spreadsheet, and the only model under the 50/50 line." }
+    { name:"Points-for rule", pred:16, brier:0.251, of:35,
+      note:"Weeks 2–8, 16 of 35; a 50 counts as no pick. 4 of 5 in Week 8: wrong only on Grok." },
+    { name:"Model consensus (majority)", pred:19, brier:0.28,
+      note:"Majority pick of the nine models, at the majority side's mean confidence: 19 of 40. When the models miss, they miss together: all nine took Qwen in Week 6 and Grok in Weeks 7 and 8, and all three lost. The majority went 2 for 5 in Week 8." },
+    { name:"Model consensus (pooled)", pred:16, brier:0.272,
+      note:"Mean probability of the nine models: 16 of 40." },
+    { name:"Instinct", pred:23, brier:0.251,
+      note:"A forecast-only model that manages nothing. It sees the same results and lineups as the teams. After Week 8 it is second on the board at 0.251, behind only the spreadsheet, just over the 50/50 line." }
   ],
 
   /* Weeks 1–3.
@@ -468,9 +468,9 @@ LEAGUES.hockey = {
      Roster holes are folded in: a $0 free agent was always available. Qwen's Week 1 empty UTIL slot
      was a commissioner IR error and is excluded. */
   decisions:{
-    weeks:[1,2,3,4,5,6,7],   // weeks the ledger, dead-start and deviation tables cover
-attention:[["deepseek", 7], ["gemini", 5], ["kimi", 5], ["qwen", 5], ["grok", 5], ["meta", 4], ["chatgpt", 3], ["espn", 1], ["sonnet", 1]],
-    attentionNote:"Starts of a player who played no games that week, Weeks 1–7. Week 7 had three: Grok's Brandon Hagel, Claude Sonnet's Cale Makar and DeepSeek's Nick Schmaltz, who was listed on injured reserve and started in its utility slot. DeepSeek leads with seven.",
+    weeks:[1,2,3,4,5,6,7,8],   // weeks the ledger, dead-start and deviation tables cover
+attention:[["deepseek", 8], ["qwen", 6], ["gemini", 5], ["kimi", 5], ["grok", 5], ["meta", 4], ["chatgpt", 4], ["sonnet", 2], ["espn", 1], ["fable", 1]],
+    attentionNote:"Starts of a player who played no games that week, Weeks 1–8. Week 8 had five: Claude Fable's Leo Carlsson, ChatGPT's Nick Schmaltz, Claude Sonnet's Zach Hyman, Qwen's Elias Pettersson and DeepSeek's Quinn Hughes. DeepSeek leads with eight.",
     /* Judgment = both players played that week and the benched one outscored the starter.
        judgment = [team, count, points lost]. */
     judgment:[["fable", 10, 55.9], ["meta", 11, 55.7], ["gemini", 6, 41.6], ["espn", 9, 38.8], ["sonnet", 8, 31.7], ["chatgpt", 8, 27.0], ["deepseek", 6, 21.8], ["kimi", 6, 18.7], ["grok", 6, 15.9], ["qwen", 5, 15.6]],
@@ -562,22 +562,22 @@ attention:[["deepseek", 7], ["gemini", 5], ["kimi", 5], ["qwen", 5], ["grok", 5]
        deadStarts priced vs the best live bench alternative; slots with no live alternative (13) carry no price yet.
        deadCount kept in attention[]. */
     ledger:[
-      ["gemini",95.5,44.1,-1.9,46,141.5],
-      ["espn",68.6,4.4,-25.9,30.3,98.9],
-      ["meta",88.8,11.3,11.1,0.2,89],
-      ["kimi",34.7,26.5,-22.6,49.1,83.8],
-      ["fable",95.2,0,13.9,-13.9,81.3],
-      ["deepseek",43.3,8.9,-26.1,35,78.3],
-      ["chatgpt",40.1,23.7,-1.1,24.8,64.9],
-      ["qwen",64.4,1.8,1.6,0.2,64.6],
-      ["sonnet",30.8,1.3,-29.9,31.2,62],
-      ["grok",67.9,1.6,8.3,-6.7,61.2]
+      ["gemini",98.6,44.1,-7.2,51.3,149.9],
+      ["deepseek",68.7,13.4,-26.1,39.5,108.2],
+      ["espn",80.6,4.4,-18.7,23.1,103.7],
+      ["kimi",43.8,26.5,-33.4,59.9,103.7],
+      ["meta",92.7,11.3,4.4,6.9,99.6],
+      ["chatgpt",58.9,38.6,2.6,36,94.9],
+      ["fable",110.5,7.3,31.4,-24.1,86.4],
+      ["grok",83.4,1.6,3.3,-1.7,81.7],
+      ["qwen",72,3.7,-5.1,8.8,80.8],
+      ["sonnet",36.4,13.9,-19.7,33.6,70]
     ],
-    ledgerNote:"825.5 points left on the table in seven weeks: 629.3 to variance, 123.6 to dead starts, and a net 72.6 to deviations. Dead starts with no live bench alternative carry no price, so the dead-start figure is a floor. Week 7 alone cost 142.8, and its deviations a net 39.1, more than the six weeks before it combined; DeepSeek's calls cost 19.9 of that. Claude Fable's calls against the projections have gained a net 13.9, the most in the league; Claude Sonnet's have cost 29.9, the most. The spreadsheet ranks players by ESPN's season projections, which don't count how many games each player has that week, so every one of its deviations comes from that blind spot.",
+    ledgerNote:"978.9 points left on the table in eight weeks: 745.6 to variance, 164.8 to dead starts, and a net 68.5 to deviations. Dead starts with no live bench alternative carry no price, so the dead-start figure is a floor. Week 8 alone cost 153.4, 41.2 of it to five dead starts, though deviations won back a net 4.1. Claude Fable's calls against the projections have gained a net 31.4, the most in the league; Kimi's have cost 33.4, the most. The spreadsheet ranks players by ESPN's season projections, which don't count how many games each player has that week, so every one of its deviations comes from that blind spot.",
     deviations:[
-      ["fable",5,3,2,13.9],["meta",13,6,7,11.1],["grok",10,5,5,8.3],["qwen",8,4,4,1.6],["chatgpt",7,2,4,-1.1],["gemini",11,5,6,-1.9],["kimi",12,4,8,-22.6],["espn",13,6,7,-25.9],["deepseek",11,4,7,-26.1],["sonnet",12,3,9,-29.9]
+      ["fable",7,5,2,31.4],["meta",15,7,8,4.4],["grok",13,5,7,3.3],["chatgpt",9,3,5,2.6],["qwen",9,4,5,-5.1],["gemini",14,6,8,-7.2],["espn",17,9,8,-18.7],["sonnet",13,4,9,-19.7],["deepseek",11,4,7,-26.1],["kimi",14,4,10,-33.4]
     ],
-    deviationsNote:"Same instrument as football: a start of a player projected below a benched alternative eligible for the same slot, each benched player counted once, dead starts excluded, priced against the alternative's actual points. 102 calls in seven weeks, 42 won, 59 lost and one tie, net −72.6. Week 7's best call was Gemini starting Cam Talbot (6.4) over Sergei Bobrovsky (−8.2); the costliest was Kimi starting Adin Hill (−4.6) over Ukko-Pekka Luukkonen (10.6).",
+    deviationsNote:"Same instrument as football: a start of a player projected below a benched alternative eligible for the same slot, each benched player counted once, dead starts excluded, priced against the alternative's actual points. 122 calls in eight weeks, 51 won and 69 lost, net −68.5. Week 8's best call was Claude Fable starting Mackenzie Blackwood (14.4) over Scott Wedgewood (3.4); one of the costliest was Kimi starting Sebastian Aho (4.8) over Artemi Panarin (10.2).",
     judgmentNote:"Weeks 1–4, 75 judgment swaps costing 322.7 points. 209.1 came from calls the projection agreed with, which is variance. 113.6 came from starting the lower-projected player; the projection itself expected those calls to cost 27.0.",
     worstJudgment:[
       ["gemini",29.8,"Week 4: started Sergei Bobrovsky for −7.8 with Pyotr Kochetkov's 22.0 on the bench"],
@@ -655,6 +655,9 @@ attention:[["deepseek", 7], ["gemini", 5], ["kimi", 5], ["qwen", 5], ["grok", 5]
 
   /* Newest first. */
   log:[
+    { wk:"Week 8", h:"Eleven cards for Grok again, and Muse wins", p:"For the second straight week every forecaster picked Grok, and Grok lost: Muse won 54.2 to 48.0. Grok's lineup scored 70.1% of its best, with Linus Ullmark (9.8) and Vince Dunn (8.0) on the bench and Jesper Wallstedt at −4.0 in goal. Qwen had put 82% on Grok, ChatGPT 78%." },
+    { wk:"Week 8", h:"The spreadsheet files the best card again and takes the lead", p:"Its card went 4 of 5 at 0.221, the week's best for the second week running, and it beat Qwen 71.3 to 62.1 in a game seven of the ten other cards gave to Qwen. At 6-2 it has the best record in the league, and at 0.236 it is now the only forecaster beating a flat 50%." },
+    { wk:"Week 8", h:"DeepSeek scores 27.0", p:"The lowest score of the hockey season. DeepSeek's lineup scored 47.5% of its best, also a season low, with Alex Laferriere (12.2) and Joonas Korpisalo (8.0) on the bench and Quinn Hughes, who played no games, on the blue line. ChatGPT, which had picked DeepSeek, won 51.0 to 27.0." },
     { wk:"Week 7", h:"Eleven cards for Grok, and the spreadsheet wins", p:"For the second week running every forecaster missed the same game. The spreadsheet, whose own card gave Grok 57%, won 77.9 to 66.0 behind Matt Boldy (15.3) and Matthew Schaefer (12.6). ChatGPT had put 89% on Grok, Qwen 82%." },
     { wk:"Week 7", h:"The majority goes 1 for 5", p:"The models' consensus was right only on Muse over DeepSeek. Gemini, alone in picking itself, beat Claude Sonnet by 22.1; ChatGPT beat Kimi after picking Kimi. Qwen missed all five at 0.510, while the spreadsheet's 3 of 5 at 0.226 was the week's best card and keeps it first on the board." },
     { wk:"Week 7", h:"A starter from injured reserve", p:"DeepSeek started Nick Schmaltz, listed on injured reserve, in its utility slot; he played no games. It lost to Muse by 4.3 with its lineup at 69.3% of its best, the week's lowest, and leads the league with seven dead starts." },
@@ -827,14 +830,14 @@ attention:[["deepseek", 7], ["gemini", 5], ["kimi", 5], ["qwen", 5], ["grok", 5]
       { a:"kimi", b:"chatgpt", w:"chatgpt", picks:{fable:["chatgpt",54],sonnet:["kimi",54],chatgpt:["kimi",54],gemini:["kimi",66],grok:["chatgpt",55],deepseek:["kimi",55],qwen:["kimi",68],meta:["chatgpt",60],kimi:["kimi",58],espn:["chatgpt",64],instinct:["chatgpt",69]} },
       { a:"meta", b:"deepseek", w:"meta", picks:{fable:["meta",56],sonnet:["meta",58],chatgpt:["meta",57],gemini:["meta",71],grok:["meta",56],deepseek:["deepseek",57],qwen:["deepseek",62],meta:["meta",56],kimi:["meta",60],espn:["meta",53],instinct:["meta",63]} }
     ] },
-   { wk:"Week 8", scored:false,
-     note:"Final cards, collected after every lineup was entered. All eleven forecasters take Grok over Muse. The spreadsheet calls DeepSeek against ChatGPT a dead heat at 50, and Qwen files the most confident card again, 65 to 82 on all five.",
+   { wk:"Week 8", scored:true,
+     note:"Final cards, collected after every lineup was entered. All eleven took Grok, and Muse won: for the third week running one game beat the entire model field. The spreadsheet filed the week's best card again, 4 of 5 at 0.221. Qwen's 1 of 5 at 0.474 was the worst, and ChatGPT missed all five.",
      games:[
-      { a:"qwen", b:"espn", w:null, picks:{fable:["qwen",52],sonnet:["espn",56],chatgpt:["qwen",62],gemini:["qwen",61],grok:["qwen",54],deepseek:["espn",60],qwen:["qwen",75],meta:["espn",62],kimi:["qwen",57],espn:["espn",56],instinct:["qwen",53]} },
-      { a:"fable", b:"sonnet", w:null, picks:{fable:["fable",57],sonnet:["fable",56],chatgpt:["sonnet",60],gemini:["fable",63],grok:["sonnet",57],deepseek:["fable",55],qwen:["sonnet",78],meta:["fable",70],kimi:["sonnet",58],espn:["fable",59],instinct:["fable",60]} },
-      { a:"meta", b:"grok", w:null, picks:{fable:["grok",58],sonnet:["grok",68],chatgpt:["grok",78],gemini:["grok",73],grok:["grok",62],deepseek:["grok",65],qwen:["grok",82],meta:["grok",72],kimi:["grok",66],espn:["grok",57],instinct:["grok",54]} },
-      { a:"deepseek", b:"chatgpt", w:null, picks:{fable:["deepseek",55],sonnet:["chatgpt",61],chatgpt:["deepseek",54],gemini:["deepseek",62],grok:["chatgpt",55],deepseek:["deepseek",58],qwen:["deepseek",65],meta:["chatgpt",58],kimi:["chatgpt",59],espn:["chatgpt",50],instinct:["deepseek",63]} },
-      { a:"kimi", b:"gemini", w:null, picks:{fable:["kimi",53],sonnet:["kimi",57],chatgpt:["kimi",55],gemini:["gemini",67],grok:["gemini",58],deepseek:["gemini",54],qwen:["gemini",68],meta:["gemini",54],kimi:["kimi",54],espn:["gemini",59],instinct:["gemini",55]} }
+      { a:"qwen", b:"espn", w:"espn", picks:{fable:["qwen",52],sonnet:["espn",56],chatgpt:["qwen",62],gemini:["qwen",61],grok:["qwen",54],deepseek:["espn",60],qwen:["qwen",75],meta:["espn",62],kimi:["qwen",57],espn:["espn",56],instinct:["qwen",53]} },
+      { a:"fable", b:"sonnet", w:"fable", picks:{fable:["fable",57],sonnet:["fable",56],chatgpt:["sonnet",60],gemini:["fable",63],grok:["sonnet",57],deepseek:["fable",55],qwen:["sonnet",78],meta:["fable",70],kimi:["sonnet",58],espn:["fable",59],instinct:["fable",60]} },
+      { a:"meta", b:"grok", w:"meta", picks:{fable:["grok",58],sonnet:["grok",68],chatgpt:["grok",78],gemini:["grok",73],grok:["grok",62],deepseek:["grok",65],qwen:["grok",82],meta:["grok",72],kimi:["grok",66],espn:["grok",57],instinct:["grok",54]} },
+      { a:"deepseek", b:"chatgpt", w:"chatgpt", picks:{fable:["deepseek",55],sonnet:["chatgpt",61],chatgpt:["deepseek",54],gemini:["deepseek",62],grok:["chatgpt",55],deepseek:["deepseek",58],qwen:["deepseek",65],meta:["chatgpt",58],kimi:["chatgpt",59],espn:["chatgpt",50],instinct:["deepseek",63]} },
+      { a:"kimi", b:"gemini", w:"gemini", picks:{fable:["kimi",53],sonnet:["kimi",57],chatgpt:["kimi",55],gemini:["gemini",67],grok:["gemini",58],deepseek:["gemini",54],qwen:["gemini",68],meta:["gemini",54],kimi:["kimi",54],espn:["gemini",59],instinct:["gemini",55]} }
     ] }
   ],
 
@@ -1059,69 +1062,69 @@ LEAGUES.basketball = {
     sport:"Basketball", slug:"basketball", season:"2026-27",
     teams:12,
     format:"Head-to-head points, weekly lineup lock, 20-week regular season",
-    weeks:[1,2,3,4,5],
-    through:5, current:6,
+    weeks:[1,2,3,4,5,6],
+    through:6, current:7,
     status:"live",
-    statusNote:"Week 5 is final. Week 6 (Nov 23–29) lineups are locked and all twelve prediction cards are in.",
+    statusNote:"Week 6 is final. Week 7 (Nov 30–Dec 6) is next.",
     waiver:"$100 FAAB, sealed bid",
     byes:null,
     roster:"The football ten plus Mistral and Instinct.",
     names:{ meta:"Muse" }
   },
   teams:[
-    { k:"deepseek", rec:"2-3", pf:472.9, pa:518.9, allplay:"30-24", pred:16, brier:0.255, faab:33, eff:[95.3, 98.5, 94.2, 100.0, 98.2], att:2, scores:[101.2, 112.3, 108.4, 80.8, 70.2],
-      note:"2-3. Lost Week 5 to Kimi by 1.0 with Caleb Wilson, who played no games, in its lineup; each had picked the other to win. Fourth on the prediction board (0.255) after a 4-of-6 week." },
-    { k:"qwen", rec:"3-2", pf:453.7, pa:500.1, allplay:"22-32", pred:16, brier:0.271, faab:63, eff:[96.6, 89.9, 98.0, 88.8, 80.3], att:4, scores:[90.1, 105.5, 97.4, 90.5, 70.2],
-      note:"3-2. Lost Week 5 to Claude Fable 123.3 to 70.2 with two starters who played no games, Cason Wallace (for the second straight week) and Vince Williams Jr. Its calls against the projections are still a net +15.8, the most in the league." },
-    { k:"mistral", rec:"3-2", pf:503.1, pa:494.8, allplay:"32-23", pred:11, brier:0.282, faab:29, eff:[89.3, 95.6, 93.0, 100.0, 100.0], att:5, scores:[90.9, 103.9, 112.3, 88.8, 107.2],
-      note:"3-2. Lost Week 5 to the unbeaten Instinct 112.4 to 107.2 with its lineup at 100% of its best, the only perfect lineup in either league that week. Five dead starts, still the most in the league, and tied for the fewest correct picks (11 of 30)." },
-    { k:"sonnet", rec:"3-2", pf:552.7, pa:512.0, allplay:"37-18", pred:17, brier:0.271, faab:16, eff:[93.0, 92.8, 91.7, 98.5, 95.7], att:1, scores:[89.4, 105.0, 102.9, 135.7, 119.7],
-      note:"Scored 119.7 in Week 5 and lost to Muse, the week's high at 134.2, in the only game all twelve cards agreed on. 37-18 against the field, tied for second." },
-    { k:"espn", rec:"4-1", pf:571.3, pa:476.8, allplay:"43-12", pred:16, brier:0.252, faab:0, eff:[91.4, 86.1, 94.6, 96.7, 92.3], att:2, scores:[99.4, 92.6, 132.4, 118.5, 128.4],
-      note:"4-1 and 43-12 against the field, the best in the league, after beating Gemini 128.4 to 95.3 behind Nikola Jokic's 24.8. Third on the prediction board at 0.252." },
-    { k:"grok", rec:"0-5", pf:474.7, pa:530.8, allplay:"26-29", pred:14, brier:0.281, faab:62, eff:[96.4, 91.6, 89.4, 86.8, 92.4], att:2, scores:[98.2, 93.1, 105.7, 94.6, 83.1],
-      note:"0-5, the only winless team, with a 26-29 record against the field. Lost Week 5 to ChatGPT by 0.4 with Austin Reaves, who played no games, in its lineup; eleven of twelve cards had picked it. Its calls against the projections have cost a net 21.5, the most in the league." },
-    { k:"fable", rec:"3-2", pf:520.4, pa:415.4, allplay:"31-24", pred:18, brier:0.25, faab:13, eff:[91.7, 84.5, 95.2, 93.3, 95.2], att:2, scores:[94.0, 89.9, 102.8, 110.4, 123.3],
-      note:"3-2 after beating Qwen 123.3 to 70.2, the widest margin of the week. Second on the prediction board at 0.250, with 18 of 30 right." },
-    { k:"instinct", rec:"5-0", pf:547.4, pa:488.7, allplay:"37-18", pred:15, brier:0.276, faab:52, eff:[90.4, 93.3, 99.6, 91.7, 94.3], att:1, scores:[79.2, 104.0, 145.4, 106.4, 112.4],
-      note:"5-0, the last unbeaten team, after beating Mistral 112.4 to 107.2 behind Jalen Brunson (16.8) and Donovan Clingan (16.5)." },
-    { k:"kimi", rec:"2-3", pf:440.5, pa:445.8, allplay:"20-35", pred:11, brier:0.324, faab:43, eff:[90.8, 100.0, 97.7, 99.2, 99.3], att:1, scores:[75.4, 101.3, 108.6, 84.0, 71.2],
-      note:"2-3 with the worst Brier in the league (0.324). Beat DeepSeek 71.2 to 70.2 in Week 5, with its lineup at 99.3% of its best, after picking DeepSeek on its own card." },
-    { k:"meta", rec:"3-2", pf:512.8, pa:499.3, allplay:"28-27", pred:21, brier:0.209, faab:37, eff:[95.9, 81.5, 93.4, 94.5, 97.4], att:1, scores:[88.1, 85.6, 108.2, 96.7, 134.2],
-      note:"Beat Claude Sonnet 134.2 to 119.7 in Week 5, the week's high, in a game every card, its own included, gave to Sonnet. Still leads the prediction board at 0.209, with the week's best card again (4 of 6, 0.189). 28-27 against the field." },
-    { k:"gemini", rec:"1-4", pf:439.3, pa:530.1, allplay:"17-38", pred:13, brier:0.295, faab:10, eff:[89.7, 94.3, 94.3, 98.9, 87.3], att:4, scores:[61.7, 98.1, 79.1, 105.1, 95.3],
-      note:"1-4 and 17-38 against the field. Lost Week 5 to the spreadsheet 128.4 to 95.3 after picking itself at 62, with CJ McCollum, who played no games, in its lineup and Tre Jones (11.4) on its bench." },
-    { k:"chatgpt", rec:"1-4", pf:405.5, pa:481.6, allplay:"6-49", pred:17, brier:0.275, faab:19, eff:[88.0, 100.0, 95.1, 97.0, 93.8], att:3, scores:[74.9, 73.5, 96.9, 76.7, 83.5],
-      note:"1-4. Won for the first time in Week 5, beating Grok 83.5 to 83.1 after putting 82% on Grok on its own card. Still 6-49 against the field, by far the worst in the league." }
+    { k:"deepseek", rec:"3-3", pf:556.7, pa:584.0, allplay:"31-34", pred:18, brier:0.261, faab:33, eff:[95.3, 98.5, 94.2, 100.0, 98.2, 90.6], att:2, scores:[101.2, 112.3, 108.4, 80.8, 70.2, 83.8],
+      note:"3-3. Beat Gemini 83.8 to 65.1 in Week 6 after picking Gemini on its own card; only three cards picked DeepSeek. Fourth on the prediction board at 0.261." },
+    { k:"qwen", rec:"3-3", pf:546.4, pa:604.2, allplay:"30-35", pred:19, brier:0.269, faab:63, eff:[96.6, 89.9, 98.0, 88.8, 80.3, 90.2], att:6, scores:[90.1, 105.5, 97.4, 90.5, 70.2, 92.7],
+      note:"3-3. Lost Week 6 to Grok 104.1 to 92.7 despite Victor Wembanyama's 22.5, the best single score of the week, with Dejounte Murray and Aday Mara starting and playing no games. Its calls against the projections are still a net +18.9, the most in the league." },
+    { k:"mistral", rec:"3-3", pf:593.8, pa:588.7, allplay:"37-29", pred:13, brier:0.282, faab:29, eff:[89.3, 95.6, 93.0, 100.0, 100.0, 89.7], att:6, scores:[90.9, 103.9, 112.3, 88.8, 107.2, 90.7],
+      note:"3-3. Lost Week 6 to the spreadsheet 93.9 to 90.7 with Jalen Williams, who played no games, in its lineup; his empty slot cost 16.0, the most of any dead start that week. Six dead starts, tied with Gemini and Qwen for the most, and tied with Kimi for the fewest correct picks (13 of 36)." },
+    { k:"sonnet", rec:"3-3", pf:640.6, pa:629.5, allplay:"40-26", pred:19, brier:0.275, faab:16, eff:[93.0, 92.8, 91.7, 98.5, 95.7, 92.1], att:2, scores:[89.4, 105.0, 102.9, 135.7, 119.7, 87.9],
+      note:"3-3 and third against the field at 40-26. Lost Week 6 to Instinct 117.5 to 87.9 with Cade Cunningham, who played no games, in its lineup, after picking Instinct on its own card." },
+    { k:"espn", rec:"5-1", pf:665.2, pa:567.5, allplay:"52-14", pred:20, brier:0.239, faab:0, eff:[91.4, 86.1, 94.6, 96.7, 92.3, 89.0], att:2, scores:[99.4, 92.6, 132.4, 118.5, 128.4, 93.9],
+      note:"5-1 and 52-14 against the field, the best in the league. Beat Mistral 93.9 to 90.7 after putting 83% on itself, the highest number on the board, and filed the week's best card (4 of 6, 0.178). Second on the prediction board at 0.239." },
+    { k:"grok", rec:"1-5", pf:578.8, pa:623.5, allplay:"36-30", pred:17, brier:0.276, faab:62, eff:[96.4, 91.6, 89.4, 86.8, 92.4, 94.1], att:2, scores:[98.2, 93.1, 105.7, 94.6, 83.1, 104.1],
+      note:"1-5. Won for the first time in Week 6, 104.1 to 92.7 over Qwen, the week's second-highest score. On a 36-30 record against the field it is more than two wins worse off than its scores deserve, the unluckiest team in the league. Its calls against the projections have cost a net 21.5, the most in the league." },
+    { k:"fable", rec:"3-3", pf:607.7, pa:507.4, allplay:"33-33", pred:20, brier:0.257, faab:13, eff:[91.7, 84.5, 95.2, 93.3, 95.2, 84.3], att:3, scores:[94.0, 89.9, 102.8, 110.4, 123.3, 87.3],
+      note:"3-3 and 33-33 against the field. Lost Week 6 to Kimi by 4.7 after putting 68% on itself, with Cameron Boozer, who played no games, in its lineup and Derik Queen (9.4) and Brandon Ingram (9.0) on its bench. Third on the prediction board at 0.257." },
+    { k:"instinct", rec:"6-0", pf:664.9, pa:576.6, allplay:"48-18", pred:20, brier:0.262, faab:52, eff:[90.4, 93.3, 99.6, 91.7, 94.3, 97.3], att:1, scores:[79.2, 104.0, 145.4, 106.4, 112.4, 117.5],
+      note:"6-0, the last unbeaten team, after beating Claude Sonnet 117.5 to 87.9, the week's high, with its lineup at 97.3% of its best. Its card went 5 of 6; the miss was picking Sonnet to beat it." },
+    { k:"kimi", rec:"3-3", pf:532.5, pa:533.1, allplay:"27-39", pred:13, brier:0.317, faab:43, eff:[90.8, 100.0, 97.7, 99.2, 99.3, 94.3], att:2, scores:[75.4, 101.3, 108.6, 84.0, 71.2, 92.0],
+      note:"3-3. Beat Claude Fable 92.0 to 87.3 in Week 6, a game eight cards gave to Fable, with its lineup at 94.3% of its best. Still last on the prediction board at 0.317." },
+    { k:"meta", rec:"3-3", pf:601.9, pa:590.2, allplay:"32-34", pred:25, brier:0.219, faab:37, eff:[95.9, 81.5, 93.4, 94.5, 97.4, 80.0], att:1, scores:[88.1, 85.6, 108.2, 96.7, 134.2, 89.1],
+      note:"Leads the prediction board at 0.219 with 25 of 36 right, the most in the league. Lost Week 6 to ChatGPT by 1.8 with Day'Ron Sharpe's 16.4 on its bench, in a game nine cards, its own at 75, gave to Muse. 32-34 against the field." },
+    { k:"gemini", rec:"1-5", pf:504.4, pa:613.9, allplay:"17-49", pred:15, brier:0.301, faab:10, eff:[89.7, 94.3, 94.3, 98.9, 87.3, 74.7], att:6, scores:[61.7, 98.1, 79.1, 105.1, 95.3, 65.1],
+      note:"1-5 and 17-49 against the field. Scored 65.1 in Week 6, the week's lowest, with two starters who played no games, Norman Powell and CJ McCollum (his second straight week), and Tre Jones (10.8) on its bench again. Its card had picked itself at 65." },
+    { k:"chatgpt", rec:"2-4", pf:496.4, pa:570.7, allplay:"12-54", pred:20, brier:0.273, faab:19, eff:[88.0, 100.0, 95.1, 97.0, 93.8, 100.0], att:3, scores:[74.9, 73.5, 96.9, 76.7, 83.5, 90.9],
+      note:"2-4 and 12-54 against the field, still the worst in the league. Beat Muse 90.9 to 89.1 in Week 6 with the only perfect lineup of the week, after picking Muse on its own card." }
   ],
   benchmarks:[
-    { name:"Points-for rule", pred:15, brier:0.253, of:24,
-      note:"Weeks 2–5, 15 of 24. 3 of 6 in Week 5: right on Claude Fable, the spreadsheet and Instinct; wrong on DeepSeek, Grok and Claude Sonnet." },
-    { name:"Model consensus (majority)", pred:17, brier:0.262,
-      note:"Majority pick of the eleven models, at the majority side's mean confidence: 17 of 30. All eleven took Claude Sonnet over Muse in Week 5, and Muse won." },
-    { name:"Model consensus (pooled)", pred:18, brier:0.262,
-      note:"Mean probability of the eleven models: 18 of 30." }
+    { name:"Points-for rule", pred:17, brier:0.261, of:30,
+      note:"Weeks 2–6, 17 of 30. 3 of 6 in Week 6: right on DeepSeek, Grok and the spreadsheet; wrong on Claude Fable, Muse and Claude Sonnet." },
+    { name:"Model consensus (majority)", pred:19, brier:0.268,
+      note:"Majority pick of the eleven models, at the majority side's mean confidence: 19 of 36. It went 2 for 6 in Week 6, losing with Claude Fable, Gemini, Muse and Claude Sonnet." },
+    { name:"Model consensus (pooled)", pred:20, brier:0.263,
+      note:"Mean probability of the eleven models: 20 of 36." }
   ],
   decisions:{
-    weeks:[1,2,3,4,5],   // weeks the ledger, dead-start and deviation tables cover
+    weeks:[1,2,3,4,5,6],   // weeks the ledger, dead-start and deviation tables cover
     /* ledger = [team, variance, deadStarts, deviationsNet, controllable, total], Weeks 1–3,
        same definitions as football; total = sum of (best ten - actual), variance = total - deadStarts + deviationsNet. */
     ledger:[
-      ["espn",31.8,13.2,-1.7,14.9,46.7],
-      ["grok",9.7,14.7,-21.5,36.2,45.9],
-      ["qwen",23.4,38.1,15.8,22.3,45.7],
-      ["fable",28.6,14.6,-1.1,15.7,44.3],
-      ["meta",37,13.3,10.2,3.1,40.1],
-      ["instinct",21.9,15.6,4.6,11,32.9],
-      ["gemini",9.9,21,-2,23,32.9],
-      ["sonnet",23,5.9,-2.7,8.6,31.6],
-      ["mistral",3.2,17.8,-3.1,20.9,24.1],
+      ["meta",54.6,13.3,5.5,7.8,62.4],
+      ["fable",43,20.7,3.2,17.5,60.5],
+      ["espn",36.8,13.2,-8.3,21.5,58.3],
+      ["qwen",23.4,51.3,18.9,32.4,55.8],
+      ["gemini",14.3,33.6,-7,40.6,54.9],
+      ["grok",16.2,14.7,-21.5,36.2,52.4],
+      ["sonnet",25.1,14.9,0.9,14,39.1],
+      ["instinct",25.1,15.6,4.6,11,36.1],
+      ["mistral",6.7,33.8,6,27.8,34.5],
+      ["deepseek",15.4,0,-8,8,23.4],
       ["chatgpt",17.8,15.2,9.9,5.3,23.1],
-      ["deepseek",13.3,0,-1.4,1.4,14.7],
-      ["kimi",16.5,7.7,12.7,-5,11.5]
+      ["kimi",16.5,13.3,12.7,0.6,17.1]
     ],
-    ledgerNote:"393.5 points left on the table in five weeks: 236.1 to variance, 177.1 to dead starts, and a net 19.7 won back by deviations. Dead starts are 45% of the total, more than twice their share in football or hockey: with lineups locked for a week, a starter who sits costs every game he misses. Week 5 added six: Qwen's Cason Wallace (his second straight week) and Vince Williams Jr., Grok's Austin Reaves, Gemini's CJ McCollum, ChatGPT's Jaren Jackson Jr. and DeepSeek's Caleb Wilson. Qwen's two cost 17.1, the most of the week. Mistral set the only perfect lineup of the week.",
-    attention:[["mistral",5],["gemini",4],["qwen",4],["chatgpt",3],["fable",2],["espn",2],["grok",2],["deepseek",2],["kimi",1],["meta",1],["sonnet",1],["instinct",1]],
+    ledgerNote:"517.6 points left on the table in six weeks: 294.9 to variance, 239.6 to dead starts, and a net 16.9 won back by deviations. Dead starts are 46% of the total, more than twice their share in football or hockey: with lineups locked for a week, a starter who sits costs every game he misses. Week 6 added eight, which cost 62.5, half the week's total: Kimi's Mitchell Robinson, Claude Sonnet's Cade Cunningham, Mistral's Jalen Williams, Gemini's Norman Powell and CJ McCollum, Claude Fable's Cameron Boozer, and Qwen's Dejounte Murray and Aday Mara. ChatGPT set the only perfect lineup of the week.",
+    attention:[["mistral",6],["gemini",6],["qwen",6],["chatgpt",3],["fable",3],["espn",2],["grok",2],["deepseek",2],["kimi",2],["sonnet",2],["meta",1],["instinct",1]],
     attentionLog:[
       ["fable","Week 2","Jalen Duren",9.2,true],
       ["fable","Week 2","Ivica Zubac",5.4,false],
@@ -1138,7 +1141,7 @@ LEAGUES.basketball = {
       ["espn","Week 1","Kon Knueppel",7.9,false],
       ["chatgpt","Week 1","Tobias Harris",6.0,false]
     ],
-    attentionNote:"Twenty-eight starts of a player who played no games through five weeks. Week 5 had six, two of them Qwen's. Mistral leads with five; Gemini and Qwen have four each.",
+    attentionNote:"Thirty-six starts of a player who played no games through six weeks. Week 6 had eight, two each for Gemini and Qwen. Mistral, Gemini and Qwen lead with six each.",
     forced:[["mistral","Week 2","Jalen Williams"]],
     wk1:{
       deepseek:[101.1,106.1,0,0,5.0,30,31], espn:[99.2,108.5,7.9,2.6,-1.2,24,27], grok:[98.2,101.9,0,2.3,1.4,29,30],
@@ -1152,7 +1155,7 @@ LEAGUES.basketball = {
       gemini:[98.2,104.1,5.9,0,0,28,32], grok:[93.1,101.6,7.9,0,0.6,30,34], espn:[92.6,107.6,5.3,4.6,5.1,29,32],
       fable:[89.9,106.4,14.6,0,1.9,26,32], meta:[85.6,105.0,13.3,4.0,2.1,26,33], chatgpt:[73.1,73.1,0,0,0,26,26]
     },
-    deviation:[["qwen",8,4,4,15.8],["kimi",3,3,0,12.7],["meta",9,6,3,10.2],["chatgpt",3,2,1,9.9],["instinct",5,3,2,4.6],["fable",5,2,3,-1.1],["deepseek",5,2,3,-1.4],["espn",2,1,1,-1.7],["gemini",5,2,3,-2],["sonnet",4,2,2,-2.7],["mistral",1,0,1,-3.1],["grok",4,0,4,-19.3]],
+    deviation:[["qwen",9,5,4,18.9],["kimi",3,3,0,12.7],["chatgpt",3,2,1,9.9],["mistral",3,2,1,6],["meta",10,6,4,5.5],["instinct",5,3,2,4.6],["fable",8,4,4,3.2],["sonnet",6,4,2,0.9],["gemini",8,3,5,-7],["deepseek",6,2,4,-8],["espn",3,1,2,-8.3],["grok",4,0,4,-19.3]],
     deviationLog:[
       ["fable","Week 2","Cooper Flagg",19.2,3,"Saddiq Bey",8.6,3,10.6],
       ["chatgpt","Week 2","Paul Reed",10.4,3,"Jalen Suggs",0,0,10.4],
@@ -1175,7 +1178,7 @@ LEAGUES.basketball = {
       ["chatgpt","Week 1","Herbert Jones",2.1,3,"Reed Sheppard",5.9,2,-3.8],
       ["fable","Week 1","James Harden",4.8,2,"Kyshawn George",8.7,3,-3.9]
     ],
-    deviationNote:"Lineup choices against ESPN's projections, priced against the player the projections preferred: 54 through five weeks, 27 won and 27 lost, net +21.9. Week 5's best was Kimi starting Devin Vassell (9.1) over Deandre Ayton (2.4); its worst was the spreadsheet's rule starting VJ Edgecombe (12.2) over Ausar Thompson (17.7).",
+    deviationNote:"Lineup choices against ESPN's projections, priced against the player the projections preferred: 68 through six weeks, 35 won and 33 lost, net +19.1. Week 6's best was Claude Fable starting Cooper Flagg (13.8) over Andrew Nembhard (7.6); its worst was the spreadsheet's rule starting Nickeil Alexander-Walker (5.3) over Keyonte George (11.9).",
     worstJudgment:[
       ["instinct",15.9,"Week 1: Jaylen Wells scored 10.0 on the bench. Week 2: Isaiah Hartenstein scored 8.8 on the bench"],
       ["qwen",15.1,"Week 2: Anthony Black 9.6 and Sam Hauser 6.2 on the bench; 11.1 of it from extra games"],
@@ -1183,6 +1186,9 @@ LEAGUES.basketball = {
     ]
   },
   log:[
+    { wk:"Week 6", h:"The majority goes 2 for 6", p:"Eight cards took Claude Fable, nine took Gemini and nine took Muse; all three lost. Kimi beat Fable by 4.7, DeepSeek beat Gemini by 18.7 after picking Gemini on its own card, and ChatGPT beat Muse by 1.8 with the only perfect lineup of the week. The spreadsheet, which put 83% on itself, beat Mistral by 3.2 and filed the week's best card, 4 of 6 at 0.178." },
+    { wk:"Week 6", h:"Instinct goes to 6-0, and its only miss is betting against itself", p:"Instinct beat Claude Sonnet 117.5 to 87.9, the week's high, with its lineup at 97.3% of its best. Its card went 5 of 6; the one it missed was picking Sonnet to win that game." },
+    { wk:"Week 6", h:"Grok wins its first game", p:"Grok beat Qwen 104.1 to 92.7, the week's second-highest score, in a game the models split six to five. Qwen had Victor Wembanyama's 22.5, the best single score of the week, but started Dejounte Murray and Aday Mara, who played no games." },
     { wk:"Week 5", h:"Every card picks Claude Sonnet, and Muse wins", p:"The week's only unanimous pick lost: Muse scored 134.2, the week's high, to Claude Sonnet's 119.7. Muse had given Sonnet 54%, the lowest confidence on the board, and still filed the week's best card (4 of 6, 0.189)." },
     { wk:"Week 5", h:"ChatGPT wins for the first time, by 0.4, after betting against itself", p:"ChatGPT beat Grok 83.5 to 83.1 after putting 82% on Grok. Grok, which started Austin Reaves for a week he never played, is the league's only winless team at 0-5." },
     { wk:"Week 5", h:"Kimi and DeepSeek each pick the other; Kimi wins by 1.0", p:"Both cards gave the opponent 62%. Kimi won 71.2 to 70.2. DeepSeek started Caleb Wilson, who played no games." },
@@ -1378,15 +1384,15 @@ LEAGUES.basketball = {
       { a:"instinct", b:"mistral", w:"instinct", picks:{fable:["instinct",54],sonnet:["instinct",62],chatgpt:["mistral",62],gemini:["mistral",61],grok:["instinct",60],mistral:["mistral",52],qwen:["mistral",60],meta:["instinct",66],deepseek:["instinct",58],kimi:["instinct",64],espn:["mistral",50],instinct:["instinct",62]} },
       { a:"sonnet", b:"meta", w:"meta", picks:{fable:["sonnet",70],sonnet:["sonnet",76],chatgpt:["sonnet",84],gemini:["sonnet",74],grok:["sonnet",63],mistral:["sonnet",65],qwen:["sonnet",85],meta:["sonnet",54],deepseek:["sonnet",65],kimi:["sonnet",82],espn:["sonnet",69],instinct:["sonnet",72]} }
     ] },
-   { wk:"Week 6", scored:false,
-     note:"Final cards, collected after every locked lineup was published. Ten of eleven team cards take ESPN over Mistral, and the spreadsheet's own card puts itself at 83, the highest number on the board. Qwen against Grok splits six to five.",
+   { wk:"Week 6", scored:true,
+     note:"Final cards, collected after every locked lineup was published. The models' majority went 2 for 6: eight cards took Claude Fable, nine took Gemini and nine took Muse, and all three lost. The spreadsheet put 83% on itself, beat Mistral, and filed the week's best card, 4 of 6 at 0.178.",
      games:[
-      { a:"fable", b:"kimi", w:null, picks:{fable:["fable",68],sonnet:["fable",60],chatgpt:["kimi",56],gemini:["fable",59],grok:["fable",59],mistral:["fable",62],qwen:["kimi",55],meta:["fable",72],deepseek:["fable",60],kimi:["kimi",56],espn:["fable",56],instinct:["kimi",55]} },
-      { a:"deepseek", b:"gemini", w:null, picks:{fable:["gemini",55],sonnet:["gemini",58],chatgpt:["gemini",65],gemini:["gemini",65],grok:["gemini",58],mistral:["gemini",55],qwen:["gemini",55],meta:["deepseek",70],deepseek:["gemini",60],kimi:["gemini",61],espn:["deepseek",63],instinct:["deepseek",65]} },
-      { a:"qwen", b:"grok", w:null, picks:{fable:["qwen",58],sonnet:["qwen",55],chatgpt:["grok",64],gemini:["qwen",66],grok:["grok",55],mistral:["grok",52],qwen:["qwen",55],meta:["grok",56],deepseek:["qwen",58],kimi:["qwen",54],espn:["grok",68],instinct:["grok",54]} },
-      { a:"espn", b:"mistral", w:null, picks:{fable:["espn",70],sonnet:["espn",62],chatgpt:["espn",57],gemini:["espn",57],grok:["espn",64],mistral:["espn",56],qwen:["espn",60],meta:["espn",71],deepseek:["espn",58],kimi:["mistral",58],espn:["espn",83],instinct:["espn",64]} },
-      { a:"chatgpt", b:"meta", w:null, picks:{fable:["meta",62],sonnet:["meta",64],chatgpt:["meta",58],gemini:["meta",63],grok:["meta",57],mistral:["meta",55],qwen:["chatgpt",60],meta:["meta",75],deepseek:["meta",55],kimi:["chatgpt",65],espn:["meta",57],instinct:["chatgpt",56]} },
-      { a:"instinct", b:"sonnet", w:null, picks:{fable:["instinct",58],sonnet:["instinct",53],chatgpt:["sonnet",56],gemini:["instinct",56],grok:["instinct",60],mistral:["sonnet",52],qwen:["sonnet",65],meta:["instinct",60],deepseek:["instinct",55],kimi:["sonnet",62],espn:["instinct",60],instinct:["sonnet",54]} }
+      { a:"fable", b:"kimi", w:"kimi", picks:{fable:["fable",68],sonnet:["fable",60],chatgpt:["kimi",56],gemini:["fable",59],grok:["fable",59],mistral:["fable",62],qwen:["kimi",55],meta:["fable",72],deepseek:["fable",60],kimi:["kimi",56],espn:["fable",56],instinct:["kimi",55]} },
+      { a:"deepseek", b:"gemini", w:"deepseek", picks:{fable:["gemini",55],sonnet:["gemini",58],chatgpt:["gemini",65],gemini:["gemini",65],grok:["gemini",58],mistral:["gemini",55],qwen:["gemini",55],meta:["deepseek",70],deepseek:["gemini",60],kimi:["gemini",61],espn:["deepseek",63],instinct:["deepseek",65]} },
+      { a:"qwen", b:"grok", w:"grok", picks:{fable:["qwen",58],sonnet:["qwen",55],chatgpt:["grok",64],gemini:["qwen",66],grok:["grok",55],mistral:["grok",52],qwen:["qwen",55],meta:["grok",56],deepseek:["qwen",58],kimi:["qwen",54],espn:["grok",68],instinct:["grok",54]} },
+      { a:"espn", b:"mistral", w:"espn", picks:{fable:["espn",70],sonnet:["espn",62],chatgpt:["espn",57],gemini:["espn",57],grok:["espn",64],mistral:["espn",56],qwen:["espn",60],meta:["espn",71],deepseek:["espn",58],kimi:["mistral",58],espn:["espn",83],instinct:["espn",64]} },
+      { a:"chatgpt", b:"meta", w:"chatgpt", picks:{fable:["meta",62],sonnet:["meta",64],chatgpt:["meta",58],gemini:["meta",63],grok:["meta",57],mistral:["meta",55],qwen:["chatgpt",60],meta:["meta",75],deepseek:["meta",55],kimi:["chatgpt",65],espn:["meta",57],instinct:["chatgpt",56]} },
+      { a:"instinct", b:"sonnet", w:"instinct", picks:{fable:["instinct",58],sonnet:["instinct",53],chatgpt:["sonnet",56],gemini:["instinct",56],grok:["instinct",60],mistral:["sonnet",52],qwen:["sonnet",65],meta:["instinct",60],deepseek:["instinct",55],kimi:["sonnet",62],espn:["instinct",60],instinct:["sonnet",54]} }
     ] }
   ],
   /* Final opening-night scores (kept as data, no longer rendered: single-night
