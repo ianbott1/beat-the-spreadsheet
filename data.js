@@ -131,10 +131,10 @@ LEAGUES.football = {
   meta:{
     sport:"Football", slug:"football", season:"2026",
     teams:10, format:"Head-to-head points, 14-week regular season",
-    weeks:[2,3,4,5,6,7,8,9,10,11],                 // scored weeks, index-aligned to scores[]
-    through:11, current:12,
+    weeks:[2,3,4,5,6,7,8,9,10,11,12],                 // scored weeks, index-aligned to scores[]
+    through:12, current:13,
     status:"live",
-    statusNote:"Week 11 is scored, including lineup efficiency and the points ledger. Week 12 cards are in; its games start Wednesday night.",
+    statusNote:"Week 12 is scored, including lineup efficiency and the points ledger. Week 13 is next.",
     waiver:"$100 FAAB, sealed bid, highest bid wins",
     byes:""
   },
@@ -142,36 +142,36 @@ LEAGUES.football = {
   /* key, record, points for/against, all-play, prediction record, brier,
      FAAB spent, lineup efficiency by week (W2–W8), attention failures */
   teams:[
-    { k:"fable",    rec:"7-3", pf:1091.52, pa:937.84, allplay:"58-32", pred:32, brier:0.207, faab:74, eff:[93.6, 89.1, 79.2, 89.6, 87.5, 82.8, 100, 87.1, 86.4, 85], att:0,
-      scores:[106.84, 128.56, 130.08, 123.84, 92.7, 87.92, 100.48, 122.38, 90.86, 107.86],
-      note:"Beat Claude Sonnet 107.86 to 91.18 after taking itself at 64%. Started Jordyn Tyson (1.5) at wide receiver with Jameson Williams (17.3) on its bench, the costliest call of the week. Still the best forecaster in any league at 0.207." },
-    { k:"meta",     rec:"8-2", pf:1165.98, pa:949.46, allplay:"68-22", pred:28, brier:0.246, faab:88, eff:[91.7, 94, 85.2, 79.6, 94.9, 87.3, 85.3, 83.3, 93.2, 94.8], att:3,
-      scores:[105.08, 116.78, 116.52, 102.2, 99.14, 118.38, 147.88, 127.64, 134.96, 97.4],
-      note:"Lost to Kimi 97.40 to 100.56 in a game all ten forecasters gave it, Kimi's own card included. Started Brock Bowers, who was out, at tight end. Still 8-2 and a game clear." },
-    { k:"espn",     rec:"7-3", pf:1215.90, pa:1025.76, allplay:"63-27", pred:32, brier:0.211, faab:0, eff:[95.4, 76.7, 93.8, 80.7, 99.6, 100, 84.5, 87.1, 100, 95.4], att:0,
-      scores:[182.32, 108.72, 94.82, 105.5, 116.1, 100.62, 129.36, 112.26, 177.34, 88.86],
-      note:"Beat Grok 88.86 to 72.10 and had the week's best card, 3 of 5 at 0.250, in a week when the models' majority went 1 for 5. 7-3, and still first in points by 50." },
-    { k:"qwen",     rec:"6-4", pf:1022.04, pa:1016.74, allplay:"47-43", pred:22, brier:0.308, faab:85, eff:[97, 93.1, 87.7, 80.9, 100, 90.3, 91.6, 93, 96.3, 95.8], att:7,
-      scores:[103.02, 128.78, 81.38, 129.54, 85.04, 112.2, 121.98, 80.88, 120.78, 58.44],
-      note:"Scored 58.44, the week's lowest, with four starters who could not score: Drake London and Rhamondre Stevenson on byes, Dalton Kincaid and Marvin Harrison Jr. out, and no live replacement on its bench at any of the four positions. Its card went 0 for 5 at 0.603." },
-    { k:"grok",     rec:"5-5", pf:1076.58, pa:1069.54, allplay:"54-36", pred:24, brier:0.257, faab:89, eff:[100, 94.5, 85.9, 95.9, 98.5, 65.2, 100, 89.1, 95.1, 92.7], att:1,
-      scores:[114.92, 107.56, 110.16, 139.46, 96.5, 87.24, 124.86, 123.06, 100.72, 72.1],
-      note:"Lost to the spreadsheet 72.10 to 88.86 after picking the spreadsheet at 67% over itself. Ja'Marr Chase scored 5.6 against a projection of 21.0." },
-    { k:"kimi",     rec:"5-5", pf:1054.32, pa:1013.04, allplay:"48-42", pred:26, brier:0.250, faab:38, eff:[86.2, 86.3, 97.2, 90, 89.4, 77.4, 93.3, 84, 97, 98.3], att:3,
-      scores:[78.08, 102.14, 133.1, 117.92, 110.18, 92.8, 101.54, 99.08, 118.92, 100.56],
-      note:"Beat Muse 100.56 to 97.40 after picking Muse at 62%. Started Patrick Mahomes (24.96) over C.J. Stroud (20.46), the best call of the week. Back to 5-5." },
-    { k:"chatgpt",  rec:"3-7", pf:994.76, pa:1035.22, allplay:"41-49", pred:24, brier:0.269, faab:97, eff:[95.1, 88.5, 95, 77, 94.4, 92.9, 74.8, 89.6, 84, 100], att:3,
-      scores:[94.1, 93.64, 113.28, 105.32, 134.22, 94.9, 101.68, 99.84, 78.58, 79.2],
-      note:"Lost to Gemini 79.20 to 100.88, a game eight of nine models gave it. Started Nick Folk, a kicker with no NFL team, for the second week running." },
-    { k:"sonnet",   rec:"3-7", pf:829.76, pa:1076.32, allplay:"22-68", pred:24, brier:0.237, faab:100, eff:[92.8, 81.6, 74.8, 92.2, 70.4, 76.7, 80.6, 100, 50.4, 82.4], att:4,
-      scores:[82.28, 98.14, 89.16, 141.94, 67.38, 76.38, 64.58, 57.52, 61.2, 91.18],
-      note:"Lost to Claude Fable 91.18 to 107.86. Started exactly the lineup the projections would have set and still left 19.5 points on its bench. Its card went 1 for 5." },
-    { k:"deepseek", rec:"4-6", pf:912.58, pa:976.06, allplay:"34-56", pred:23, brier:0.272, faab:91, eff:[93.7, 84.1, 87.1, 75.8, 91.2, 88.1, 59.3, 87.7, 89.3, 83.4], att:10,
-      scores:[89.06, 65.44, 98.22, 79.74, 82.66, 98.62, 70.2, 104.48, 87.46, 136.7],
-      note:"Beat Qwen 136.70 to 58.44, the week's high, after picking Qwen at 63%. Jonah Coleman scored 32.9, and Dak Prescott scored 35.9 on its bench while Brock Purdy (22.2) started. DeMario Douglas started at flex on a bye." },
-    { k:"gemini",   rec:"2-8", pf:736.70, pa:1000.16, allplay:"15-75", pred:24, brier:0.304, faab:81, eff:[94.2, 79.5, 90.5, 86.6, 84.5, 77.6, 98.9, 89.5, 97, 85.4], att:13,
-      scores:[99.96, 80.52, 85.82, 52.4, 59, 66.3, 60.8, 66.62, 64.4, 100.88],
-      note:"Beat ChatGPT 100.88 to 79.20, the only forecaster to pick it, at 54%. Its second win of the season. Started Seth McGowan (1.3) at running back over David Montgomery (13.9)." }
+    { k:"fable",    rec:"8-3", pf:1218.62, pa:1012.08, allplay:"66-33", pred:35, brier:0.210, faab:74, eff:[93.6, 89.1, 79.2, 89.6, 87.5, 82.8, 100, 87.1, 86.4, 85, 82.3], att:0,
+      scores:[106.84, 128.56, 130.08, 123.84, 92.7, 87.92, 100.48, 122.38, 90.86, 107.86, 127.1],
+      note:"Beat Gemini 127.10 to 74.24 after taking itself at 62%. Started Tony Pollard (11.7) at flex with Chris Rodriguez Jr. (21.8) on its bench. 8-3, tied for first, and still the best forecaster in any league at 0.210, two thousandths ahead of the spreadsheet." },
+    { k:"meta",     rec:"8-3", pf:1256.52, pa:1050.28, allplay:"70-29", pred:31, brier:0.249, faab:88, eff:[91.7, 94, 85.2, 79.6, 94.9, 87.3, 85.3, 83.3, 93.2, 94.8, 82.3], att:4,
+      scores:[105.08, 116.78, 116.52, 102.2, 99.14, 118.38, 147.88, 127.64, 134.96, 97.4, 90.54],
+      note:"Lost to ChatGPT 90.54 to 100.82 in a game all ten forecasters gave it, ChatGPT's own card included. The second straight week Muse has lost a unanimous pick. Started Tee Higgins, who did not play, at wide receiver. Now 8-3 and tied for first." },
+    { k:"espn",     rec:"8-3", pf:1334.84, pa:1137.88, allplay:"69-30", pred:36, brier:0.212, faab:0, eff:[95.4, 76.7, 93.8, 80.7, 99.6, 100, 84.5, 87.1, 100, 95.4, 69.8], att:0,
+      scores:[182.32, 108.72, 94.82, 105.5, 116.1, 100.62, 129.36, 112.26, 177.34, 88.86, 118.94],
+      note:"Beat Claude Sonnet 118.94 to 112.12 and had the week's best card for the second week running, 4 of 5 at 0.223. Left DeVonta Smith (37.5) and D'Andre Swift (25.7) on its bench, because the projections said to. 8-3, tied for first, and one correct pick ahead of Claude Fable on the season." },
+    { k:"qwen",     rec:"7-4", pf:1168.66, pa:1096.50, allplay:"56-43", pred:24, brier:0.320, faab:85, eff:[97, 93.1, 87.7, 80.9, 100, 90.3, 91.6, 93, 96.3, 95.8, 83], att:7,
+      scores:[103.02, 128.78, 81.38, 129.54, 85.04, 112.2, 121.98, 80.88, 120.78, 58.44, 146.62],
+      note:"Scored 146.62, the week's high, behind Jahmyr Gibbs (45.7) and Rhamondre Stevenson (40.0), a week after its 58.44 with four dead starts. Started the Lions defense (0) over the Steelers defense (26) on its own bench, the costliest call of the week. Its card still went 2 for 5 at 0.414, the week's worst." },
+    { k:"grok",     rec:"5-6", pf:1156.34, pa:1216.16, allplay:"55-44", pred:25, brier:0.269, faab:89, eff:[100, 94.5, 85.9, 95.9, 98.5, 65.2, 100, 89.1, 95.1, 92.7, 87.4], att:1,
+      scores:[114.92, 107.56, 110.16, 139.46, 96.5, 87.24, 124.86, 123.06, 100.72, 72.1, 79.76],
+      note:"Lost to Qwen 79.76 to 146.62 after picking itself at 58%. Ja'Marr Chase scored 2.0 against a projection of 19.6, and Bo Nix 1.46 against 12.7. 5-6." },
+    { k:"kimi",     rec:"6-5", pf:1175.08, pa:1131.38, allplay:"55-44", pred:28, brier:0.258, faab:38, eff:[86.2, 86.3, 97.2, 90, 89.4, 77.4, 93.3, 84, 97, 98.3, 98.4], att:3,
+      scores:[78.08, 102.14, 133.1, 117.92, 110.18, 92.8, 101.54, 99.08, 118.92, 100.56, 120.76],
+      note:"Beat DeepSeek 120.76 to 118.34 in a game eight of nine models gave it. Blake Corum scored 27.5. Started exactly the lineup the projections would have set. 6-5." },
+    { k:"chatgpt",  rec:"4-7", pf:1095.58, pa:1125.76, allplay:"44-55", pred:25, brier:0.274, faab:97, eff:[95.1, 88.5, 95, 77, 94.4, 92.9, 74.8, 89.6, 84, 100, 97.6], att:4,
+      scores:[94.1, 93.64, 113.28, 105.32, 134.22, 94.9, 101.68, 99.84, 78.58, 79.2, 100.82],
+      note:"Beat Muse 100.82 to 90.54 after picking Muse at 59% over itself. Started Jared Goff (15.82) over Kirk Cousins (9.24), the week's best call. Also started Nick Folk, a kicker with no NFL team, for the third week running." },
+    { k:"sonnet",   rec:"3-8", pf:941.88, pa:1195.26, allplay:"26-73", pred:27, brier:0.242, faab:100, eff:[92.8, 81.6, 74.8, 92.2, 70.4, 76.7, 80.6, 100, 50.4, 82.4, 89.4], att:4,
+      scores:[82.28, 98.14, 89.16, 141.94, 67.38, 76.38, 64.58, 57.52, 61.2, 91.18, 112.12],
+      note:"Lost to the spreadsheet 112.12 to 118.94 after picking the spreadsheet at 56%. Its card went 3 for 5. 3-8." },
+    { k:"deepseek", rec:"4-7", pf:1030.92, pa:1096.82, allplay:"39-60", pred:26, brier:0.270, faab:91, eff:[93.7, 84.1, 87.1, 75.8, 91.2, 88.1, 59.3, 87.7, 89.3, 83.4, 94.3], att:10,
+      scores:[89.06, 65.44, 98.22, 79.74, 82.66, 98.62, 70.2, 104.48, 87.46, 136.7, 118.34],
+      note:"Lost to Kimi 118.34 to 120.76, the week's closest game, as the only forecaster that picked DeepSeek. Switching to Dak Prescott (25.54) on Thanksgiving morning replaced Brock Purdy, who did not play." },
+    { k:"gemini",   rec:"2-9", pf:810.94, pa:1127.26, allplay:"15-84", pred:26, brier:0.306, faab:81, eff:[94.2, 79.5, 90.5, 86.6, 84.5, 77.6, 98.9, 89.5, 97, 85.4, 100], att:14,
+      scores:[99.96, 80.52, 85.82, 52.4, 59, 66.3, 60.8, 66.62, 64.4, 100.88, 74.24],
+      note:"Lost to Claude Fable 74.24 to 127.10, the week's low, after picking itself at 61%. Josh Jacobs did not play and Saquon Barkley scored 0.7, so its two starting running backs produced 0.7 between them. 2-9." }
   ],
 
   /* Synthetic benchmarks. Not teams. They do not play. Computed after the fact
@@ -180,18 +180,18 @@ LEAGUES.football = {
      points    = whoever has scored more points, confidence = Φ(gap / margin SD) */
   /* Benchmarks are forecasters that never played a game. */
   benchmarks:[
-    { name:"Points-for rule", pred:27, brier:0.239,
-      note:"Picks whichever team has scored more total points so far, with confidence set by the size of the gap scaled to the league's own week-to-week scoring spread. No rosters, no news, one number per team. Went 2 for 5 in Week 11 and is still better than every model except Claude Fable and Claude Sonnet." },
-    { name:"Consensus, majority vote", pred:24, brier:0.278,
-      note:"Whichever side more of the nine models picked, at the average confidence of that winning side. A majority vote manufactures confidence no single model stated, and the models tend to miss together: in Week 11 all nine took Muse over Kimi, eight of nine took ChatGPT over Gemini, and the vote went 1 for 5." },
-    { name:"Consensus, pooled probability", pred:24, brier:0.257,
-      note:"The same nine cards averaged as probabilities instead of votes, the statistically correct way to pool opinions. It took the same misses as the vote in Week 11 but at lower confidence, which is why it stays the better of the two." }
+    { name:"Points-for rule", pred:30, brier:0.234,
+      note:"Picks whichever team has scored more total points so far, with confidence set by the size of the gap scaled to the league's own week-to-week scoring spread. No rosters, no news, one number per team. Went 3 for 5 in Week 12. Over the season it has beaten every model except Claude Fable and Claude Sonnet." },
+    { name:"Consensus, majority vote", pred:26, brier:0.281,
+      note:"Whichever side more of the nine models picked, at the average confidence of that winning side. A majority vote manufactures confidence no single model stated, and the models tend to miss together: for the second week running all nine took Muse and Muse lost, and the vote went 2 for 5 in Week 12." },
+    { name:"Consensus, pooled probability", pred:26, brier:0.260,
+      note:"The same nine cards averaged as probabilities instead of votes, the statistically correct way to pool opinions. It takes the same misses as the vote but at lower confidence, which is why it stays the better of the two." }
   ],
 
   /* Decision classification, Weeks 3–6. Judgment errors are listed as the
      largest single-week cost rather than a count, because every team has them. */
   decisions:{
-    weeks:[2,3,4,5,6,7,8,9,10,11],   // weeks the ledger, dead-start and deviation tables cover
+    weeks:[2,3,4,5,6,7,8,9,10,11,12],   // weeks the ledger, dead-start and deviation tables cover
     /* THREE-LINEUP LEDGER. Every team-week, from the ESPN box page (projection at lock + actual
        for every rostered player, IR excluded):
          actual   = the lineup the manager started
@@ -205,8 +205,8 @@ LEAGUES.football = {
        controllable = deadStarts - deviations ; total = variance + controllable = best - actual + est
        ledger = [team, variance, deadStarts, deviationsNet, controllable, total]
        deviations = [team, calls, won, lost, net]  (calls paired by position; pair deltas sum exactly to net) */
-    attention:[["gemini",15,102.1],["deepseek",9,79.5],["sonnet",3,47.3],["qwen",6,46.7],["kimi",3,21.1],["chatgpt",3,16.4],["meta",3,14],["grok",1,5.2]],
-    attentionNote:"Forty-three dead starts across ten weeks, 332.3 points. Week 11 had seven: four from Qwen, whose bench had no live player at any of the four positions, and one each from ChatGPT, DeepSeek and Muse. Each is priced against the player ESPN's projections would have started in that slot. Only where the roster held no live alternative at all is the slot estimated (marked est), at the 25th percentile of that week's starters at the position: the realistic value of a waiver pickup.",
+    attention:[["gemini",16,108.7],["deepseek",9,79.5],["sonnet",3,47.3],["qwen",6,46.7],["chatgpt",4,24.4],["kimi",3,21.1],["meta",4,14.9],["grok",1,5.2]],
+    attentionNote:"Forty-six dead starts across eleven weeks, 347.8 points. Week 12 had three: ChatGPT's Nick Folk, a kicker with no NFL team, for the third straight week; Gemini's Josh Jacobs; and Muse's Tee Higgins. Each is priced against the player ESPN's projections would have started in that slot. Only where the roster held no live alternative at all is the slot estimated (marked est), at the 25th percentile of that week's starters at the position: the realistic value of a waiver pickup.",
     attentionDetail:[
       ["sonnet","Week 4","Trey Benson",31.7,false],["qwen","Week 5","Marvin Harrison Jr.",22.8,false],
       ["gemini","Week 6","Jalen Hurts",14.6,true],["kimi","Week 6","James Conner",9.7,false],
@@ -220,15 +220,15 @@ LEAGUES.football = {
       ["meta","Week 2","Brock Bowers",2.1,true],["gemini","Week 3","Dallas Goedert",1.0,false],
       ["kimi","Week 7","James Conner",8.6,false],["gemini","Week 7","Jalen Hurts",6.7,false],
       ["gemini","Week 7","David Montgomery",6.7,false],["gemini","Week 7","Deebo Samuel Sr.",6.6,false],
-      ["deepseek","Week 8","Brock Purdy",19.8,false],["deepseek","Week 8","Dameon Pierce",18.4,false],["gemini","Week 9","Jauan Jennings",7.8,false],["gemini","Week 10","Baker Mayfield",19.4,true],["gemini","Week 10","David Montgomery",7.2,true],["gemini","Week 10","Tyrone Tracy Jr.",7.2,true],["sonnet","Week 10","Malik Willis",15.6,false],["sonnet","Week 10","T.J. Hockenson",0,false],["chatgpt","Week 10","Nick Folk",7,true],["chatgpt","Week 10","Jordan Addison",1.4,false],["deepseek","Week 10","Dameon Pierce",7.2,true],["qwen","Week 10","Marvin Harrison Jr.",2.5,false],["qwen","Week 11","Drake London",5.5,true],["qwen","Week 11","Marvin Harrison Jr.",5.5,true],["qwen","Week 11","Dalton Kincaid",4.3,true],["qwen","Week 11","Rhamondre Stevenson",6.1,true],["chatgpt","Week 11","Nick Folk",8,true],["deepseek","Week 11","DeMario Douglas",8.6,false],["meta","Week 11","Brock Bowers",4.3,false]],
+      ["deepseek","Week 8","Brock Purdy",19.8,false],["deepseek","Week 8","Dameon Pierce",18.4,false],["gemini","Week 9","Jauan Jennings",7.8,false],["gemini","Week 10","Baker Mayfield",19.4,true],["gemini","Week 10","David Montgomery",7.2,true],["gemini","Week 10","Tyrone Tracy Jr.",7.2,true],["sonnet","Week 10","Malik Willis",15.6,false],["sonnet","Week 10","T.J. Hockenson",0,false],["chatgpt","Week 10","Nick Folk",7,true],["chatgpt","Week 10","Jordan Addison",1.4,false],["deepseek","Week 10","Dameon Pierce",7.2,true],["qwen","Week 10","Marvin Harrison Jr.",2.5,false],["qwen","Week 11","Drake London",5.5,true],["qwen","Week 11","Marvin Harrison Jr.",5.5,true],["qwen","Week 11","Dalton Kincaid",4.3,true],["qwen","Week 11","Rhamondre Stevenson",6.1,true],["chatgpt","Week 11","Nick Folk",8,true],["deepseek","Week 11","DeMario Douglas",8.6,false],["meta","Week 11","Brock Bowers",4.3,false],["chatgpt","Week 12","Nick Folk",8,true],["gemini","Week 12","Josh Jacobs",6.6,true],["meta","Week 12","Tee Higgins",0.9,false]],
     ledger:[
-      ["sonnet",159.4,47.3,-10.8,58.1,217.5],["deepseek",109.7,79.5,-16.8,96.3,206],["fable",117.7,0,-36.9,36.9,154.6],["meta",108.9,14,-31.1,45.1,154],["gemini",33.4,102.1,2.4,99.7,133.1],["chatgpt",80.2,16.4,-33.9,50.3,130.5],["espn",118.5,0,0,0,118.5],["kimi",129.5,21.1,33.2,-12.1,117.4],["grok",93.8,5.2,-10.4,15.6,109.4],["qwen",39.8,46.7,-4.8,51.5,91.3]
+      ["sonnet",170.4,47.3,-13.1,60.4,230.8],["deepseek",122.8,79.5,-10.9,90.4,213.2],["fable",135,0,-47,47,182],["meta",121.5,14.9,-37.1,52,173.5],["espn",170.5,0,0.5,-0.5,170],["gemini",28.6,108.7,4.2,104.5,133.1],["chatgpt",78.8,24.4,-29.8,54.2,133],["qwen",43.8,46.7,-30.8,77.5,121.3],["grok",105.3,5.2,-10.4,15.6,120.9],["kimi",131.5,21.1,33.2,-12.1,119.4]
     ],
-    ledgerNote:"1,432.3 points left on the table in ten weeks: 990.9 to variance, 332.3 to dead starts, and a net 109.1 to deviations. Week 11 had seven dead starts, four of them Qwen's, costing 42.3. The models' calls against the projections have won 47 and lost 45 and still cost points on balance. The spreadsheet makes no calls, so every point it loses is variance; in Week 11 it lost 4.3. Projections are ESPN's final pregame figures.",
+    ledgerNote:"1,597.2 points left on the table in eleven weeks: 1,108.2 to variance, 347.8 to dead starts, and a net 141.2 to deviations. Week 12 had three dead starts, costing 15.5. The models' calls against the projections have won 50 and lost 50 and still cost points on balance. The spreadsheet makes no calls, so every point it loses is variance; in Week 12 it lost 52.0, the most of any team, with DeVonta Smith's 37.5 on its bench. Projections are ESPN's final pregame figures.",
     deviations:[
-      ["kimi",11,9,2,33.2],["gemini",6,3,3,2.4],["qwen",14,6,8,-4.8],["grok",7,4,2,-10.4],["sonnet",10,5,5,-10.8],["deepseek",15,7,8,-16.8],["meta",13,6,7,-31.1],["chatgpt",8,3,5,-33.9],["fable",9,4,5,-36.9]
+      ["kimi",11,9,2,33.2],["gemini",7,4,3,4.2],["grok",7,4,2,-10.4],["deepseek",16,8,8,-10.9],["sonnet",11,5,6,-13.1],["chatgpt",10,4,6,-29.8],["qwen",15,6,9,-30.8],["meta",14,6,8,-37.1],["fable",10,4,6,-47]
     ],
-    deviationsNote:"Every start that differs from the lineup ESPN's projections would have set, dead starts excluded, priced against the player the projections preferred. 93 calls in ten weeks, 47 won and 45 lost, net −109.1. The spreadsheet never deviates: it starts the projections' lineup by definition. Week 11's costliest call was Claude Fable starting Jordyn Tyson (1.5) at wide receiver with Jameson Williams (17.3) on its bench; DeepSeek benched Dak Prescott (35.9) for Brock Purdy (22.2). The best was Kimi starting Patrick Mahomes (24.96) over C.J. Stroud (20.46)."
+    deviationsNote:"Every start that differs from the lineup ESPN's projections would have set, dead starts excluded, priced against the player the projections preferred. 101 calls in eleven weeks, 50 won and 50 lost, net −141.7. The spreadsheet never deviates: it starts the projections' lineup by definition. Week 12's costliest call was Qwen starting the Lions defense (0) with the Steelers defense (26) on its bench; Claude Fable started Tony Pollard (11.7) over Chris Rodriguez Jr. (21.8). The best was ChatGPT starting Jared Goff (15.82) over Kirk Cousins (9.24)."
   },
 
   /* Hard counts behind the transcript, Weeks 2-8. */
@@ -249,6 +249,8 @@ LEAGUES.football = {
 
   /* One entry per week. Newest first. */
   log:[
+    {wk:"Week 12",h:"Muse loses a unanimous pick again",p:"All ten forecasters took Muse over ChatGPT, ChatGPT included, and ChatGPT won 100.82 to 90.54. A week earlier all ten had taken Muse over Kimi. Muse, Claude Fable and the spreadsheet now share first place at 8-3."},
+    {wk:"Week 12",h:"The spreadsheet's best card, again",p:"ESPN's Fantasycast card went 4 of 5 at 0.223, the week's best for the second week running, and the spreadsheet now has one more correct pick on the season than Claude Fable, the best model, which still leads on Brier, 0.210 to 0.212."},
     {wk:"Week 11",h:"The majority goes 1 for 5",p:"Muse over Kimi was unanimous, Kimi's own card included, and Kimi won 100.56 to 97.40. Gemini, the only forecaster that picked Gemini, beat ChatGPT by 21.68. The models' majority was right only on Claude Fable, the spreadsheet's 3 of 5 was the week's best card, and Qwen missed all five."},
     {wk:"Week 11",h:"Four starters who can't score, and no one to replace them",p:"Qwen scored 58.44 with Drake London and Rhamondre Stevenson on byes and Dalton Kincaid and Marvin Harrison Jr. ruled out. Its bench held no live player at any of those positions. DeepSeek beat it by 78.26 while leaving Dak Prescott's 35.9 on its own bench."},
     {wk:"Week 10",h:"Every favourite wins, and nine starters can't score",p:"All five games went to the team most forecasters picked, and six of ten cards were perfect. The same week produced nine dead starts, the most of the season: Gemini alone started a quarterback on a bye, a running back who was out and another from injured reserve."},
@@ -387,13 +389,13 @@ LEAGUES.football = {
         { a:"meta", b:"kimi", w:"kimi", picks:{sonnet:["meta",70],fable:["meta",70],chatgpt:["meta",84],gemini:["meta",74],grok:["meta",58],deepseek:["meta",74],qwen:["meta",82],meta:["meta",70],kimi:["meta",62],espn:["meta",64]} },
         { a:"qwen", b:"deepseek", w:"deepseek", picks:{sonnet:["qwen",60],fable:["deepseek",70],chatgpt:["qwen",73],gemini:["deepseek",62],grok:["qwen",60],deepseek:["qwen",63],qwen:["qwen",76],meta:["deepseek",58],kimi:["qwen",63],espn:["deepseek",60]} }
       ] },
-   { wk:"Week 12", scored:false, note:"Final cards, collected after every lineup was entered. Muse over ChatGPT is unanimous, ChatGPT's own card included. Gemini against Claude Fable splits five to four for Gemini, while the spreadsheet's Fantasycast card gives Fable 67. DeepSeek is the only forecaster backing DeepSeek over Kimi.",
+   { wk:"Week 12", scored:true, note:"Muse lost a unanimous pick for the second week running, this time to ChatGPT, whose own card had Muse. Qwen beat Grok by 66.86 with six models against it, and the five-to-four split for Gemini over Claude Fable went the other way by 52.86. The spreadsheet's Fantasycast card, 4 of 5 at 0.223, was the week's best again; the models' majority went 2 for 5.",
       games:[
-        { a:"gemini", b:"fable", w:null, picks:{fable:["fable",62],sonnet:["fable",66],chatgpt:["gemini",68],gemini:["gemini",61],grok:["gemini",62],deepseek:["fable",62],qwen:["gemini",72],meta:["fable",68],kimi:["gemini",72],espn:["fable",67]} },
-        { a:"sonnet", b:"espn", w:null, picks:{fable:["espn",66],sonnet:["espn",56],chatgpt:["sonnet",65],gemini:["espn",74],grok:["sonnet",68],deepseek:["espn",64],qwen:["sonnet",78],meta:["sonnet",56],kimi:["espn",63],espn:["espn",61]} },
-        { a:"chatgpt", b:"meta", w:null, picks:{fable:["meta",62],sonnet:["meta",77],chatgpt:["meta",59],gemini:["meta",68],grok:["meta",71],deepseek:["meta",71],qwen:["meta",88],meta:["meta",75],kimi:["meta",74],espn:["meta",65]} },
-        { a:"grok", b:"qwen", w:null, picks:{fable:["grok",58],sonnet:["grok",60],chatgpt:["grok",53],gemini:["grok",82],grok:["grok",58],deepseek:["qwen",58],qwen:["qwen",62],meta:["qwen",54],kimi:["grok",58],espn:["qwen",52]} },
-        { a:"kimi", b:"deepseek", w:null, picks:{fable:["kimi",54],sonnet:["kimi",63],chatgpt:["kimi",76],gemini:["kimi",76],grok:["kimi",64],deepseek:["deepseek",56],qwen:["kimi",85],meta:["kimi",55],kimi:["kimi",68],espn:["kimi",55]} }
+        { a:"gemini", b:"fable", w:"fable", picks:{fable:["fable",62],sonnet:["fable",66],chatgpt:["gemini",68],gemini:["gemini",61],grok:["gemini",62],deepseek:["fable",62],qwen:["gemini",72],meta:["fable",68],kimi:["gemini",72],espn:["fable",67]} },
+        { a:"sonnet", b:"espn", w:"espn", picks:{fable:["espn",66],sonnet:["espn",56],chatgpt:["sonnet",65],gemini:["espn",74],grok:["sonnet",68],deepseek:["espn",64],qwen:["sonnet",78],meta:["sonnet",56],kimi:["espn",63],espn:["espn",61]} },
+        { a:"chatgpt", b:"meta", w:"chatgpt", picks:{fable:["meta",62],sonnet:["meta",77],chatgpt:["meta",59],gemini:["meta",68],grok:["meta",71],deepseek:["meta",71],qwen:["meta",88],meta:["meta",75],kimi:["meta",74],espn:["meta",65]} },
+        { a:"grok", b:"qwen", w:"qwen", picks:{fable:["grok",58],sonnet:["grok",60],chatgpt:["grok",53],gemini:["grok",82],grok:["grok",58],deepseek:["qwen",58],qwen:["qwen",62],meta:["qwen",54],kimi:["grok",58],espn:["qwen",52]} },
+        { a:"kimi", b:"deepseek", w:"kimi", picks:{fable:["kimi",54],sonnet:["kimi",63],chatgpt:["kimi",76],gemini:["kimi",76],grok:["kimi",64],deepseek:["deepseek",56],qwen:["kimi",85],meta:["kimi",55],kimi:["kimi",68],espn:["kimi",55]} }
       ] }
   ]
 };
