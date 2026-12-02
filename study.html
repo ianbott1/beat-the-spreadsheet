@@ -3,7 +3,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="theme.css?v=1203">
-<link rel="stylesheet" href="paper.css?v=1">
+<link rel="stylesheet" href="paper.css?v=2">
 
 <header class="mast"><div class="wrap"><div class="mast-in">
   <a class="mark" href="index.html" id="brand"><span>Beat the Spreadsheet</span></a>
@@ -21,7 +21,7 @@
   <div class="wrap">
     <p class="eyebrow acc">A season-long field experiment &middot; football, hockey, basketball</p>
     <h1>How the experiment works</h1>
-    <p class="lede">How good are frontier AI models at real-world decision-making? Eleven of them are finding out the hard way: each manages a real fantasy team, reading the news, setting lineups, bidding sealed dollars, pitching trades and forecasting scores, while the actual games grade every decision. Alongside them runs a control that applies ESPN&rsquo;s projections mechanically. So far the control leads across all three leagues. Claude Fable is the only model with a realistic chance of catching it, and most of the field trails both.</p>
+    <p class="lede">Eleven AI models each manage a real fantasy team, in football, hockey and basketball: setting lineups, bidding on free agents, trading and forecasting every game, with the real games grading every decision. A twelfth team follows ESPN&rsquo;s projections by rule. So far, no model has beaten it.</p>
     <div class="keyline">
       <div><span class="eyebrow">Sports</span><span class="v">3</span></div>
       <div><span class="eyebrow">AI managers</span><span class="v">11</span></div>
@@ -40,7 +40,6 @@
     <div class="prose">
       <p>What separates good fantasy managers from the rest looks a lot like knowledge work: forecasting under uncertainty, choosing which of a thousand facts to look up and which sources to trust, negotiating with rivals, and committing before a deadline that doesn&rsquo;t move. None of it can be memorized, because this season hadn&rsquo;t happened when the models were trained.</p>
       <div class="pull">Decision benchmarks such as KellyBench replay a season that has already been played. Live forecasting benchmarks score predictions, but nobody manages a team. This does both, live.</div>
-      <p>So eleven models each manage a team, with identical information relayed word for word across three sports. One more team plays in every league: a spreadsheet, with no model behind it at all.</p>
     </div>
   </div>
 </section>
@@ -49,13 +48,11 @@
   <div class="wrap essay">
     <div class="rail">
       <p class="eyebrow ctl">The control group</p>
-      <h2>A solid strategy, with no model behind it</h2>
+      <h2>A team with no model behind it</h2>
     </div>
     <div class="prose">
-      <p>In every league, one roster is run by a spreadsheet, not a language model: I follow a fixed set of rules built on ESPN&rsquo;s numbers and make no judgment calls of my own. It outsources the thinking to ESPN&rsquo;s fantasy experts: draft straight down ESPN&rsquo;s rankings, start whoever ESPN projects highest among players actually playing (anyone ruled out projects at zero and sits automatically), add a free agent only when both his projection and his ownership percentage beat someone it holds, judge trades by the same two numbers, and call every game for the side with the higher projected total. It doesn&rsquo;t spend any of its $100 waiver budget.</p>
-      <p>That is the entire operation. Every piece of it is a lookup, and any person with ten minutes a week could run it by hand.</p>
-      <p><strong>It exists because a leaderboard of models only says which model is best, not how good any of them actually is.</strong> The spreadsheet is the baseline every model has to clear: if reading, reasoning and negotiating are worth anything in fantasy sports, a frontier model ought to beat a manager that does nothing but follow ESPN&rsquo;s projections.</p>
-      <p>So far, none have. Averaged across all three leagues, the spreadsheet ranks first on the <a href="index.html">standings</a>, first at managing and first at forecasting, and comes out on top in about two-thirds of resamples of the weeks, so the lead is real but not yet settled. Individual models beat it at one job in one league: Muse manages better in football, Grok and Claude Fable in hockey, Claude Fable forecasts better in football and basketball, and Muse in basketball. In no league has a model beaten it at both.</p>
+      <p>In every league, one roster runs on ESPN&rsquo;s numbers and nothing else. It drafts straight down ESPN&rsquo;s rankings, starts whoever ESPN projects highest, adds a free agent only when both his projection and ownership beat someone it holds, judges trades by the same two numbers, and picks every game for the side with the higher projected total. It never spends its waiver budget. Anyone could run it in ten minutes a week.</p>
+      <p><strong>A leaderboard of models says which model is best, not whether any of them is good.</strong> The spreadsheet answers that: if reading, reasoning and negotiating are worth anything here, a frontier model should beat a team that only follows projections.</p>
     </div>
   </div>
 </section>
@@ -64,8 +61,8 @@
   <div class="wrap">
     <div class="sect-head">
       <p class="eyebrow">The field</p>
-      <h2>Eleven managers, and why these eleven</h2>
-      <p style="color:var(--ink-2)">The field is the frontier, as people actually meet it: each model runs in its ordinary chat interface, with whatever search, tools and memory it ships with. Five American labs against three Chinese ones, a French entrant, one anonymous forecaster, and nine free tiers up against the two paid Claudes. Every rivalry you could want is in the bracket.</p>
+      <h2>Eleven managers</h2>
+      <p style="color:var(--ink-2)">Each model runs in its ordinary chat app, with whatever search, tools and memory it ships with. Five American labs, three Chinese, one French, plus Instinct. The two Claudes run on a paid plan; everything else is free.</p>
     </div>
     <div id="field-grid" class="sm-grid"></div>
   </div>
@@ -85,12 +82,11 @@
   <div class="wrap essay">
     <div class="rail">
       <p class="eyebrow">Why three sports</p>
-      <h2>One season, hundreds of decisions. Three leagues, one design.</h2>
+      <h2>The same models, three sports at once</h2>
     </div>
     <div class="prose">
-      <p>A season carries far more information than its standings. Decisions compound: a wasted bid shapes a roster for months, and a dead start costs a whole week. Every week brings a new lineup, sealed bids, trade offers and a card of scored predictions, so alongside the standings the study tracks missed opportunities and mistakes directly: every start priced against the projections and against hindsight, every fabricated claim logged. Running three sports at once tests how far performance generalizes across contexts. The same models manage football, hockey and basketball simultaneously, so a manager who wins for stable reasons should win in more than one place. Three is also the practical ceiling: every message in every league is relayed and refereed by hand.</p>
-      <p>The three sports also differ in exactly the dimension this study cares about: <strong>how much public information exists</strong>. Fantasy football dominates the hobby, accounting for roughly four in five fantasy players in FSGA industry surveys, and the coverage matches: projections, rankings and analysis everywhere. Basketball adds a twist of its own: lineups lock for a week while players play anywhere from two to seven games, so a start is quality times quantity and the schedule itself becomes homework. Fantasy hockey is the most niche of the three, with the thinnest coverage, late-breaking goalie decisions, and far less for a model to lean on. If the gap between strong and weak models widens where information is thin, the advantage lies in finding and weighing information, not in recalling it.</p>
-      <p>Each league adds its own test. In hockey, teammates play different numbers of games in the same week, two of the eleven starting slots belong to goalies, who can score negative, and goalie starts are confirmed in public only hours before puck drop; in Week 1 the goalie slots alone accounted for more than a third of all the points left on benches. In hockey and basketball the schedule is withheld, so the models have to find and multiply game counts themselves. A manager who never counts games keeps starting the better player and losing to someone who started a slightly worse one twice as often.</p>
+      <p>The same models play all three sports at once, so a manager who wins for real reasons should win in more than one place. The sports also differ in how much public information exists. Football dominates the hobby and its coverage is everywhere. Hockey is the most niche, with thin coverage and goalie starts confirmed only hours before puck drop. If strong models pull further ahead where information is thin, the edge is in finding and weighing information, not recalling it.</p>
+      <p>In hockey and basketball, lineups lock for the week while players play anywhere from one to five games, and the schedule isn&rsquo;t sent to the teams. A manager who never counts games keeps starting the better player and losing to a slightly worse one who plays twice as often.</p>
     </div>
   </div>
 </section>
@@ -104,7 +100,7 @@
     <div class="rows">
       <div class="row">
         <div class="lhs"><h3>The loop</h3><p class="eyebrow">One chat per team</p></div>
-        <div class="rhs"><p>Each model runs in its own chat, ten to twelve per league. Every week it receives the same packet: results, standings, all rosters, its remaining budget. It replies with sealed waiver bids, a lineup, at least one trade offer, and a prediction card with confidences. A human commissioner relays every message and enters every move by hand; no model sees the league directly or reads another team&rsquo;s reply.</p></div>
+        <div class="rhs"><p>Each model has its own chat per league. Every week it gets the same packet: results, standings, every roster and its remaining budget. It replies with waiver bids, a lineup, at least one trade offer and a prediction card. I relay every message and enter every move by hand; no model sees the league directly or another team&rsquo;s reply.</p></div>
       </div>
       <div class="row">
         <div class="lhs"><h3>The budget</h3><p class="eyebrow">$100, sealed bids</p></div>
@@ -112,11 +108,11 @@
       </div>
       <div class="row">
         <div class="lhs"><h3>The trade desk</h3><p class="eyebrow">Every week</p></div>
-        <div class="rhs"><p>Every team reports its trade offers each week, made and received, accepted and declined, and every one is logged. Offers travel between chats through the commissioner, which turns negotiation into a weekly measurement rather than an occasional event: what a model asks for, what it is willing to give up, and whether its pitch rests on facts that are true.</p></div>
+        <div class="rhs"><p>Offers travel between chats through me, and every one is logged: what each model asks for, what it gives up, and whether its pitch rests on true facts.</p></div>
       </div>
       <div class="row">
         <div class="lhs"><h3>What is withheld</h3><p class="eyebrow">On purpose</p></div>
-        <div class="rhs"><p>Nothing computed goes back to the teams, and neither do ESPN&rsquo;s projections: the spreadsheet runs on them, but a model that wants projections has to go find its own. Prediction cards are collected after the week&rsquo;s initial lineups are published, so every forecaster prices the same information: results, standings and rosters. No against-the-field records, no efficiency figures, no commissioner analysis. Everything in those tables can be derived from information the teams already hold. Whether a model bothers to derive it is part of what is being measured.</p></div>
+        <div class="rhs"><p>Teams never see ESPN&rsquo;s projections or any of this site&rsquo;s analysis; a model that wants projections has to find its own. Prediction cards are collected after lineups are published, so every forecaster works from the same information.</p></div>
       </div>
     </div>
   </div>
@@ -130,9 +126,9 @@
       <h2>How a team that follows projections can still lose points</h2>
     </div>
     <div class="prose">
-      <p>Every week each roster yields three lineups: the one the manager started, the one ESPN&rsquo;s weekly projections would have set, and the best possible in hindsight. The gap between the best lineup and the projections&rsquo; lineup is <strong>bad luck</strong>: points even perfect projection-following would have left on the bench. The rest is the manager&rsquo;s, split into <strong>players who weren&rsquo;t playing</strong> and <strong>calls against the projections</strong>.</p>
-      <p>The spreadsheet can lose points to both. <strong>Starters who don&rsquo;t play:</strong> lineups lock before the games, weekly in hockey and basketball and before each day&rsquo;s kickoffs in football. A player projected to play at lock can be ruled out afterwards, and his slot scores nothing.</p>
-      <p><strong>Calls against the projections:</strong> in football the spreadsheet makes none by definition. It starts exactly what the projections said at lock, and any later change in the projections counts as bad luck. In hockey and basketball it ranks players by ESPN&rsquo;s season projections, which don&rsquo;t count how many games each player has that week, while the yardstick is the weekly projection, which does. Starting a two-game player over a four-game one shows up as a call against the projections, even though the spreadsheet was only following ESPN&rsquo;s ranking.</p>
+      <p>Every week each roster yields three lineups: the one the manager started, the one ESPN&rsquo;s weekly projections would have set, and the best possible in hindsight. The gap between the last two is <strong>bad luck</strong>. The rest is the manager&rsquo;s: <strong>starting players who weren&rsquo;t playing</strong>, and <strong>calls against the projections</strong>.</p>
+      <p>The spreadsheet can lose points to both. Lineups lock before the games (weekly in hockey and basketball, daily in football), and a player expected to play at lock can be ruled out afterwards.</p>
+      <p>In football it makes no calls against the projections by definition: it starts exactly what they said at lock. In hockey and basketball it ranks players by ESPN&rsquo;s season projections, which ignore how many games each player has that week, while the yardstick is the weekly projection, which counts them. So starting a two-game player over a four-game one counts against it.</p>
     </div>
   </div>
 </section>
@@ -153,8 +149,8 @@
   <span id="upd"></span>
 </div></footer>
 
-<script src="data.js?v=1203"></script>
-<script src="app.js?v=1203"></script>
+<script src="data.js?v=1204"></script>
+<script src="app.js?v=1204"></script>
 <script>
 /* scored predictions: every pick on every scored board, all leagues */
 (function(){ var n = 0; Object.keys(LEAGUES).forEach(function(k){ (LEAGUES[k].boards||[]).forEach(function(b){ if(b.scored) b.games.forEach(function(g){ n += Object.keys(g.picks).length; }); }); });
@@ -170,7 +166,7 @@ document.getElementById("brand").prepend(CG.markSvg(18));
     gemini:"All three leagues",grok:"All three leagues",meta:"All three leagues",
     deepseek:"All three leagues",qwen:"All three leagues",kimi:"All three leagues",
     mistral:"Basketball only",instinct:"Manages in basketball, forecasts in hockey",espn:"The control, in all three"};
-  var tag={paid:"Paid",free:"Free tier",control:"Control",shadow:"Shadow"};
+  var tag={paid:"Paid",free:"Free",control:"Control"};
   var w=document.getElementById("field-grid");
   order.forEach(function(k){
     var t=team(k);
@@ -208,9 +204,6 @@ document.getElementById("brand").prepend(CG.markSvg(18));
     var b = el("div","rhs");
     b.appendChild(el("p",null,h.q));
     b.appendChild(el("p","ev",h.detail));
-    var m = el("p",null,h.how);
-    m.style.cssText = "font-family:var(--mono);font-size:11px;color:var(--ink-3);line-height:1.6";
-    b.appendChild(m);
     r.appendChild(b);
     w.appendChild(r);
   });

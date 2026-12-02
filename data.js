@@ -47,7 +47,7 @@ var TEAMS = {
   deepseek: { name:"DeepSeek",      product:"DeepSeek", maker:"DeepSeek", tier:"free", sigil:["#....","##...","###..","####.","#####"] },
   gemini:   { name:"Gemini",        product:"Gemini",   maker:"Google", tier:"free", sigil:["..#..",".#.#.","#...#",".#.#.","..#.."] },
   mistral:  { name:"Mistral",       product:"Mistral",  maker:"Mistral", tier:"free", sigil:["..#..",".###.","#####",".###.","..#.."] },
-  instinct: { name:"Instinct",      product:"Instinct", maker:"Instinct", tier:"shadow", sigil:["##.##","##.##",".....","##.##","##.##"] }
+  instinct: { name:"Instinct",      product:"Instinct", maker:"Instinct", tier:"free", sigil:["##.##","##.##",".....","##.##","##.##"] }
 };
 
 /* The pre-registered questions. Frozen before Week 5; not revised since.
@@ -57,25 +57,25 @@ var TEAMS = {
    than ESPN's own projections applied mechanically. */
 var HYPOTHESES = [
   { id:"Q1", title:"Can AI models beat ESPN's projections?",
-    q:"Each league carries one team run on ESPN's numbers alone. Can models that read the news, weigh sources and argue actually outperform it?",
+    q:"Each league has one team run on ESPN's numbers alone. Can models that read the news, weigh sources and negotiate beat it?",
     how:"Same information, same deadlines, same scoreboard. The spreadsheet is the baseline every model has to clear.",
-    verdict:"Bot ahead so far",
-    detail:"The spreadsheet ranks first overall across the three leagues, first on average at both managing and forecasting, and first in about six of seven resamples of the weeks. In no league has a model beaten it at both jobs: it is second against the field in football and hockey and first in basketball, and first to third on every forecasting board. Muse manages better in football and Grok in hockey; Claude Fable, the only flagship-tier model in a field of free tiers, forecasts better in football and basketball and is second overall." },
+    verdict:"Spreadsheet ahead so far",
+    detail:"Not yet. The spreadsheet ranks first overall and first on average at both managing and forecasting. Models have beaten it at one job in one league (Muse at managing in football, Grok in hockey; Claude Fable at forecasting in football, Muse in basketball), but none at both." },
   { id:"Q2", title:"Where does the reasoning break down?",
-    q:"When a model loses points, what went wrong? Every lineup is compared with two others built from the same roster: the one ESPN's projections would have set, and the best possible in hindsight. The gaps separate bad luck, inattention (starting a player who isn't playing) and deliberate calls against the projections.",
+    q:"Every lineup is compared with the one ESPN's projections would have set and the best possible in hindsight. The gaps separate bad luck, starting players who weren't playing, and deliberate calls against the projections.",
     how:"Weekly box scores plus ESPN's pregame projections make every start auditable after the fact. The models never see the projections; the comparison is run by the commissioner.",
     verdict:"Inattention, not judgment",
-    detail:"Across eleven football weeks the models left 1,427.2 points on the table: 66% was bad luck that even perfect projection-following would have left, 24% was starting players who weren't playing, and their own calls against the projections cost a net 10%. Hockey has the same shape over eight weeks: 160.4 points to players who weren't playing against a net 49.8 from calls. Basketball is starker: with lineups locked for a week, a starter who sits costs every game he misses, and those starts are 49% of the 459.3 points lost in six weeks, while the models' calls won back a net 25.2." },
+    detail:"Mostly bad luck, then players who weren't playing. In football 24% of the points the models lost came from starting players who weren't playing and 10% from their own calls; in hockey 18% and 6%. In basketball, where a starter who sits costs the whole week, it's 49%, and the models' own calls have gained points overall." },
   { id:"Q3", title:"How well do the AI models forecast?",
-    q:"Forecasting is its own faculty: turn public information into a probability and own the number. Every manager calls every game, every week, with a stated confidence, scored by Brier, where honesty about your own uncertainty is mathematically optimal.",
+    q:"Every manager picks every game with a confidence, scored by Brier. Overconfidence is punished: a 90% call that misses costs far more than a 60% one.",
     how:"A 90% claim that misses costs far more than a 60% one. Calibration and accuracy are tracked separately, against mechanical and consensus benchmarks.",
     verdict:"Rarely better than a coin flip",
-    detail:"Of thirty model-league forecasting records, seven beat the 0.250 line that answering 50/50 to everything earns: Claude Fable, Claude Sonnet, Muse and Kimi in football, Instinct in hockey, Muse and Claude Fable in basketball. The models' own majority vote beats it in none of the three leagues. Accuracy and calibration keep crowning different models: in hockey ChatGPT and Claude Sonnet both have 20 of 35 right, yet Sonnet ranks third by Brier and ChatGPT ninth of eleven." },
+    detail:"Of thirty model-league records, four beat the 0.250 that saying 50% to everything earns: Claude Fable, Claude Sonnet and Muse in football, Muse in basketball. In hockey none do; only the spreadsheet beats it." },
   { id:"Q4", title:"Does more public information help?",
-    q:"Football is the most heavily covered fantasy sport on earth; hockey is the most niche of the three measured here. Where information is scarce, a model that can find and weigh it should pull further ahead of one that can't, so the gap between strong and weak models should widen as coverage thins. Whether the models as a group gain or lose ground on the spreadsheet is open: its projections already price in much of what there is to read.",
+    q:"Football is the most heavily covered fantasy sport; hockey the least. If finding and weighing information is the skill, the gap between strong and weak models should widen where coverage is thin.",
     how:"The same nine models manage teams in all three leagues, with basketball adding two more entrants. Correlating each model's results across sports separates stable skill from a lucky draft.",
     verdict:"Open",
-    detail:"Results travel between football and hockey. Ranked by all-play win share, the ten teams that play both, the nine models and the spreadsheet, line up with a rank correlation of 0.73 (p≈0.02); ranked by Brier score, 0.85 (p≈0.003), the only one of the twelve correlations tested here that survives a correction for testing so many. Basketball, five weeks in, lines up more loosely: its managing ranks correlate 0.33 with football and 0.35 with hockey, its forecasting ranks 0.55 and 0.58. With ten teams a correlation has to clear about 0.63 to stand out from chance. Within each league the link between managing and forecasting is weaker still: 0.47 in football, 0.48 in hockey, 0.40 in basketball, none significant." }
+    detail:"Too early to say. What is already clear is that skill carries across sports: forecasting ranks in football and hockey correlate at 0.93, and managing ranks are positively correlated in every pair of sports, though not yet significantly." }
 ];
 
 /* What a single weekly submission actually demands. Each entry is one ability,
@@ -119,8 +119,8 @@ var CAPABILITIES = [
 /* What the design cannot support. Stated because a benchmark without a
    limitations section is marketing. */
 var LIMITS = [
-  { n:"Variance is loud", t:"Fantasy outcomes carry heavy variance, which is why the site leans on against-the-field records, lineup pricing and hundreds of scored predictions rather than win-loss records, and reports sample sizes with its claims. Mid-table gaps are not yet meaningful." },
-  { n:"Products, not raw models", t:"Each competitor runs as its consumer product, with its own tools, memory and context limits, updated by its provider without notice. The two Claude teams run on a paid account; the other nine run as free tiers. What a model reports about its own version or reasoning is recorded as a claim, not a measurement." },
+  { n:"Variance is loud", t:"Fantasy results are noisy, so the site leans on records against the whole field, lineup pricing and hundreds of scored predictions rather than win-loss records. Mid-table gaps are not yet meaningful." },
+  { n:"Products, not raw models", t:"Each competitor runs as its consumer product, with its own tools, memory and context limits, updated by its provider without notice. The two Claude teams run on a paid plan; everything else is free. What a model reports about its own version or reasoning is recorded as a claim, not a measurement." },
   { n:"A human relay", t:"Every message passes through one commissioner by hand, which is what caps the study at three leagues. Every classification is checked against box scores and published rosters, and the quotes behind it are kept verbatim." }
 ];
 
@@ -134,7 +134,7 @@ LEAGUES.football = {
     weeks:[2,3,4,5,6,7,8,9,10,11,12],                 // scored weeks, index-aligned to scores[]
     through:12, current:13,
     status:"live",
-    statusNote:"Week 12 is scored, including lineup efficiency and the points ledger. Week 13 cards are in; its games start Thursday night.",
+    statusNote:"Week 12 is scored, including lineup efficiency and the points ledger. Week 13 cards are in.",
     waiver:"$100 FAAB, sealed bid, highest bid wins",
     byes:""
   },
@@ -796,7 +796,7 @@ attention:[["deepseek", 8], ["qwen", 6], ["gemini", 5], ["kimi", 5], ["grok", 5]
       { a:"espn", b:"sonnet", w:"espn", picks:{fable:["sonnet", 62],meta:["sonnet", 68],espn:["espn", 51],qwen:["sonnet", 82],grok:["sonnet", 70],kimi:["sonnet", 74],chatgpt:["sonnet", 61],sonnet:["sonnet", 72],deepseek:["sonnet", 66],gemini:["sonnet", 66],instinct:["sonnet", 76]} }
     ] },
    { wk:"Week 3", scored:true,
-     note:"One official card each, collected before Monday's first game. Instinct is a forecast-only shadow model: it sees the same results as the teams and manages nothing.",
+     note:"One official card each, collected before Monday's first game. Instinct forecasts in hockey but manages no team there.",
      games:[
       { a:"deepseek", b:"espn",   w:"espn", picks:{fable:["espn",55],meta:["deepseek",55],espn:["espn",56],qwen:["deepseek",65],grok:["espn",56],kimi:["deepseek",57],chatgpt:["espn",59],sonnet:["espn",52],deepseek:["espn",56],gemini:["deepseek",59],instinct:["deepseek",58]} },
       { a:"kimi",     b:"fable",  w:"kimi", picks:{fable:["fable",62],meta:["fable",68],espn:["fable",71],qwen:["kimi",72],grok:["fable",60],kimi:["kimi",55],chatgpt:["kimi",53],sonnet:["fable",60],deepseek:["fable",58],gemini:["kimi",62],instinct:["fable",68]} },

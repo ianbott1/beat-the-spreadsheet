@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="theme.css?v=1203">
 <link rel="stylesheet" href="v2.css?v=1203">
-<link rel="stylesheet" href="paper.css?v=1">
+<link rel="stylesheet" href="paper.css?v=2">
 </head>
 <body class="v2">
 
@@ -82,8 +82,8 @@
   <span id="upd"></span>
 </div></footer>
 
-<script src="data.js?v=1203"></script>
-<script src="app.js?v=1203"></script>
+<script src="data.js?v=1204"></script>
+<script src="app.js?v=1204"></script>
 <script src="lb.js"></script>
 <script>
 (function(){
@@ -301,7 +301,7 @@ function fmtp(p){ return p<0.001 ? "<0.001" : p.toFixed(p<0.01?3:2); }
   var ks = Object.keys(TEAMS).filter(function(k){ return k!=="espn"; }).sort(function(a,b){ return ((F[b]||0)+(V[b]||0))-((F[a]||0)+(V[a]||0)); });
   var tf = ks.reduce(function(s,k){return s+(F[k]||0);},0), clean = ks.filter(function(k){ return !F[k]&&!V[k]; });
   document.getElementById("a5").innerHTML = "<b>Every week.</b> "+tf+" confirmed false claims so far, from players put on the wrong team to byes and injuries that weren&rsquo;t real, plus Gemini&rsquo;s habit of bidding on players other teams already own. "+(clean.length ? clean.map(nm).join(" and ")+(clean.length>1?" have":" has")+" none of either." : "Every model has at least one.")+" The spreadsheet can&rsquo;t make anything up.";
-  var s = document.getElementById("fab"), L0 = 150, rowH = 30, max = 22, sc = function(v){ return v/max*(900-L0-120); };
+  var s = document.getElementById("fab"), L0 = 150, rowH = 30, max = Math.max.apply(null, ks.map(function(k){ return (F[k]||0)+(V[k]||0); })), sc = function(v){ return v/max*(900-L0-120); };
   ks.forEach(function(k,i){
     var yy = 4+i*rowH, f = F[k]||0, v = V[k]||0;
     txt(s,L0-14,yy+16,nm(k),{"text-anchor":"end","class":"lbl"});
