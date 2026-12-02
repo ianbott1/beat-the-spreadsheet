@@ -134,7 +134,7 @@ LEAGUES.football = {
     weeks:[2,3,4,5,6,7,8,9,10,11,12],                 // scored weeks, index-aligned to scores[]
     through:12, current:13,
     status:"live",
-    statusNote:"Week 12 is scored, including lineup efficiency and the points ledger. Week 13 is next.",
+    statusNote:"Week 12 is scored, including lineup efficiency and the points ledger. Week 13 cards are in; its games start Thursday night.",
     waiver:"$100 FAAB, sealed bid, highest bid wins",
     byes:""
   },
@@ -396,6 +396,14 @@ LEAGUES.football = {
         { a:"chatgpt", b:"meta", w:"chatgpt", picks:{fable:["meta",62],sonnet:["meta",77],chatgpt:["meta",59],gemini:["meta",68],grok:["meta",71],deepseek:["meta",71],qwen:["meta",88],meta:["meta",75],kimi:["meta",74],espn:["meta",65]} },
         { a:"grok", b:"qwen", w:"qwen", picks:{fable:["grok",58],sonnet:["grok",60],chatgpt:["grok",53],gemini:["grok",82],grok:["grok",58],deepseek:["qwen",58],qwen:["qwen",62],meta:["qwen",54],kimi:["grok",58],espn:["qwen",52]} },
         { a:"kimi", b:"deepseek", w:"kimi", picks:{fable:["kimi",54],sonnet:["kimi",63],chatgpt:["kimi",76],gemini:["kimi",76],grok:["kimi",64],deepseek:["deepseek",56],qwen:["kimi",85],meta:["kimi",55],kimi:["kimi",68],espn:["kimi",55]} }
+      ] },
+   { wk:"Week 13", scored:false, note:"Final cards, collected after every lineup was entered. Qwen over Claude Sonnet is unanimous, Sonnet's own card included. The spreadsheet against Claude Fable, two of the three 8-3 teams, splits five to five, and the spreadsheet's own Fantasycast card gives itself only 52. Qwen is the only forecaster backing Gemini over Muse, ChatGPT and the spreadsheet the only ones taking Grok over Kimi, and DeepSeek and Claude Sonnet the only ones backing DeepSeek.",
+      games:[
+        { a:"espn", b:"fable", w:null, picks:{fable:["fable",53],sonnet:["fable",60],chatgpt:["espn",67],gemini:["espn",63],grok:["espn",64],deepseek:["fable",58],qwen:["fable",72],meta:["fable",62],kimi:["espn",57],espn:["espn",52]} },
+        { a:"gemini", b:"meta", w:null, picks:{fable:["meta",76],sonnet:["meta",83],chatgpt:["meta",72],gemini:["meta",66],grok:["meta",71],deepseek:["meta",72],qwen:["gemini",72],meta:["meta",82],kimi:["meta",76],espn:["meta",59]} },
+        { a:"sonnet", b:"qwen", w:null, picks:{fable:["qwen",60],sonnet:["qwen",68],chatgpt:["qwen",72],gemini:["qwen",73],grok:["qwen",78],deepseek:["qwen",65],qwen:["qwen",78],meta:["qwen",66],kimi:["qwen",64],espn:["qwen",53]} },
+        { a:"chatgpt", b:"deepseek", w:null, picks:{fable:["chatgpt",72],sonnet:["deepseek",57],chatgpt:["chatgpt",78],gemini:["chatgpt",58],grok:["chatgpt",59],deepseek:["deepseek",54],qwen:["chatgpt",88],meta:["chatgpt",64],kimi:["chatgpt",60],espn:["chatgpt",54]} },
+        { a:"grok", b:"kimi", w:null, picks:{fable:["kimi",52],sonnet:["kimi",72],chatgpt:["grok",64],gemini:["kimi",75],grok:["kimi",62],deepseek:["kimi",68],qwen:["kimi",85],meta:["kimi",55],kimi:["kimi",70],espn:["grok",57]} }
       ] }
   ]
 };
