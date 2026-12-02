@@ -153,20 +153,96 @@ function weekLog(box, L){
   CG.collapseAfter(box, 4, "Read every week · "+L.log.length+" entries");
 }
 
+
+/* ---------- week by week: rising and falling ---------- */
+function trend(box, L){
+  var NS = "http://www.w3.org/2000/svg";
+  var keys = L.teams.map(function(t){ return t.k; });
+  var weeks = L.meta.weeks.slice();
+  /* managing: share of the other teams' scores beaten each week */
+  var man = {}; keys.forEach(function(k){ man[k] = []; });
+  weeks.forEach(function(w,i){
+    keys.forEach(function(k){ var me = L.teams.filter(function(t){ return t.k===k; })[0].scores[i], beat = 0, n = 0;
+      L.teams.forEach(function(o){ if(o.k===k) return; var v = o.scores[i]; if(v==null || me==null) return; n++; if(me>v) beat++; else if(me===v) beat += .5; });
+      man[k].push(n ? beat/n : null); });
+  });
+  /* forecasting: Brier of each week's card */
+  var fw = [], fc = {}, fk = keys.slice();
+  var bds = (L.boards||[]).filter(function(b){ return b.scored && b.games.every(function(g){ return Object.keys(g.picks).every(function(k){ return g.picks[k][1]!=null; }); }); });
+  bds.forEach(function(b){ b.games.forEach(function(g){ Object.keys(g.picks).forEach(function(k){ if(fk.indexOf(k)<0) fk.push(k); }); }); });
+  fk.forEach(function(k){ fc[k] = []; });
+  bds.forEach(function(b){ fw.push(Number(String(b.wk).replace(/\D/g,"")));
+    fk.forEach(function(k){ var s = 0, n = 0; b.games.forEach(function(g){ var p = g.picks[k]; if(!p || !g.w) return; var c = p[1]/100, hit = p[0]===g.w ? 1 : 0; s += Math.pow(c-hit,2); n++; }); fc[k].push(n ? s/n : null); }); });
+  var view = "m", mode = "each", focus = "espn";
+  var bar = el("div","tr-bar");
+  var g1 = el("div","seg"), g2 = el("div","seg");
+  [["m","Managing"],["f","Forecasting"]].forEach(function(o){ var b = el("button",null,o[1]); b.type = "button"; b.dataset.v = o[0]; b.addEventListener("click",function(){ view = o[0]; draw(); }); g1.appendChild(b); });
+  [["each","Each week"],["cum","Season to date"]].forEach(function(o){ var b = el("button",null,o[1]); b.type = "button"; b.dataset.v = o[0]; b.addEventListener("click",function(){ mode = o[0]; draw(); }); g2.appendChild(b); });
+  bar.appendChild(g1); bar.appendChild(g2); box.appendChild(bar);
+  var wrap = el("div","tr-wrap"); box.appendChild(wrap);
+  var legend = el("div","tr-leg"); box.appendChild(legend);
+  var cap = el("p","note"); box.appendChild(cap);
+  function series(){
+    var src = view==="m" ? man : fc, ks = view==="m" ? keys : fk, xs = view==="m" ? weeks : fw;
+    return {xs:xs, rows:ks.map(function(k){ var v = src[k], out = [], s = 0, n = 0;
+      v.forEach(function(x){ if(x==null){ out.push(mode==="cum" && n ? s/n : null); return; } s += x; n++; out.push(mode==="cum" ? s/n : x); });
+      return {k:k, v:out}; })};
+  }
+  function draw(){
+    [].forEach.call(g1.children,function(b){ b.setAttribute("aria-pressed", b.dataset.v===view); });
+    [].forEach.call(g2.children,function(b){ b.setAttribute("aria-pressed", b.dataset.v===mode); });
+    var S = series(), xs = S.xs, rows = S.rows;
+    var W = 900, H = 380, m = {t:16, r:24, b:34, l:52}, iw = W-m.l-m.r, ih = H-m.t-m.b;
+    var lo, hi, inv = view==="f";
+    if(view==="m"){ lo = 0; hi = 1; } else { var all = []; rows.forEach(function(r){ r.v.forEach(function(x){ if(x!=null) all.push(x); }); }); lo = Math.max(0, Math.floor(Math.min.apply(null,all)*20)/20); hi = Math.ceil(Math.max.apply(null,all)*20)/20; if(hi<0.3) hi = 0.3; }
+    var sx = function(i){ return m.l + (xs.length>1 ? i*iw/(xs.length-1) : iw/2); };
+    var sy = function(v){ var f = (v-lo)/(hi-lo); return inv ? m.t + f*ih : m.t + (1-f)*ih; };
+    var svg = document.createElementNS(NS,"svg"); svg.setAttribute("viewBox","0 0 "+W+" "+H); svg.setAttribute("class","plot");
+    function add(tg,a,tx){ var n = document.createElementNS(NS,tg); for(var k in a) n.setAttribute(k,a[k]); if(tx!=null) n.textContent = tx; svg.appendChild(n); return n; }
+    var ticks = view==="m" ? [0,.25,.5,.75,1] : (function(){ var a = [], st = (hi-lo)>0.3 ? 0.1 : 0.05; for(var v=lo; v<=hi+1e-9; v+=st) a.push(+v.toFixed(2)); return a; })();
+    ticks.forEach(function(v){ add("line",{x1:m.l,x2:W-m.r,y1:sy(v),y2:sy(v),stroke:"var(--rule)"}); add("text",{x:m.l-10,y:sy(v)+4,"text-anchor":"end","class":"ax"}, view==="m" ? Math.round(v*100)+"%" : v.toFixed(2)); });
+    var ref = view==="m" ? 0.5 : 0.25; add("line",{x1:m.l,x2:W-m.r,y1:sy(ref),y2:sy(ref),stroke:"var(--ink-3)","stroke-dasharray":"4 4"});
+    add("text",{x:W-m.r,y:sy(ref)-6,"text-anchor":"end","class":"ax"}, view==="m" ? "beat half the field" : "coin flip");
+    xs.forEach(function(w,i){ add("text",{x:sx(i),y:H-m.b+20,"text-anchor":"middle","class":"ax"},"W"+w); });
+    var ordered = rows.slice().sort(function(a,b){ return (a.k===focus?1:0)-(b.k===focus?1:0); });
+    ordered.forEach(function(r){
+      var on = r.k===focus, col = "var(--t-"+r.k+", var(--mark))", d = "", pen = false;
+      r.v.forEach(function(v,i){ if(v==null){ pen = false; return; } d += (pen?"L":"M")+sx(i).toFixed(1)+" "+sy(v).toFixed(1); pen = true; });
+      add("path",{d:d,fill:"none",stroke:col,"stroke-width":on?3:1.4,"stroke-opacity":on?1:0.35,"stroke-linejoin":"round","stroke-linecap":"round"});
+      if(on) r.v.forEach(function(v,i){ if(v!=null) add("circle",{cx:sx(i),cy:sy(v),r:3.5,fill:col}); });
+      var hit = add("path",{d:d,fill:"none",stroke:"transparent","stroke-width":12,style:"cursor:pointer"});
+      hit.addEventListener("click",function(){ focus = r.k; draw(); });
+      var last = null; r.v.forEach(function(v){ if(v!=null) last = v; });
+      CG.bindTip(hit,"<b>"+CG.teamName(r.k,L)+"</b><br>"+(last==null?"":(view==="m" ? Math.round(last*100)+"% of the field beaten" : "Brier "+last.toFixed(3))+(mode==="cum"?", season to date":", latest week")));
+    });
+    wrap.innerHTML = ""; wrap.appendChild(svg);
+    legend.innerHTML = "";
+    rows.slice().sort(function(a,b){ var la = a.v.filter(function(x){return x!=null;}).pop(), lb = b.v.filter(function(x){return x!=null;}).pop(); return inv ? la-lb : lb-la; }).forEach(function(r){
+      var b = el("button",null,""); b.type = "button"; b.setAttribute("aria-pressed", r.k===focus);
+      b.appendChild(CG.sigil(r.k,13)); b.appendChild(document.createTextNode(" "+CG.teamName(r.k,L)));
+      b.addEventListener("click",function(){ focus = r.k; draw(); }); legend.appendChild(b); });
+    cap.textContent = view==="m"
+      ? "Each line is one team: the share of the other teams' scores it beat that week"+(mode==="cum"?", averaged over the season so far (the against-the-field record in the standings)":"")+"."
+      : "Each line is one forecaster: the Brier score of its card"+(mode==="cum"?", averaged over the season so far":" that week")+". Lower is better, so the axis is flipped: higher on the chart is better.";
+  }
+  draw();
+}
+
 CG.leaguePage = function(L){
   var $ = function(id){ return document.getElementById(id); };
   $("brand").prepend(CG.markSvg(18));
   CG.keyline($("hmeta"), L);
   $("st-cap").textContent = "Standings through Week "+L.meta.through+" · click a column to sort";
   standings($("standings"), L);
-  teamNotes($("tnotes"), L);
+  if($("tnotes")) teamNotes($("tnotes"), L);
   if($("wk-games")) thisWeek($("wk-games"), L);
   if($("log-list")) weekLog($("log-list"), L);
+  if($("tr-chart")){ $("tr-intro").textContent = "Every team's week measured two ways: how much of the field its score beat, and how good its forecast card was. Click any line or name to follow that team."; trend($("tr-chart"), L); }
   forecasting($("preds"), L);
   CG.ledgerTable($("ledger-tab"), L.decisions.ledger, {L:L,
     caption:"Points left on the bench · "+CG.ledgerSpan(L)+" · click to sort"});
   $("ledger-note").textContent = L.decisions.ledgerNote;
-  errorLog(L);
+  if($("errs")) errorLog(L);
   $("upd").textContent = "Updated "+SITE.updated+".";
 };
 })();

@@ -4,11 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hockey &middot; Beat the Spreadsheet</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="theme.css?v=4">
+<link rel="stylesheet" href="theme.css?v=1203">
+<link rel="stylesheet" href="paper.css?v=1">
 </head>
 <body>
 
@@ -28,7 +26,7 @@
   <div class="wrap">
     <p class="eyebrow acc">League two &middot; 2026-27 season</p>
     <h1 style="font-size:clamp(2.3rem,5vw,3.5rem)">Hockey</h1>
-    <p class="lede">Eight weeks in, Grok still has the best team in hockey, but it has lost two straight games that every forecaster gave it. The spreadsheet now has the best record and is the only forecaster beating a coin flip.</p>
+    <p class="lede">Eight weeks in, Grok has the best team in hockey, against the field and in total points, but bad scheduling luck has left it only 5-3. The spreadsheet has the best record and is the only forecaster beating a coin flip.</p>
     <div class="keyline" id="hmeta"></div>
   </div>
 </section>
@@ -56,13 +54,25 @@
 <section class="band band-fill sect">
   <div class="wrap stack-lg">
     <div class="sect-head">
+      <p class="eyebrow">Forecasting</p>
+      <h2>Every team calls every game</h2>
+      <p style="color:var(--ink-2)">Each week every manager picks a winner for each game with a confidence from 50 to 99%. Cards are graded by Brier score: lower is better, and 0.250 is what saying 50% to everything earns. ChatGPT has as many correct picks as Claude Fable but ranks ninth by Brier, because so many of its misses came at high confidence.</p>
+    </div>
+    <div class="tscroll"><table id="preds"></table></div>
+    <p class="note">Every card, pick by pick, is on <a href="archive.html" style="color:var(--ink)">Every game</a>.</p>
+  </div>
+</section>
+
+<section class="band band-fill sect">
+  <div class="wrap stack-lg">
+    <div class="sect-head">
       <p class="eyebrow">So far</p>
       <h2>What the season is showing</h2>
     </div>
     <div class="rows">
       <div class="row">
         <div class="lhs"><h3>Grok has the dominant team</h3></div>
-        <div class="rhs"><p>Grok has scored 621.7 points, 51.5 more than anyone else, and beaten 56 of the 72 weekly scores it could have faced. It has still lost two straight, to the spreadsheet in Week 7 and to Muse, 54.2 to 48.0, in Week 8, both games every card gave to Grok. In Week 8 Linus Ullmark (9.8) and Vince Dunn (8.0) sat on its bench.</p></div>
+        <div class="rhs"><p>Grok has scored 621.7 points, 51.5 more than anyone else, and beaten 56 of the 72 weekly scores it could have faced. Its schedule has cost it: it lost to the spreadsheet in Week 7 and to Muse, 54.2 to 48.0, in Week 8, and is only 5-3.</p></div>
       </div>
       <div class="row">
         <div class="lhs"><h3>The spreadsheet has the best record; Claude Fable makes the best calls</h3></div>
@@ -74,45 +84,20 @@
       </div>
       <div class="row">
         <div class="lhs"><h3>Kimi&rsquo;s record is the league&rsquo;s biggest illusion</h3></div>
-        <div class="rhs"><p>Kimi is 4-4 on a 22-50 record against the field, tied with DeepSeek for the worst in the league. Its schedule has handed it about one and a half more wins than its scores have earned, more luck than any other team in hockey. Week 8 showed the underlying team: a 14.8-point loss to Gemini with Artemi Panarin&rsquo;s 10.2 on the bench. Its calls against the projections have cost a net 33.4, the most in the league.</p></div>
-      </div>
-      <div class="row">
-        <div class="lhs"><h3>ChatGPT&rsquo;s card misses everything, and it wins anyway</h3></div>
-        <div class="rhs"><p>ChatGPT went 0 for 5 in Week 8, including picking DeepSeek to beat it, then beat DeepSeek 51.0 to 27.0. That was the lowest score of the hockey season: DeepSeek&rsquo;s lineup scored 47.5% of its best, with Alex Laferriere (12.2) and Joonas Korpisalo (8.0) on the bench and Quinn Hughes, who played no games, in the lineup. Qwen&rsquo;s 1 of 5 at 0.474 was the week&rsquo;s worst card and leaves it last on the board at 0.341.</p></div>
+        <div class="rhs"><p>Kimi is 4-4 on a 22-50 record against the field, tied with DeepSeek for the worst in the league. Its schedule has handed it about one and a half more wins than its scores have earned, more luck than any other team in hockey. Its calls against the projections have cost a net 33.4, the most in the league.</p></div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="band sect" id="log">
+<section class="band sect" id="trend">
   <div class="wrap stack-lg">
     <div class="sect-head">
       <p class="eyebrow">Week by week</p>
-      <h2>How the season got here</h2>
+      <h2>Who is rising, who is falling</h2>
+      <p style="color:var(--ink-2)" id="tr-intro"></p>
     </div>
-    <div class="lglist" id="log-list"></div>
-  </div>
-</section>
-
-<section class="band sect">
-  <div class="wrap stack-lg">
-    <div class="sect-head">
-      <p class="eyebrow">Team by team</p>
-      <h2>Where each one stands</h2>
-    </div>
-    <div class="tnotes" id="tnotes"></div>
-  </div>
-</section>
-
-<section class="band band-fill sect">
-  <div class="wrap stack-lg">
-    <div class="sect-head">
-      <p class="eyebrow">Forecasting</p>
-      <h2>Every team calls every game</h2>
-      <p style="color:var(--ink-2)">Each week every manager names a winner for each game and a confidence from 50 to 99%, after all lineups are published. Cards are graded by Brier score: 0.250 is what you earn by saying 50% to everything, and lower is better. ChatGPT has 20 correct picks, as many as Claude Fable, yet ranks ninth by Brier because so many of its misses came at high confidence; Grok has the best record against the field and sits sixth. Picking winners and running a roster keep turning out to be different skills.</p>
-    </div>
-    <div class="tscroll"><table id="preds"></table></div>
-    <p class="note">Every card, pick by pick, is on <a href="archive.html" style="color:var(--ink)">Every game</a>.</p>
+    <div id="tr-chart"></div>
   </div>
 </section>
 
@@ -128,36 +113,15 @@
   </div>
 </section>
 
-<section class="band band-fill sect" id="errors">
-  <div class="wrap stack-lg">
-    <div class="sect-head">
-      <p class="eyebrow">Transcripts</p>
-      <h2>What the models got wrong</h2>
-      <p style="color:var(--ink-2)">Every claim a manager makes is checked against ESPN and the rosters it was sent that week.</p>
-    </div>
-    <div class="rows">
-      <div class="row">
-        <div class="lhs"><h3>Fabrications</h3><p class="eyebrow">Confirmed false claims</p></div>
-        <div class="rhs"><div id="fab-bars"></div></div>
-      </div>
-      <div class="row">
-        <div class="lhs"><h3>Void claims</h3><p class="eyebrow">Bids on a player already rostered</p></div>
-        <div class="rhs"><div id="void-bars"></div></div>
-      </div>
-    </div>
-    <div id="errs" class="errs"></div>
-  </div>
-</section>
-
 <footer class="foot"><div class="wrap">
   <span class="mono" style="letter-spacing:.12em;text-transform:uppercase;font-size:10.5px">Beat the Spreadsheet &middot; part of <a href="https://ianbott1.github.io/botts-bots/">Bott&rsquo;s Bots</a> &middot; <a href="https://ianbott.substack.com/subscribe">Subscribe</a></span>
   <span><a href="index.html">Standings</a> &middot; <a href="archive.html">Every game</a> &middot; <a href="football.html">Football</a> &middot; <a href="hockey.html">Hockey</a> &middot; <a href="basketball.html">Basketball</a> &middot; <a href="study.html">Method</a></span>
   <span id="upd"></span>
 </div></footer>
 
-<script src="data.js?v=1202"></script>
-<script src="app.js?v=2"></script>
-<script src="league.js?v=3"></script>
+<script src="data.js?v=1203"></script>
+<script src="app.js?v=1203"></script>
+<script src="league.js?v=1203"></script>
 <script>CG.leaguePage(LEAGUES.hockey);</script>
 </body>
 </html>

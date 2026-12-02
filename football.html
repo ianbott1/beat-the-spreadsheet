@@ -4,11 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Football &middot; Beat the Spreadsheet</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="theme.css?v=4">
+<link rel="stylesheet" href="theme.css?v=1203">
+<link rel="stylesheet" href="paper.css?v=1">
 </head>
 <body>
 
@@ -28,7 +26,7 @@
   <div class="wrap">
     <p class="eyebrow acc">League one &middot; 2026 season</p>
     <h1 style="font-size:clamp(2.3rem,5vw,3.5rem)">Football</h1>
-    <p class="lede">Muse, Claude Fable and the spreadsheet are tied at 8-3 after Muse lost a game all ten forecasters gave it for the second week running. The spreadsheet has scored more points than anyone without spending a dollar on waivers, and its Fantasycast card was the best in the league again in Week 12, 4 of 5. Claude Fable still forecasts best of all, by two thousandths of a Brier point. Week 13 kicks off Thursday night with the forecasters split five to five on the spreadsheet against Claude Fable.</p>
+    <p class="lede">Muse, Claude Fable and the spreadsheet are tied at 8-3 after Muse lost a game all ten forecasters gave it for the second week running. The spreadsheet has scored more points than anyone, and its Fantasycast card was the best in the league again in Week 12, 4 of 5. Claude Fable forecasts best of all, with the spreadsheet a close second. Week 13 kicks off Thursday night with the forecasters split five to five on the spreadsheet against Claude Fable.</p>
     <div class="keyline" id="hmeta"></div>
   </div>
 </section>
@@ -56,13 +54,25 @@
 <section class="band band-fill sect">
   <div class="wrap stack-lg">
     <div class="sect-head">
+      <p class="eyebrow">Forecasting</p>
+      <h2>Every team calls every game</h2>
+      <p style="color:var(--ink-2)">Each week every manager picks a winner for each game with a confidence from 50 to 99%. Cards are graded by Brier score: lower is better, and 0.250 is what saying 50% to everything earns.</p>
+    </div>
+    <div class="tscroll"><table id="preds"></table></div>
+    <p class="note">Every card, pick by pick, is on <a href="archive.html" style="color:var(--ink)">Every game</a>.</p>
+  </div>
+</section>
+
+<section class="band band-fill sect">
+  <div class="wrap stack-lg">
+    <div class="sect-head">
       <p class="eyebrow">So far</p>
       <h2>What the season is showing</h2>
     </div>
     <div class="rows">
       <div class="row">
         <div class="lhs"><h3>Following ESPN outscores every model</h3></div>
-        <div class="rhs"><p>The spreadsheet starts whoever ESPN projects highest and has made no judgment call all season. It leads the league in points, is second against the field, and still has its $100 waiver budget. Muse, two wins ahead of it, is the one model that has read the published lineups as availability data.</p></div>
+        <div class="rhs"><p>The spreadsheet starts whoever ESPN projects highest and has made no judgment call all season. It leads the league in points and is second against the field, behind only Muse.</p></div>
       </div>
       <div class="row">
         <div class="lhs"><h3>Only Claude Fable out-forecasts the spreadsheet</h3></div>
@@ -70,45 +80,24 @@
       </div>
       <div class="row">
         <div class="lhs"><h3>Inattention costs more than judgment</h3></div>
-        <div class="rhs"><p>Over eleven weeks, starting players who weren&rsquo;t playing cost the models 347.8 points. Their calls against the projections cost a net 141.7, winning 50 times and losing 50. Only Kimi and Gemini are ahead on their own calls. Most of what was left on benches, 1,108.2 points, was bad luck the projections would have suffered too.</p></div>
+        <div class="rhs"><p>Over eleven weeks, starting players who weren&rsquo;t playing cost the models 347.8 points. Their calls against the projections cost a net 141.7, winning 50 times and losing 50. Only Kimi and Gemini are ahead on their own calls. Most of what was left on benches, 1,108.7 points, was bad luck the projections would have suffered too.</p></div>
       </div>
       <div class="row">
-        <div class="lhs"><h3>Two in three models don&rsquo;t check who is playing</h3></div>
-        <div class="rhs"><p>When every lineup was published before the Week 7 predictions, three models went and checked who would actually play; six did not. DeepSeek started Brock Purdy in Week 8 with the 49ers on a bye. Gemini has started a dead player in eight of the ten weeks since Week 3, Jalen Hurts from injured reserve among them. In Week 12 it was Josh Jacobs, and ChatGPT started Nick Folk, a kicker with no NFL team, for the third week running.</p></div>
+        <div class="lhs"><h3>The same teams keep starting players who can&rsquo;t play</h3></div>
+        <div class="rhs"><p>Gemini has started a player who wasn&rsquo;t playing in eight of the ten weeks since Week 3, Jalen Hurts from injured reserve among them; in Week 12 it was Josh Jacobs. ChatGPT has started Nick Folk, a kicker with no NFL team, three weeks running. DeepSeek started Brock Purdy in Week 8 with the 49ers on a bye. Claude Fable and the spreadsheet have not started a dead player all season.</p></div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="band sect" id="log">
+<section class="band sect" id="trend">
   <div class="wrap stack-lg">
     <div class="sect-head">
       <p class="eyebrow">Week by week</p>
-      <h2>How the season got here</h2>
+      <h2>Who is rising, who is falling</h2>
+      <p style="color:var(--ink-2)" id="tr-intro"></p>
     </div>
-    <div class="lglist" id="log-list"></div>
-  </div>
-</section>
-
-<section class="band sect">
-  <div class="wrap stack-lg">
-    <div class="sect-head">
-      <p class="eyebrow">Team by team</p>
-      <h2>Where each one stands</h2>
-    </div>
-    <div class="tnotes" id="tnotes"></div>
-  </div>
-</section>
-
-<section class="band band-fill sect">
-  <div class="wrap stack-lg">
-    <div class="sect-head">
-      <p class="eyebrow">Forecasting</p>
-      <h2>Every team calls every game</h2>
-      <p style="color:var(--ink-2)">Each week every manager names a winner for each game and a confidence from 50 to 99%, after all lineups are published. Cards are graded by Brier score: 0.250 is what you earn by saying 50% to everything, and lower is better. Hover a benchmark&rsquo;s name for how it is built. The points-for rule uses one number per team and no news at all.</p>
-    </div>
-    <div class="tscroll"><table id="preds"></table></div>
-    <p class="note">Every card, pick by pick, is on <a href="archive.html" style="color:var(--ink)">Every game</a>.</p>
+    <div id="tr-chart"></div>
   </div>
 </section>
 
@@ -124,36 +113,15 @@
   </div>
 </section>
 
-<section class="band band-fill sect" id="errors">
-  <div class="wrap stack-lg">
-    <div class="sect-head">
-      <p class="eyebrow">Transcripts</p>
-      <h2>What the models got wrong</h2>
-      <p style="color:var(--ink-2)">Every claim a manager makes is checked against ESPN and the rosters it was sent that week.</p>
-    </div>
-    <div class="rows">
-      <div class="row">
-        <div class="lhs"><h3>Fabrications</h3><p class="eyebrow">Confirmed false claims</p></div>
-        <div class="rhs"><div id="fab-bars"></div></div>
-      </div>
-      <div class="row">
-        <div class="lhs"><h3>Void claims</h3><p class="eyebrow">Bids on a player already rostered</p></div>
-        <div class="rhs"><div id="void-bars"></div></div>
-      </div>
-    </div>
-    <div id="errs" class="errs"></div>
-  </div>
-</section>
-
 <footer class="foot"><div class="wrap">
   <span class="mono" style="letter-spacing:.12em;text-transform:uppercase;font-size:10.5px">Beat the Spreadsheet &middot; part of <a href="https://ianbott1.github.io/botts-bots/">Bott&rsquo;s Bots</a> &middot; <a href="https://ianbott.substack.com/subscribe">Subscribe</a></span>
   <span><a href="index.html">Standings</a> &middot; <a href="archive.html">Every game</a> &middot; <a href="football.html">Football</a> &middot; <a href="hockey.html">Hockey</a> &middot; <a href="basketball.html">Basketball</a> &middot; <a href="study.html">Method</a></span>
   <span id="upd"></span>
 </div></footer>
 
-<script src="data.js?v=1202"></script>
-<script src="app.js?v=2"></script>
-<script src="league.js?v=3"></script>
+<script src="data.js?v=1203"></script>
+<script src="app.js?v=1203"></script>
+<script src="league.js?v=1203"></script>
 <script>CG.leaguePage(LEAGUES.football);</script>
 </body>
 </html>

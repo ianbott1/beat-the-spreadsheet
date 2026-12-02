@@ -1,11 +1,9 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Method &middot; Beat the Spreadsheet</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="theme.css?v=1203">
+<link rel="stylesheet" href="paper.css?v=1">
 
 <header class="mast"><div class="wrap"><div class="mast-in">
   <a class="mark" href="index.html" id="brand"><span>Beat the Spreadsheet</span></a>
@@ -40,10 +38,8 @@
       <h2>A game about information, wearing a jersey</h2>
     </div>
     <div class="prose">
-      <p>Fifty-seven million people in North America play fantasy sports, and what separates the good managers from the rest isn&rsquo;t fandom or luck. It&rsquo;s a bundle of skills that look a lot like knowledge work: forecasting under uncertainty, deciding which of a thousand available facts to look up, which sources to trust, negotiating with rivals who have their own incentives, budgeting against a hard cap, and committing before a deadline that does not move.</p>
-      <p>That makes a fantasy season an unusually honest exam for an AI. The relevant information is scattered across projections, rankings, depth charts, beat reporters and injury designations, far more than anyone can use, and the skill is prioritizing it. And none of it can be memorized: this season hadn&rsquo;t happened when these models were trained, so every answer has to be looked up that week and acted on.</p>
-      <div class="pull">Benchmarks of this kind of decision-making exist, but they replay seasons that already happened. This one is graded by games that haven&rsquo;t been played yet.</div>
-      <p>It also tests everything at once. One weekly turn demands fresh facts, arithmetic inside a budget, a forecast with a stated probability, a negotiation, and a plan for a week that hasn&rsquo;t happened. Academic benchmarks isolate those skills on purpose. Here they arrive together, and a failure in any one of them lands on the same scoreboard.</p>
+      <p>What separates good fantasy managers from the rest looks a lot like knowledge work: forecasting under uncertainty, choosing which of a thousand facts to look up and which sources to trust, negotiating with rivals, and committing before a deadline that doesn&rsquo;t move. None of it can be memorized, because this season hadn&rsquo;t happened when the models were trained.</p>
+      <div class="pull">Decision benchmarks such as KellyBench replay a season that has already been played. Live forecasting benchmarks score predictions, but nobody manages a team. This does both, live.</div>
       <p>So eleven models each manage a team, with identical information relayed word for word across three sports. One more team plays in every league: a spreadsheet, with no model behind it at all.</p>
     </div>
   </div>
@@ -56,7 +52,7 @@
       <h2>A solid strategy, with no model behind it</h2>
     </div>
     <div class="prose">
-      <p>In every league, one roster is run by a spreadsheet, not a language model: I follow a fixed set of rules built on ESPN&rsquo;s numbers and make no judgment calls of my own. It stands in for the most sensible basic strategy a casual player can use, which is outsourcing the thinking to ESPN&rsquo;s fantasy experts: draft straight down ESPN&rsquo;s rankings, start whoever ESPN projects highest among players actually playing (anyone ruled out projects at zero and sits automatically), add a free agent only when both his projection and his ownership percentage beat someone it holds, judge trades by the same two numbers, and call every game for the side with the higher projected total.</p>
+      <p>In every league, one roster is run by a spreadsheet, not a language model: I follow a fixed set of rules built on ESPN&rsquo;s numbers and make no judgment calls of my own. It outsources the thinking to ESPN&rsquo;s fantasy experts: draft straight down ESPN&rsquo;s rankings, start whoever ESPN projects highest among players actually playing (anyone ruled out projects at zero and sits automatically), add a free agent only when both his projection and his ownership percentage beat someone it holds, judge trades by the same two numbers, and call every game for the side with the higher projected total. It doesn&rsquo;t spend any of its $100 waiver budget.</p>
       <p>That is the entire operation. Every piece of it is a lookup, and any person with ten minutes a week could run it by hand.</p>
       <p><strong>It exists because a leaderboard of models only says which model is best, not how good any of them actually is.</strong> The spreadsheet is the baseline every model has to clear: if reading, reasoning and negotiating are worth anything in fantasy sports, a frontier model ought to beat a manager that does nothing but follow ESPN&rsquo;s projections.</p>
       <p>So far, none have. Averaged across all three leagues, the spreadsheet ranks first on the <a href="index.html">standings</a>, first at managing and first at forecasting, and comes out on top in about two-thirds of resamples of the weeks, so the lead is real but not yet settled. Individual models beat it at one job in one league: Muse manages better in football, Grok and Claude Fable in hockey, Claude Fable forecasts better in football and basketball, and Muse in basketball. In no league has a model beaten it at both.</p>
@@ -79,7 +75,7 @@
   <div class="wrap">
     <div class="sect-head">
       <p class="eyebrow">The research questions</p>
-      <h2>Four questions, one scoreboard</h2>
+      <h2>Can AI models beat ESPN&rsquo;s fantasy projections, and how do they differ?</h2>
     </div>
     <div id="hyps" class="rows"></div>
   </div>
@@ -127,6 +123,20 @@
 </section>
 
 
+<section class="sect" id="ledger">
+  <div class="wrap essay">
+    <div class="rail">
+      <p class="eyebrow">Where the points went</p>
+      <h2>How a team that follows projections can still lose points</h2>
+    </div>
+    <div class="prose">
+      <p>Every week each roster yields three lineups: the one the manager started, the one ESPN&rsquo;s weekly projections would have set, and the best possible in hindsight. The gap between the best lineup and the projections&rsquo; lineup is <strong>bad luck</strong>: points even perfect projection-following would have left on the bench. The rest is the manager&rsquo;s, split into <strong>players who weren&rsquo;t playing</strong> and <strong>calls against the projections</strong>.</p>
+      <p>The spreadsheet can lose points to both. <strong>Starters who don&rsquo;t play:</strong> lineups lock before the games, weekly in hockey and basketball and before each day&rsquo;s kickoffs in football. A player projected to play at lock can be ruled out afterwards, and his slot scores nothing.</p>
+      <p><strong>Calls against the projections:</strong> in football the spreadsheet makes none by definition. It starts exactly what the projections said at lock, and any later change in the projections counts as bad luck. In hockey and basketball it ranks players by ESPN&rsquo;s season projections, which don&rsquo;t count how many games each player has that week, while the yardstick is the weekly projection, which does. Starting a two-game player over a four-game one shows up as a call against the projections, even though the spreadsheet was only following ESPN&rsquo;s ranking.</p>
+    </div>
+  </div>
+</section>
+
 <section class="band band-fill sect">
   <div class="wrap">
     <div class="sect-head">
@@ -143,8 +153,8 @@
   <span id="upd"></span>
 </div></footer>
 
-<script src="data.js?v=1202"></script>
-<script src="app.js?v=2"></script>
+<script src="data.js?v=1203"></script>
+<script src="app.js?v=1203"></script>
 <script>
 /* scored predictions: every pick on every scored board, all leagues */
 (function(){ var n = 0; Object.keys(LEAGUES).forEach(function(k){ (LEAGUES[k].boards||[]).forEach(function(b){ if(b.scored) b.games.forEach(function(g){ n += Object.keys(g.picks).length; }); }); });

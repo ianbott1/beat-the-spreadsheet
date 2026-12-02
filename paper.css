@@ -1,0 +1,90 @@
+/* ============================================================
+   BEAT THE SPREADSHEET — paper layer
+   A printed ledger rather than a dark dashboard: warm paper,
+   black ink, hairline rules, square corners, a condensed sports-
+   page headline face, and one colour for the control: ledger green.
+   Loaded last; overrides tokens and the few hard-coded colours.
+   ============================================================ */
+@font-face{font-family:"Barlow Condensed";src:url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"IBM Plex Sans";src:url(fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"IBM Plex Sans";src:url(fonts/ibm-plex-sans-latin-500-normal.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"IBM Plex Sans";src:url(fonts/ibm-plex-sans-latin-600-normal.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Source Serif 4";src:url(fonts/source-serif-4-latin-standard-normal.woff2) format("woff2");font-weight:200 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Source Serif 4";src:url(fonts/source-serif-4-latin-standard-italic.woff2) format("woff2");font-weight:200 900;font-style:italic;font-display:swap}
+
+:root, :root[data-theme="dark"], :root:not([data-theme="light"]){
+  --paper:#F5F1E8;
+  --card:#EDE7DA;
+  --card-2:#E4DDCD;
+  --glass:#FBF8F2;
+  --head:#E9E3D5;
+  --grid:#DCD4C3;
+  --ink:#1B1A17;
+  --ink-2:#45423C;
+  --ink-3:#77726A;
+  --ink-4:#A39D92;
+  --rule:#D9D1C1;
+  --rule-2:#C4BBA8;
+  --silver:#1B1A17; --silver-2:#6E6A62;
+  --accent:#1B1A17;
+  --accent-soft:#E4DDCD;
+  --control:#127A45;
+  --control-soft:#DCEBDF;
+  --good:#1E7A45; --serious:#B5591C; --crit:#C0392B;
+  --mark:#9A9385; --mark-soft:#E4DDCD;
+  --luck:#C9C0AE; --calls:#D9A21B;
+
+  --t-fable:#D9792B; --t-sonnet:#8E5CC2; --t-chatgpt:#1F8A72; --t-gemini:#3E6FA8;
+  --t-grok:#B8960F; --t-meta:#3F8F4E; --t-kimi:#C9467A; --t-qwen:#7A8A1E;
+  --t-deepseek:#8A6040; --t-mistral:#C0392B; --t-instinct:#6E6A62; --t-espn:#127A45;
+
+  --display:"Barlow Condensed","Arial Narrow",sans-serif;
+  --serif:"Source Serif 4",Georgia,serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  color-scheme:light;
+}
+body{background:var(--paper);color:var(--ink)}
+h1,h2,.hero h1,.sect-head h2{font-family:var(--display);font-weight:700;letter-spacing:-.005em;text-transform:none}
+h1{font-size:clamp(2.8rem,6vw,4.6rem);line-height:.98}
+h2{font-size:clamp(1.8rem,2.8vw,2.5rem);line-height:1.02}
+.eyebrow{font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.sect-head .eyebrow,.rail .eyebrow{border-top:3px solid var(--ink);padding-top:8px;display:inline-block}
+.eyebrow.ctl{color:var(--control);border-top-color:var(--control)!important}
+
+.mast{background:rgba(245,241,232,.94);border-bottom:2px solid var(--ink)}
+.mark{font-family:var(--display);font-size:21px;font-weight:700;letter-spacing:0}
+.nav a{font-family:var(--body);font-weight:500;color:var(--ink-2)}
+.nav a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--ink)}
+.foot{border-top:2px solid var(--ink)}
+.band-fill{background:var(--card)}
+::selection{background:rgba(18,122,69,.22);color:var(--ink)}
+
+/* square ledger corners everywhere */
+.sheet,.seg,.tabs2.inline,.tr-leg button,.pill,.chip,.pc,.card,.panel,button,input,select{border-radius:0!important}
+.sheet{box-shadow:none;border:1px solid var(--ink);background:var(--glass)}
+.tabs2 button[aria-selected="true"]{box-shadow:inset 0 3px 0 var(--ink)}
+.seg button[aria-pressed="true"],.tr-leg button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+/* the hero glow and dark wash made sense on charcoal only */
+.mhero{background:none!important}
+.mhero::after{background:none!important}
+
+/* hard-coded dark-theme colours */
+.lb tr.ctl{background:linear-gradient(90deg,rgba(18,122,69,.10),rgba(18,122,69,0) 55%)}
+.chip.dead{border-color:rgba(181,89,28,.5);color:var(--serious)}
+.chip.dev{border-color:var(--rule-2);color:var(--ink-2)}
+.chip.up{border-color:rgba(192,57,43,.5);color:var(--crit)}
+.lu .fl.dead{background:rgba(181,89,28,.12);color:var(--serious)}
+.lu .fl.dev{background:rgba(27,26,23,.06);color:var(--ink-2)}
+.lu .fl.alt{background:rgba(27,26,23,.04);color:var(--ink-3)}
+.pc.wrong b{color:var(--crit)}
+.pc.ctl{border-color:var(--control)}
+.fbar .f .s{color:var(--calls)}
+.gs tbody tr:hover td:not(.rn){background:rgba(27,26,23,.035)}
+.gs tr.sel td:not(.rn){background:rgba(18,122,69,.08)}
+.tn-r,.wkg-n,.lg-w{font-family:var(--mono)!important}
+.wk-det summary{font-family:var(--mono)!important}

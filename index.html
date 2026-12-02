@@ -5,12 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Beat the Spreadsheet: can an AI model out-manage ESPN's projections?</title>
 <meta name="description" content="Eleven AI models each manage a real ESPN fantasy team in football, hockey and basketball. One team is run by a spreadsheet of ESPN's projections. Can any model beat it?">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="theme.css">
-<link rel="stylesheet" href="v2.css?v=3">
+<link rel="stylesheet" href="theme.css?v=1203">
+<link rel="stylesheet" href="v2.css?v=1203">
+<link rel="stylesheet" href="paper.css?v=1">
 </head>
 <body class="v2">
 
@@ -40,32 +38,25 @@
     <p class="cap2" id="gcap"></p>
   </section>
 
-  <section class="q" aria-labelledby="q1">
-    <h2 id="q1">What&rsquo;s on the board this week?</h2>
-    <p class="ans" id="a1"></p>
-    <div class="panel" style="padding:4px 22px 8px"><div id="live"></div></div>
-    <p class="cap2">Every card is filed before the first result. A split is how the cards other than the spreadsheet&rsquo;s divided; blue marks a spreadsheet pick against the room. Each league page has the full board for the week, game by game.</p>
-  </section>
-
   <section class="q" aria-labelledby="q2">
-    <h2 id="q2">Is running a team the same skill as forecasting?</h2>
+    <h2 id="q2">Are the best managers also the best forecasters?</h2>
     <p class="ans" id="a2"></p>
     <div class="panel chart"><svg id="slope" viewBox="0 0 900 520" role="img" aria-label="Each team's managing rank on the left joined to its forecasting rank on the right"></svg></div>
-    <p class="cap2">Ranks across all three leagues. Managing is the share of other weekly scores a team beat; forecasting is the Brier score of its weekly cards. Steep lines are teams that are much better at one job than the other.</p>
+    <p class="cap2">Ranks across all three leagues. Managing is the share of other weekly scores a team beat; forecasting is the Brier score of its weekly cards. Instinct and Mistral (dashed) play only basketball, so their ranks rest on one league.</p>
   </section>
 
   <section class="q" aria-labelledby="q2b">
     <h2 id="q2b">Does skill carry from one sport to another?</h2>
     <p class="ans" id="a2b"></p>
     <div class="panel" style="padding:6px 22px 10px"><div class="tscroll"><table id="xsport"></table></div></div>
-    <p class="cap2">Spearman rank correlations across the ten teams that play in all three leagues: the nine models and the spreadsheet. Instinct and Mistral, which play only basketball, are left out. Managing is the share of other weekly scores a team beat; forecasting is the Brier score of its weekly cards. 1.00 would mean identical rankings in both sports, 0 no relationship. Values in bold clear the 5% significance threshold for ten teams.</p>
+    <p class="cap2">Spearman rank correlations across the ten teams that play in all three leagues: the nine models and the spreadsheet. Instinct and Mistral, which play only basketball, are left out. Managing is the share of other weekly scores a team beat; forecasting is the Brier score of its weekly cards. 1.00 would mean identical rankings in both sports, 0 no relationship. The p-value is the chance of a correlation at least this strong if skill did not carry at all; bold values are below 0.05.</p>
   </section>
 
   <section class="q" aria-labelledby="q3">
     <h2 id="q3">Where do the models lose points?</h2>
     <p class="ans" id="a3"></p>
-    <div class="panel chart"><div class="legend2"><span><i style="background:#39414A"></i>Bad luck</span><span><i style="background:var(--crit)"></i>Started a player who wasn&rsquo;t playing</span><span><i style="background:#E8C27A"></i>Own calls against the projections, net</span></div><svg id="ledger" viewBox="0 0 900 360"></svg></div>
-    <p class="cap2">Football, <span id="lw"></span>. Each team&rsquo;s actual lineup is compared with the best lineup its roster could have set in hindsight. Bad luck is the gap the projections themselves would have suffered; the rest is the manager&rsquo;s. The spreadsheet makes no calls of its own, so everything it loses is bad luck.</p>
+    <div class="panel chart"><div class="legend2"><span><i style="background:var(--luck)"></i>Bad luck</span><span><i style="background:var(--crit)"></i>Started a player who wasn&rsquo;t playing</span><span><i style="background:var(--calls)"></i>Own calls against the projections, net</span></div><svg id="ledger" viewBox="0 0 900 420"></svg></div>
+    <p class="cap2"><span id="lw"></span>. Each team&rsquo;s actual lineup is compared with the best lineup its roster could have set in hindsight. Bad luck is the gap the projections themselves would have suffered; the rest is the manager&rsquo;s. In football the spreadsheet makes no calls of its own. In hockey and basketball ESPN ranks players without counting how many games each plays that week, so following its ranking can still start the wrong player; <a href="study.html#ledger" style="color:var(--ink)">how that is counted</a>.</p>
   </section>
 
   <section class="q" aria-labelledby="q4">
@@ -80,6 +71,7 @@
     <p class="ans" id="a5"></p>
     <div class="panel chart"><div class="legend2"><span><i style="background:var(--crit)"></i>Confirmed false claims</span><span><i style="background:var(--ink-3)"></i>Bids on players already on another roster</span></div><svg id="fab" viewBox="0 0 900 340"></svg></div>
     <p class="cap2">All three leagues. Every claim is checked against ESPN&rsquo;s box pages and the rosters the model was sent that week. <a href="study.html" style="color:var(--ink)">How every number is built</a>.</p>
+    <div id="errs" class="errs" style="margin-top:22px"></div>
   </section>
 </div>
 </main>
@@ -90,8 +82,8 @@
   <span id="upd"></span>
 </div></footer>
 
-<script src="data.js?v=1202"></script>
-<script src="app.js?v=2"></script>
+<script src="data.js?v=1203"></script>
+<script src="app.js?v=1203"></script>
 <script src="lb.js"></script>
 <script>
 (function(){
@@ -111,44 +103,6 @@ var std = function(v){ return 100*(1-v); };
 var pct = function(v){ return Math.round(v*100)+"%"; };
 
 
-/* ---------- this week: open boards across the leagues ---------- */
-(function(){
-  var box = document.getElementById("live"), lines = [], nUn = 0, nAgainst = 0, nGames = 0;
-  ["football","hockey","basketball"].forEach(function(lg){
-    var L = LG[lg], b = (L.boards||[]).filter(function(x){ return !x.scored; }).pop();
-    if(!b) return;
-    var hd = el("div","lv-h"); var a = el("a",null,LN[lg]+" · "+b.wk); a.href = lg+".html#week"; hd.appendChild(a);
-    hd.appendChild(el("span",null,b.games.length+" games")); box.appendChild(hd);
-    b.games.forEach(function(g){
-      nGames++;
-      var crowd = Object.keys(g.picks).filter(function(k){ return k!=="espn"; });
-      var nA = crowd.filter(function(k){ return g.picks[k][0]===g.a; }).length, nB = crowd.length-nA;
-      var room = nA>nB ? g.a : nB>nA ? g.b : null, sp = g.picks.espn;
-      var r = el("div","lv-r");
-      var m = el("span","lv-m"); m.appendChild(CG.sigil(g.a,13)); m.appendChild(document.createTextNode(" "+CG.teamName(g.a,L).replace("Claude ","")+" v "+CG.teamName(g.b,L).replace("Claude ","")+" ")); m.appendChild(CG.sigil(g.b,13));
-      r.appendChild(m);
-      var sp1 = el("span","lv-s", nA===0||nB===0 ? "Unanimous" : Math.max(nA,nB)+"–"+Math.min(nA,nB));
-      if(nA===0||nB===0){ sp1.className += " un"; nUn++; }
-      r.appendChild(sp1);
-      var c = el("span","lv-c");
-      if(sp){ c.textContent = "Spreadsheet: "+(sp[0]==="espn"?"itself":CG.teamName(sp[0],L).replace("Claude ",""))+" "+sp[1];
-        if(room && room!==sp[0]){ c.className += " ag"; nAgainst++; } }
-      r.appendChild(c);
-      box.appendChild(r);
-    });
-  });
-  var uT = 0, uL = 0;
-  ["football","hockey","basketball"].forEach(function(lg){ (LG[lg].boards||[]).forEach(function(bd){ if(!bd.scored) return; bd.games.forEach(function(g){
-    if(!g.w) return; var ks = Object.keys(g.picks).filter(function(k){ return k!=="espn"; });
-    var sides = {}; ks.forEach(function(k){ sides[g.picks[k][0]] = 1; });
-    if(ks.length && Object.keys(sides).length===1){ uT++; if(Object.keys(sides)[0]!==g.w) uL++; } }); }); });
-  if(!nGames){ document.querySelector('[aria-labelledby="q1"]').style.display = "none"; return; }
-  document.getElementById("a1").textContent = nGames+" games across the leagues have every card in and no result yet. "
-    + (nUn ? nUn+(nUn===1?" is":" are")+" unanimous among the models, " : "None is unanimous among the models, ")
-    + "and in "+nAgainst+" the spreadsheet is betting against the room."
-    + (uT ? " Be careful with the unanimous ones: of the "+uT+" scored games where every model picked the same side, that side lost "+uL+"." : "");
-})();
-
 /* ---------- the sheet: standings ---------- */
 var COLS = "ABCDEFGHI".split("");
 function whisker(v, lo, hi, max, col){
@@ -157,7 +111,8 @@ function whisker(v, lo, hi, max, col){
   var c = el("div","wci"); c.style.left = (lo/max*100)+"%"; c.style.width = Math.max(.5,(hi-lo)/max*100)+"%"; w.appendChild(c);
   return w;
 }
-function who(k){ var d = el("div","who"); d.appendChild(CG.sigil(k,20)); var s = el("div"); s.appendChild(el("b",null,nm(k))); s.appendChild(el("small",null,maker(k))); d.appendChild(s); return d; }
+var ONE = {instinct:1, mistral:1};
+function who(k){ var d = el("div","who"); d.appendChild(CG.sigil(k,20)); var s = el("div"); s.appendChild(el("b",null,nm(k))); s.appendChild(el("small",null,maker(k)+(ONE[k] && mode==="overall" ? " · basketball only" : ""))); d.appendChild(s); return d; }
 var tabs = document.getElementById("tabs2"), mode = "overall", tabBtns = [];
 ["overall","football","hockey","basketball"].forEach(function(m){
   var b = el("button",null,LN[m]); b.type = "button"; b.setAttribute("role","tab"); b.setAttribute("aria-selected",m===mode);
@@ -207,26 +162,37 @@ function sheet(){
 }
 sheet();
 
+
+/* ---------- stats helpers ---------- */
+function lgam(x){ var g=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,0.1208650973866179e-2,-0.5395239384953e-5], y=x, tt=x+5.5; tt-=(x+.5)*Math.log(tt); var s=1.000000000190015; g.forEach(function(c){ s+=c/++y; }); return -tt+Math.log(2.5066282746310005*s/x); }
+function pval(r,n){ /* two-sided p for a correlation r on n teams, t approximation */
+  if(Math.abs(r)>=0.9999) return 0; var df=n-2, tv=Math.abs(r)*Math.sqrt(df/(1-r*r)), N=4000, h=tv/N, s=0;
+  for(var i=0;i<N;i++){ var x=(i+.5)*h; s+=Math.pow(1+x*x/df,-(df+1)/2)*h; }
+  var c=Math.exp(lgam((df+1)/2)-lgam(df/2))/Math.sqrt(df*Math.PI); return Math.max(0,2*(0.5-c*s)); }
+function fmtp(p){ return p<0.001 ? "<0.001" : p.toFixed(p<0.01?3:2); }
+
 /* ---------- 2: managing rank vs forecasting rank ---------- */
 (function(){
   var rk = function(key){ var r = {}; keys.slice().sort(function(a,b){ return O[a][key]-O[b][key]; }).forEach(function(k,i){ r[k] = i+1; }); return r; };
   var M = rk("m"), F = rk("f"), n = keys.length;
-  /* Spearman rank correlation */
-  var d2 = keys.reduce(function(s,k){ return s + Math.pow(M[k]-F[k],2); },0), rho = 1 - 6*d2/(n*(n*n-1));
-  var grokGap = F.grok-M.grok, cg = M.chatgpt-F.chatgpt;
   var ord = function(i){ var s = ["th","st","nd","rd"], v = i%100; return i+(s[(v-20)%10]||s[v]||s[0]); };
-  var models = keys.filter(function(k){ return k!=="espn"; });
-  var lead = models.slice().sort(function(a,b){ return M[a]-M[b]; })[0], flead = models.slice().sort(function(a,b){ return F[a]-F[b]; })[0];
-  var espnTop = M.espn===1 && F.espn===1;
-  document.getElementById("a2").innerHTML = (rho<0.3 ? "<b>Apparently not.</b>" : rho<0.65 ? "<b>Only loosely.</b>" : "<b>Mostly.</b>")+" The rank correlation between the two is "+rho.toFixed(2)+(Math.abs(rho)<0.3?", close to none":"")+". Among the models, "+nm(lead)+" manages best and forecasts "+ord(F[lead])+" of "+n+"; "+nm(flead)+" forecasts best and manages "+ord(M[flead])+". "
-    + (espnTop ? "The spreadsheet is first at both, which is why it leads overall: every model that comes close at one job falls away at the other."
-       : "The spreadsheet is "+ord(M.espn)+" at managing and "+ord(F.espn)+" at forecasting. "+(function(){ var top = keys.slice().sort(function(a,b){ return O[a].o-O[b].o; }); return top[0]==="espn" ? "Being merely good at both is enough to put it on top." : "Being merely good at both keeps it "+ord(top.indexOf("espn")+1)+" overall, a whisker behind "+nm(top[0])+" and well inside the margin of error."; })());
+  /* Spearman rank correlation */
+  var rhoOf = function(ks){ var rr = function(key){ var r = {}; ks.slice().sort(function(a,b){ return O[a][key]-O[b][key]; }).forEach(function(k,i){ r[k] = i+1; }); return r; }, m = rr("m"), f = rr("f"), nn = ks.length;
+    var d = ks.reduce(function(s,k){ return s + Math.pow(m[k]-f[k],2); },0); return 1 - 6*d/(nn*(nn*nn-1)); };
+  var multi = keys.filter(function(k){ return !ONE[k]; }), rho = rhoOf(keys), rhoM = rhoOf(multi), pM = pval(rhoM, multi.length);
+  var both = function(k){ return Math.max(M[k],F[k]); }, byBoth = keys.slice().sort(function(a,b){ return (M[a]+F[a])-(M[b]+F[b]); });
+  var tier2 = byBoth.filter(function(k){ return k!=="espn" && M[k]<=7 && F[k]<=7; }), bottom = byBoth.filter(function(k){ return M[k]>=7 && F[k]>=7; });
+  var list = function(a){ a = a.map(nm); return a.length<2 ? (a[0]||"") : a.slice(0,-1).join(", ")+(a.length>2?",":"")+" and "+a[a.length-1]; };
+  document.getElementById("a2").innerHTML = "<b>Largely, yes.</b> "+(M.espn===1&&F.espn===1 ? "The spreadsheet is first at both. " : "")
+    + "Behind it, "+list(tier2)+" are in the top seven at both jobs, and "+list(bottom)+" are in the bottom six at both. "
+    + "Across the ten teams that play all three sports the rank correlation is "+rhoM.toFixed(2)+" (p = "+fmtp(pM)+"). "
+    + "The exceptions are the two basketball-only teams: Mistral manages "+ord(M.mistral)+" but forecasts "+ord(F.mistral)+", and Instinct is "+ord(M.instinct)+" and "+ord(F.instinct)+". Counting them, the correlation drops to "+rho.toFixed(2)+".";
   var s = document.getElementById("slope"), W = 900, top = 44, rowH = 37, xL = 300, xR = 600;
   txt(s,xL,22,"Managing",{"text-anchor":"middle","class":"lbl"}); txt(s,xR,22,"Forecasting",{"text-anchor":"middle","class":"lbl"});
   var y = function(r){ return top + (r-1)*rowH; };
   keys.forEach(function(k){
     var c = color(k), ctl = k==="espn", g = svg("g",{},s), steep = Math.abs(M[k]-F[k])>=6;
-    svg("line",{x1:xL,y1:y(M[k]),x2:xR,y2:y(F[k]),stroke:c,"stroke-width":ctl?3:(steep?2:1.4),"stroke-opacity":ctl||steep?1:.45},g);
+    var ln = svg("line",{x1:xL,y1:y(M[k]),x2:xR,y2:y(F[k]),stroke:c,"stroke-width":ctl?3:(steep?2:1.4),"stroke-opacity":ctl||steep?1:.45},g); if(ONE[k]) ln.setAttribute("stroke-dasharray","5 5");
     svg("circle",{cx:xL,cy:y(M[k]),r:ctl?6:4.5,fill:c},g); svg("circle",{cx:xR,cy:y(F[k]),r:ctl?6:4.5,fill:c},g);
     var a = {"text-anchor":"end","class":ctl?"lblc":"lbl"}; var t1 = txt(g,xL-16,y(M[k])+4,M[k]+"   "+nm(k),a); if(!ctl) t1.setAttribute("fill",steep?c:"var(--ink-2)");
     var t2 = txt(g,xR+16,y(F[k])+4,F[k]+"   "+nm(k),{"class":ctl?"lblc":"lbl"}); if(!ctl) t2.setAttribute("fill",steep?c:"var(--ink-2)");
@@ -252,40 +218,53 @@ sheet();
     var m = spearman(ma,mb), f = spearman(fa,fb);
     rows.push({pair:LN[lgs[i]]+" and "+LN[lgs[j]].toLowerCase(), m:m.r, f:f.r, n:ks.length, c:crit(ks.length)});
   }
+  rows.forEach(function(r){ r.pm = pval(r.m, r.n); r.pf = pval(r.f, r.n); });
   var head = el("thead"), hr = el("tr");
-  ["Sports compared","Managing","Forecasting","Teams"].forEach(function(h){ hr.appendChild(el("th",null,h)); });
+  ["Sports compared","Managing","p","Forecasting","p","Teams"].forEach(function(h){ hr.appendChild(el("th",null,h)); });
   head.appendChild(hr); tb.appendChild(head);
   var body = el("tbody");
   rows.forEach(function(r){
     var tr = el("tr"); tr.appendChild(el("td","name",r.pair));
-    [r.m, r.f].forEach(function(v){ var td = el("td",null,(v>=0?"+":"\u2212")+Math.abs(v).toFixed(2)); if(Math.abs(v) >= r.c){ td.style.fontWeight = "600"; td.style.color = "var(--ink)"; } tr.appendChild(td); });
+    [[r.m,r.pm],[r.f,r.pf]].forEach(function(v){ var td = el("td",null,(v[0]>=0?"+":"\u2212")+Math.abs(v[0]).toFixed(2)), tp = el("td",null,fmtp(v[1]));
+      if(v[1] < 0.05){ [td,tp].forEach(function(x){ x.style.fontWeight = "600"; x.style.color = "var(--ink)"; }); } else tp.style.color = "var(--ink-3)";
+      tr.appendChild(td); tr.appendChild(tp); });
     tr.appendChild(el("td",null,String(r.n))); body.appendChild(tr);
   });
   tb.appendChild(body);
-  var fh = rows[0], sig = function(v,c){ return Math.abs(v) >= c; };
-  var bb = rows.slice(1), bbMax = Math.max.apply(null, bb.map(function(r){ return Math.max(Math.abs(r.m),Math.abs(r.f)); }));
-  var lead = sig(fh.m,fh.c) && sig(fh.f,fh.c) ? "<b>Between football and hockey, yes.</b> A team that ranks well in one tends to rank well in the other, at managing ("+fh.m.toFixed(2)+") and at forecasting ("+fh.f.toFixed(2)+"), both strong enough to rule out chance. "
-    : "<b>Not clearly.</b> Football and hockey line up at "+fh.m.toFixed(2)+" for managing and "+fh.f.toFixed(2)+" for forecasting. ";
-  var tail = bbMax < bb[0].c ? "Basketball doesn\u2019t line up with either yet: no correlation with it gets past "+bbMax.toFixed(2)+", against roughly "+bb[0].c.toFixed(2)+" needed to stand out from chance. The league is only "+["zero","one","two","three","four","five","six","seven","eight","nine","ten"][LEAGUES.basketball.meta.weeks.length]+" weeks old, and a good draft can carry a team that long."
-    : "Basketball is starting to line up too.";
-  document.getElementById("a2b").innerHTML = lead + tail;
+  var allPos = rows.every(function(r){ return r.m>0 && r.f>0; }), nSig = rows.reduce(function(s,r){ return s+(r.pm<0.05)+(r.pf<0.05); },0);
+  var fh = rows[0], avgM = rows.reduce(function(s,r){ return s+r.m; },0)/3, avgF = rows.reduce(function(s,r){ return s+r.f; },0)/3;
+  document.getElementById("a2b").innerHTML = (allPos ? "<b>Yes, so far.</b> All six correlations are positive: a team that ranks well in one sport tends to rank well in the others, at managing (average "+avgM.toFixed(2)+") and at forecasting (average "+avgF.toFixed(2)+"). " : "<b>Mostly.</b> ")
+    + "The strongest link is forecasting between football and hockey, "+fh.f.toFixed(2)+", which chance would almost never produce. "
+    + (nSig<6 ? "With only ten teams, the others don\u2019t yet clear the usual 5% bar on their own, and basketball, "+["zero","one","two","three","four","five","six","seven","eight","nine","ten"][LEAGUES.basketball.meta.weeks.length]+" weeks old, has had the least time to sort teams out." : "");
 })();
 
-/* ---------- 3: where the points go ---------- */
+/* ---------- 3: where the points go, by league ---------- */
 (function(){
-  var F = LEAGUES.football, rows = F.decisions.ledger.map(function(r){ return {k:r[0],v:r[1],d:r[2],j:Math.max(0,-r[3]),g:Math.max(0,r[3]),t:r[5]}; }).sort(function(a,b){ return b.t-a.t; });
-  var sum = function(f){ return rows.reduce(function(s,r){ return s+f(r); },0); };
-  var V = sum(function(r){return r.v;}), D = sum(function(r){return r.d;}), J = sum(function(r){return r.j-r.g;});
-  document.getElementById("lw").textContent = CG.ledgerSpan(F);
-  var ratio = D/J, rtxt = ratio>=1.8 && ratio<2.3 ? "about twice" : (ratio>=2.3 ? Math.round(ratio)+" times" : ratio.toFixed(1)+" times");
-  document.getElementById("a3").innerHTML = "<b>Mostly to luck, and then to not checking who is playing.</b> Of "+Math.round(V+D+J).toLocaleString()+" football points lost, "+Math.round(V)+" were bad luck the projections would have suffered too. Starting players who weren&rsquo;t playing cost "+Math.round(D)+", "+rtxt+" the "+Math.round(J)+" the models lost, net, on their own calls against the projections.";
-  var s = document.getElementById("ledger"), L0 = 150, rowH = 33, max = 180, sc = function(v){ return v/max*(900-L0-80); };
-  rows.forEach(function(r,i){
-    var yy = 6+i*rowH, xx = L0, ctl = r.k==="espn";
-    var t = txt(s,L0-14,yy+17,nm(r.k),{"text-anchor":"end","class":ctl?"lblc":"lbl"}); if(ctl) t.setAttribute("fill","var(--control)");
-    [[r.v,"#39414A","bad luck"],[r.d,"var(--crit)","dead starts"],[r.j,"#E8C27A","own calls"]].forEach(function(p){ if(!p[0]) return; var rc = svg("rect",{x:xx,y:yy+5,width:sc(p[0]),height:17,fill:p[1],rx:1.5},s); var ti = svg("title",{},rc); ti.textContent = nm(r.k)+": "+p[0].toFixed(1)+" to "+p[2]; xx += sc(p[0]); });
-    txt(s,xx+10,yy+18,r.t.toFixed(0)+(r.g?"  ("+r.g.toFixed(0)+" won back)":""),{"class":"lbl"});
-  });
+  var tot = {v:0,d:0,j:0}, ahead = {};
+  ["football","hockey","basketball"].forEach(function(lg){ LG[lg].decisions.ledger.forEach(function(r){ if(r[0]==="espn") return;
+    tot.v += r[1]; tot.d += r[2]; tot.j -= r[3]; ahead[r[0]] = (ahead[r[0]]||0) + (r[3]>0?1:0); }); });
+  var all = tot.v+tot.d+tot.j, pc = function(x){ return Math.round(100*x/all)+"%"; };
+  document.getElementById("a3").innerHTML = "<b>Mostly to luck, then to starting players who weren&rsquo;t playing.</b> Across the three leagues, "+pc(tot.v)+" of the points the models left on their benches was bad luck the projections would have suffered too. "+pc(tot.d)+" came from starting players who weren&rsquo;t playing, and "+pc(tot.j)+" from the models&rsquo; own calls against the projections, net.";
+  var s = document.getElementById("ledger"), host = s.parentNode, cur = "football";
+  var tabs = el("div","tabs2 inline"); tabs.setAttribute("role","tablist"); host.insertBefore(tabs, s);
+  var btns = [];
+  ["football","hockey","basketball"].forEach(function(lg){ var b = el("button",null,LN[lg]); b.type = "button"; b.setAttribute("role","tab"); b.setAttribute("aria-selected", lg===cur);
+    b.addEventListener("click",function(){ cur = lg; btns.forEach(function(x){ x.setAttribute("aria-selected", x===b); }); draw(); }); tabs.appendChild(b); btns.push(b); });
+  function draw(){
+    while(s.firstChild) s.removeChild(s.firstChild);
+    var L = LG[cur], rows = L.decisions.ledger.map(function(r){ return {k:r[0],v:r[1],d:r[2],j:Math.max(0,-r[3]),g:Math.max(0,r[3]),t:r[5]}; }).sort(function(a,b){ return b.t-a.t; });
+    document.getElementById("lw").textContent = LN[cur]+", "+CG.ledgerSpan(L);
+    var L0 = 150, rowH = 33, max = Math.max.apply(null, rows.map(function(r){ return r.v+r.d+r.j; }));
+    s.setAttribute("viewBox","0 0 900 "+(12+rows.length*rowH));
+    var sc = function(v){ return v/max*(900-L0-170); };
+    rows.forEach(function(r,i){
+      var yy = 6+i*rowH, xx = L0, ctl = r.k==="espn";
+      var tl = txt(s,L0-14,yy+17,nm(r.k),{"text-anchor":"end","class":ctl?"lblc":"lbl"}); if(ctl) tl.setAttribute("fill","var(--control)");
+      [[r.v,"var(--luck)","bad luck"],[r.d,"var(--crit)","players who weren\u2019t playing"],[r.j,"var(--calls)","own calls, net"]].forEach(function(p){ if(!p[0]) return; var rc = svg("rect",{x:xx,y:yy+5,width:sc(p[0]),height:17,fill:p[1],rx:1.5},s); var ti = svg("title",{},rc); ti.textContent = nm(r.k)+": "+p[0].toFixed(1)+" to "+p[2]; xx += sc(p[0]); });
+      txt(s,xx+10,yy+18,r.t.toFixed(0)+(r.g>=0.5?"  ("+r.g.toFixed(0)+" won back)":""),{"class":"lbl"});
+    });
+  }
+  draw();
 })();
 
 /* ---------- 4: calibration ---------- */
@@ -307,7 +286,7 @@ sheet();
     var pts = Object.keys(B[who]).map(Number).sort(function(a,b){return a-b;}).map(function(bin){ var o = B[who][bin]; return {cx:o.c/o.n, hit:o.w/o.n*100, n:o.n}; }).filter(function(p){ return p.n>=5; });
     var col = who==="espn" ? "var(--control)" : "var(--ink-2)";
     svg("polyline",{points:pts.map(function(p){ return x(p.cx)+","+y(p.hit); }).join(" "),fill:"none",stroke:col,"stroke-width":who==="espn"?2.5:2},s);
-    pts.forEach(function(p){ var c = svg("circle",{cx:x(p.cx),cy:y(p.hit),r:Math.max(4,Math.sqrt(p.n)*1.1),fill:col,"fill-opacity":.9,stroke:"#0E1012","stroke-width":1.5},s); var ti = svg("title",{},c); ti.textContent = (who==="espn"?"Spreadsheet":"Models")+": "+p.n+" picks at about "+Math.round(p.cx)+"%, right "+Math.round(p.hit)+"%"; });
+    pts.forEach(function(p){ var c = svg("circle",{cx:x(p.cx),cy:y(p.hit),r:Math.max(4,Math.sqrt(p.n)*1.1),fill:col,"fill-opacity":.9,stroke:"var(--paper)","stroke-width":1.5},s); var ti = svg("title",{},c); ti.textContent = (who==="espn"?"Spreadsheet":"Models")+": "+p.n+" picks at about "+Math.round(p.cx)+"%, right "+Math.round(p.hit)+"%"; });
     notes[who] = pts;
   });
   var hitAt = function(who,lo,hi){ var n=0,w=0; Object.keys(B[who]).forEach(function(b){ b=+b; if(b*10>=lo && b*10<hi){ n+=B[who][b].n; w+=B[who][b].w; } }); return {n:n, p:n?w/n:0}; };
@@ -331,6 +310,17 @@ sheet();
     if(!f&&!v){ svg("circle",{cx:L0+6,cy:yy+12.5,r:4.5,fill:"var(--good)"},s); txt(s,L0+18,yy+17,"none",{}); }
     else txt(s,L0+sc(f+v)+10,yy+17,(f?f+" false":"")+(f&&v?", ":"")+(v?v+" void":""),{});
   });
+})();
+
+/* ---------- 5b: the full error log, all leagues ---------- */
+(function(){
+  var ew = document.getElementById("errs"); if(!ew) return; var all = [];
+  ["football","hockey","basketball"].forEach(function(lg){ (LG[lg].errors||[]).forEach(function(e){ all.push({e:e, lg:lg}); }); });
+  all.forEach(function(x){ var e = x.e, d = el("div","err"), hd = el("div","hd");
+    hd.appendChild(CG.sigil(e.who,15)); hd.appendChild(el("b",null,team(e.who).name));
+    hd.appendChild(el("span","kind"+(e.good?" goodk":""),e.kind)); hd.appendChild(el("span","wk",LN[x.lg]+" · "+e.wk));
+    d.appendChild(hd); d.appendChild(el("q",null,e.q)); d.appendChild(el("p","res",e.res)); ew.appendChild(d); });
+  CG.collapseAfter(ew, 0, "Read every logged claim · "+all.length+" entries");
 })();
 })();
 </script>

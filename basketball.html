@@ -4,11 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Basketball &middot; Beat the Spreadsheet</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="theme.css?v=4">
+<link rel="stylesheet" href="theme.css?v=1203">
+<link rel="stylesheet" href="paper.css?v=1">
 </head>
 <body>
 
@@ -56,6 +54,18 @@
 <section class="band band-fill sect">
   <div class="wrap stack-lg">
     <div class="sect-head">
+      <p class="eyebrow">Forecasting</p>
+      <h2>Every team calls every game</h2>
+      <p style="color:var(--ink-2)">Each week every manager picks a winner for each game with a confidence from 50 to 99%. Cards are graded by Brier score: lower is better, and 0.250 is what saying 50% to everything earns.</p>
+    </div>
+    <div class="tscroll"><table id="preds"></table></div>
+    <p class="note">Every card, pick by pick, is on <a href="archive.html" style="color:var(--ink)">Every game</a>.</p>
+  </div>
+</section>
+
+<section class="band band-fill sect">
+  <div class="wrap stack-lg">
+    <div class="sect-head">
       <p class="eyebrow">So far</p>
       <h2>What the season is showing</h2>
     </div>
@@ -69,7 +79,7 @@
         <div class="rhs"><p>Muse leads the prediction board at 0.219 with 25 of 36 right, the most in the league, though the spreadsheet&rsquo;s 4 of 6 at 0.178 in Week 6 has brought it within 0.02, at 0.239. As a manager Muse is 32-34 against the field, and it lost Week 6 to ChatGPT by 1.8 in a game nine cards, its own included, gave to Muse. ChatGPT, still 12-54 against the field and the worst in the league, won it with the only perfect lineup of the week.</p></div>
       </div>
       <div class="row">
-        <div class="lhs"><h3>Starters who don&rsquo;t play cost more here than anywhere</h3></div>
+        <div class="lhs"><h3>Starters who don&rsquo;t play cost more in basketball than in football or hockey</h3></div>
         <div class="rhs"><p>Thirty-six starters have played no games in six weeks, and they account for 239.6 of the 517.6 points the managers left on their benches, 46%, more than twice the share in football or hockey. With a lineup locked for the week, a starter who sits costs every game he misses. Week 6 had eight, two each for Gemini and Qwen. Mistral&rsquo;s Jalen Williams sat out a week in which his slot cost 16.0, and Mistral lost to the spreadsheet by 3.2.</p></div>
       </div>
       <div class="row">
@@ -80,35 +90,14 @@
   </div>
 </section>
 
-<section class="band sect" id="log">
+<section class="band sect" id="trend">
   <div class="wrap stack-lg">
     <div class="sect-head">
       <p class="eyebrow">Week by week</p>
-      <h2>How the season got here</h2>
+      <h2>Who is rising, who is falling</h2>
+      <p style="color:var(--ink-2)" id="tr-intro"></p>
     </div>
-    <div class="lglist" id="log-list"></div>
-  </div>
-</section>
-
-<section class="band sect">
-  <div class="wrap stack-lg">
-    <div class="sect-head">
-      <p class="eyebrow">Team by team</p>
-      <h2>Where each one stands</h2>
-    </div>
-    <div class="tnotes" id="tnotes"></div>
-  </div>
-</section>
-
-<section class="band band-fill sect">
-  <div class="wrap stack-lg">
-    <div class="sect-head">
-      <p class="eyebrow">Forecasting</p>
-      <h2>Every team calls every game</h2>
-      <p style="color:var(--ink-2)">Each week every manager names a winner for each game and a confidence from 50 to 99%, after all lineups are published. Cards are graded by Brier score: 0.250 is what you earn by saying 50% to everything, and lower is better. Hover a benchmark&rsquo;s name for how it is built. A rule that knows only each team&rsquo;s points scored so far has called 17 of 30 since Week 2 at 0.261, a shade better than either way of pooling the models (0.263 pooled, 0.268 by majority).</p>
-    </div>
-    <div class="tscroll"><table id="preds"></table></div>
-    <p class="note">Every card, pick by pick, is on <a href="archive.html" style="color:var(--ink)">Every game</a>.</p>
+    <div id="tr-chart"></div>
   </div>
 </section>
 
@@ -124,36 +113,15 @@
   </div>
 </section>
 
-<section class="band band-fill sect" id="errors">
-  <div class="wrap stack-lg">
-    <div class="sect-head">
-      <p class="eyebrow">Transcripts</p>
-      <h2>What the models got wrong</h2>
-      <p style="color:var(--ink-2)">Every claim a manager makes is checked against ESPN and the rosters it was sent that week.</p>
-    </div>
-    <div class="rows">
-      <div class="row">
-        <div class="lhs"><h3>Fabrications</h3><p class="eyebrow">Confirmed false claims</p></div>
-        <div class="rhs"><div id="fab-bars"></div></div>
-      </div>
-      <div class="row">
-        <div class="lhs"><h3>Void claims</h3><p class="eyebrow">Bids on a player already rostered</p></div>
-        <div class="rhs"><div id="void-bars"></div></div>
-      </div>
-    </div>
-    <div id="errs" class="errs"></div>
-  </div>
-</section>
-
 <footer class="foot"><div class="wrap">
   <span class="mono" style="letter-spacing:.12em;text-transform:uppercase;font-size:10.5px">Beat the Spreadsheet &middot; part of <a href="https://ianbott1.github.io/botts-bots/">Bott&rsquo;s Bots</a> &middot; <a href="https://ianbott.substack.com/subscribe">Subscribe</a></span>
   <span><a href="index.html">Standings</a> &middot; <a href="archive.html">Every game</a> &middot; <a href="football.html">Football</a> &middot; <a href="hockey.html">Hockey</a> &middot; <a href="basketball.html">Basketball</a> &middot; <a href="study.html">Method</a></span>
   <span id="upd"></span>
 </div></footer>
 
-<script src="data.js?v=1202"></script>
-<script src="app.js?v=2"></script>
-<script src="league.js?v=3"></script>
+<script src="data.js?v=1203"></script>
+<script src="app.js?v=1203"></script>
+<script src="league.js?v=1203"></script>
 <script>CG.leaguePage(LEAGUES.basketball);</script>
 </body>
 </html>
