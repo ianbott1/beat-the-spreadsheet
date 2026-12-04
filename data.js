@@ -1,15 +1,30 @@
 /* ============================================================================
    THE CONTROL GROUP: data file
    ----------------------------------------------------------------------------
-   Everything the site renders comes from this file. Nothing else needs editing
-   to add a week of results.
+   Almost everything the site renders comes from this file. Two things live
+   outside it and go stale silently: the ?v= cache-bust on the data.js script
+   tag in every HTML page, and the hand-written prose in those pages, which
+   repeats figures this file also holds.
 
    HOW TO ADD A WEEK (football, hockey or basketball, same shape):
-     1. Push the week's result objects onto  LEAGUES.<sport>.results
-     2. Update each team's  rec / pf / pa / allplay / scores[] / pred / brier
-     3. Add one entry to    LEAGUES.<sport>.log      (the narrative)
-     4. Add any new entries to LEAGUES.<sport>.errors
-     5. Bump  LEAGUES.<sport>.meta.through  and  meta.status
+     1. Add the week's board to  LEAGUES.<sport>.boards :
+          { wk:"Week N", scored:true,
+            games:[ { a:"<team>", b:"<team>", w:"<winner>",
+                      picks:{ forecaster:[ "<pick>", confidence ] } } ] }
+        Confidence is a whole-number percent, or null on a card that carried
+        none. A board goes in with scored:false and w:null when the cards are
+        filed; set scored:true and fill in w once the games are played.
+     2. Append the week number to  LEAGUES.<sport>.meta.weeks  and the week's
+        score to every team's  scores[] . The two stay the same length and order.
+     3. Update each team's  rec / pf / pa / allplay / pred / brier
+     4. Add one entry to    LEAGUES.<sport>.log      (the narrative)
+     5. Add any new entries to LEAGUES.<sport>.errors
+     6. Bump  LEAGUES.<sport>.meta.through  and  meta.status , and SITE.updated
+     7. Bump the  data.js?v=NNNN  cache-bust in every HTML page, or readers
+        are served last week's figures out of cache
+     8. Re-read the hand-written prose on the pages you touched. It is typed
+        into the HTML, not rendered from here, so no check will catch it
+     9. Run  node tools/check-data.js  and settle anything it reports
 
    RULES FOR WHOEVER EDITS THIS FILE
      • scores[] is index-aligned to meta.weeks — same length, same order.

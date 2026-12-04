@@ -2,7 +2,7 @@
 
 Run `node tools/check-data.js` from the repo root. Read-only, exits non-zero when a figure disagrees.
 State at the time of this run: football through Week 12, hockey through Week 8, basketball through Week 6,
-`SITE.updated` 30 November 2026. Nothing in data.js was changed.
+`SITE.updated` 30 November 2026. No figure in data.js was changed.
 
 ## What passed
 
@@ -17,6 +17,10 @@ the stored figure exactly:
 
 Instinct forecasts hockey but is not a team there. Its figures are stored as the benchmark named "Instinct"
 and both check out: 23 of 40 correct, Brier 0.251.
+
+## Still open: how an all-play tie is scored
+
+This is the one finding nobody has settled, and the checker will keep failing on it every week until it is.
 
 ## What does not add up
 
@@ -60,7 +64,7 @@ touch any of these, so they carry no assurance from this run:
 The checks that did run were themselves tested: each of `rec`, `pf`, `pa`, `pred`, `brier`, `allplay`, a game's
 winner and a short `scores[]` was altered one at a time in a scratch copy, and every one was caught.
 
-## A stale hand-written figure on the football page
+## A stale hand-written figure on the football page (fixed)
 
 `football.html` line 37 carries a sentence that data.js has moved past. It is hand-written HTML, not rendered
 from the data, so no amount of checking data.js would catch it:
@@ -70,14 +74,34 @@ from the data, so no amount of checking data.js would catch it:
 
 Against the current data:
 
-- Qwen is **7-4 on a 56-43 field record**, not 6-4 on 47-43. The 47-43 figure is 90 comparisons, which is
-  Week 10. "Almost a win ahead" still holds: its luck is +0.8.
+- Qwen is **7-4 on a 56-43 field record**, not 6-4 on 47-43. 47-43 is 90 comparisons, which is Qwen's all-play
+  through Week 11; Week 12 took it to 56-43. "Almost a win ahead" still holds: its luck is +0.78.
 - ChatGPT's luck is **-0.9**, so it is about a win behind, not "a win and a half".
 - "Grok a full win" is right: -1.1.
 
-The table directly above this paragraph shows the correct figures, so the page contradicts itself. Every other
-HTML page was scanned for the same class of problem, matching each hand-written W-L string against the current
-records and all-play figures, and this paragraph is the only place one is stale.
+The table directly above this paragraph showed the correct figures, so the page contradicted itself.
+
+Every hand-written paragraph carrying a figure, on every page, was then read and checked against values computed
+from data.js. The football paragraph was the only stale one. The others hold: basketball's "Grok, 1-5 on a 36-30
+field record, is the unluckiest team so far" is right (luck -2.27, the lowest in that league), and hockey's
+claims about Grok's 621.7 points and 51.5-point lead, the spreadsheet's 6-2 and 49-23, Claude Fable's 46-26, and
+Kimi at 4-4 on 22-50 with about a win and a half of luck (+1.56, the most in hockey) are all right.
+
+**Fixed.** It now reads: "Qwen, 7-4 on a 56-43 field record, is almost a win ahead of its play; Grok is a full win
+behind, and ChatGPT nearly as much." Measured luck is Qwen +0.78, Grok -1.11, ChatGPT -0.89. Nothing else on the
+page changed. Note that no checker can catch this class: the figures are typed into the HTML, not rendered from
+data.js, so they need re-reading by hand whenever the standings move.
+
+## The cache-bust and the prose live outside data.js
+
+data.js's header opened by saying everything the site renders comes from this file and nothing else needs
+editing to add a week. That is not true of two things, and both fail silently:
+
+- Every HTML page loads `data.js?v=1204`. If that number is not bumped, readers are served the previous week's
+  figures out of cache however correct data.js is. All six pages currently agree on `1204`.
+- The hand-written prose, as the football paragraph above shows.
+
+Neither was in the step list. Both are now, in data.js's header and in docs/WEEKLY-UPDATE.md.
 
 ## Football Week 2 pairings are inferred, not recorded
 
@@ -90,13 +114,16 @@ the result to be mutually consistent. It resolves cleanly:
 Football's records and points-against are verified on that basis. If those pairings are right, adding a Week 2
 board entry would make the check independent of the inference.
 
-## The documented shape of data.js is wrong
+## The documented shape of data.js was wrong (fixed)
 
 Both `data.js`'s own header ("HOW TO ADD A WEEK") and `docs/WEEKLY-UPDATE.md` tell the editor to push results
 onto `LEAGUES.<sport>.results`. **There is no `results` key anywhere in data.js.** The real structure is
 `LEAGUES.<sport>.boards`, a list of `{ wk, scored, games:[{ a, b, w, picks }] }`, with each team's weekly score
-in `teams[].scores[]`. Anyone following the instructions literally would add a key nothing renders. Both
-documents need correcting.
+in `teams[].scores[]`. Anyone following the instructions literally would have added a key nothing renders.
+
+**Fixed.** data.js's "HOW TO ADD A WEEK" now gives the real board shape, the meta.weeks and scores[] step, and a
+final step to run the checker. docs/WEEKLY-UPDATE.md step 2 now describes boards and scores[] and says plainly
+that there is no `results` key; its step 3 points at tools/check-data.js instead of asking for it to be written.
 
 ## How the pages were previewed
 
