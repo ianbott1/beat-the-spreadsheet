@@ -26,6 +26,10 @@ tracks them (GitHub Pages). Everything the site renders comes from data.js; its 
   stands. Basketball: $0 free-agent add goes to the highest-ownership free agent; lineup with no Out players, maximising
   ownership among starters.
 
+## Weekly update
+See docs/WEEKLY-UPDATE.md: the relay saves docs/rounds/<sport>-week-NN.md; a session here turns it into the
+site update, checks the arithmetic by running it, previews, and waits for Ian's go-ahead to push.
+
 ## Working rules
 - Work on a branch; never push to main (which publishes the site) without Ian's go-ahead.
 - Check the site locally (open index.html, or a quick Playwright screenshot) before proposing a push.
