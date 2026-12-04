@@ -1,0 +1,348 @@
+#!/usr/bin/env node
+/* ============================================================================
+   tools/check-data.js: arithmetic check for data.js
+   ----------------------------------------------------------------------------
+   Step 3 of docs/WEEKLY-UPDATE.md: check the arithmetic by running it, not by
+   eye. Read-only. Never edits data.js. Exits non-zero if anything disagrees.
+
+     node tools/check-data.js
+
+   WHAT IT CHECKS, per league
+     structure  scores[] is the same length as meta.weeks; meta.through is the
+                last scored week; meta.teams matches teams[]; every scored
+                board maps to a meta.weeks index; each team appears at most
+                once per board; every game's w is its own a or b.
+     winners    each scored game's w is the team with the higher scores[] that
+                week (the box score and the board must tell the same story).
+     records    rec derived from the scored boards.
+     points     pf  = sum of that team's scores[].
+                pa  = sum of its opponents' scores, opponent taken from boards.
+     all-play   recomputed from every team's score that week, cumulative,
+                strict comparisons, exact ties reported.
+     cards      pred  = correct picks over every scored board (the site's own
+                        denominator: scored boards x games per board).
+                brier = mean of (confidence - outcome)^2 over the boards whose
+                        cards all carry a confidence, which is the filter the
+                        site's own forecasting chart uses. Reported alongside a
+                        per-pick variant so a definition mismatch is visible.
+     league     total pf = total pa; total wins = total losses; all-play W+L =
+                (teams - 1) x weeks scored.
+
+   WEEKS WITH SCORES BUT NO BOARD
+     Football's Week 2 is scored but has no board, so its pairings are not in
+     the file. The tool infers them from stored pa minus the known opponent
+     scores and reports the pairing as INFERRED, never as fact.
+   ========================================================================== */
+'use strict';
+
+const fs = require('fs');
+const path = require('path');
+const vm = require('vm');
+
+const ROOT = path.resolve(__dirname, '..');
+const DATA_PATH = path.join(ROOT, 'data.js');
+
+const findings = [];   /* figures that do not add up */
+const unchecked = [];  /* figures this tool cannot verify */
+const notes = [];      /* inferences and context */
+
+const bad = (league, what, stored, computed, detail) =>
+  findings.push({ league, what, stored, computed, detail });
+
+const r2 = n => Math.round(n * 100) / 100;
+const r3 = n => Math.round(n * 1000) / 1000;
+const sum = a => a.reduce((x, y) => x + y, 0);
+const wkNum = wk => Number(String(wk).replace(/\D+/g, ''));
+
+function parseRec(s) {
+  const p = String(s).trim().split('-').map(Number);
+  const w = p[0] || 0, l = p[1] || 0, t = p.length > 2 ? (p[2] || 0) : 0;
+  return { w, l, t, g: w + l + t, hasTie: p.length > 2 };
+}
+const recStr = r => r.hasTie ? `${r.w}-${r.l}-${r.t}` : `${r.w}-${r.l}`;
+
+function load() {
+  const src = fs.readFileSync(DATA_PATH, 'utf8');
+  const ctx = {};
+  vm.createContext(ctx);
+  vm.runInContext(src + ';__out={SITE:SITE,TEAMS:TEAMS,LEAGUES:LEAGUES};', ctx);
+  return ctx.__out;
+}
+
+/* ------------------------------------------------------------------ league */
+function checkLeague(sport, L, TEAMS) {
+  const weeks = L.meta.weeks || [];
+  const teams = L.teams || [];
+  const keys = teams.map(t => t.k);
+  const byKey = {};
+  teams.forEach(t => { byKey[t.k] = t; });
+  const score = (k, i) => {
+    const t = byKey[k];
+    return t && t.scores && t.scores[i] != null ? t.scores[i] : null;
+  };
+
+  /* ---- structure ---- */
+  if (L.meta.teams !== teams.length)
+    bad(sport, 'meta.teams', L.meta.teams, teams.length, 'teams[] length');
+  if (weeks.length && L.meta.through !== weeks[weeks.length - 1])
+    bad(sport, 'meta.through', L.meta.through, weeks[weeks.length - 1], 'last entry of meta.weeks');
+  teams.forEach(t => {
+    const n = (t.scores || []).length;
+    if (n !== weeks.length)
+      bad(sport, `${t.k} scores[] length`, n, weeks.length, 'must be index-aligned to meta.weeks');
+  });
+
+  const scored = (L.boards || []).filter(b => b.scored);
+  const boardWeeks = [];
+  scored.forEach(b => {
+    const w = wkNum(b.wk);
+    const i = weeks.indexOf(w);
+    if (i < 0) { bad(sport, `board "${b.wk}"`, b.wk, 'n/a', 'scored board has no matching meta.weeks entry'); return; }
+    boardWeeks.push(w);
+    const seen = {};
+    b.games.forEach(g => {
+      [g.a, g.b].forEach(k => {
+        if (!byKey[k]) bad(sport, `${b.wk} game`, k, 'n/a', 'board names a team not in teams[]');
+        if (seen[k]) bad(sport, `${b.wk} ${k}`, 'twice', 'once', 'team appears in more than one game that week');
+        seen[k] = 1;
+      });
+      if (g.w && g.w !== g.a && g.w !== g.b)
+        bad(sport, `${b.wk} ${g.a} v ${g.b}`, `w=${g.w}`, `${g.a} or ${g.b}`, 'winner is neither side');
+      /* winner must match the box score */
+      const sa = score(g.a, i), sb = score(g.b, i);
+      if (g.w && sa != null && sb != null) {
+        if (sa === sb) bad(sport, `${b.wk} ${g.a} v ${g.b}`, `w=${g.w}`, 'tie', `both scored ${sa}`);
+        else {
+          const hi = sa > sb ? g.a : g.b;
+          if (hi !== g.w)
+            bad(sport, `${b.wk} winner`, g.w, hi, `${g.a} ${sa} v ${g.b} ${sb}`);
+        }
+      }
+    });
+  });
+
+  const missing = weeks.filter(w => boardWeeks.indexOf(w) < 0);
+
+  /* ---- records, points for, points against ---- */
+  const derived = {};
+  keys.forEach(k => { derived[k] = { w: 0, l: 0, t: 0, pa: 0, opps: {} }; });
+  scored.forEach(b => {
+    const i = weeks.indexOf(wkNum(b.wk));
+    if (i < 0) return;
+    b.games.forEach(g => {
+      if (!byKey[g.a] || !byKey[g.b]) return;
+      const sa = score(g.a, i), sb = score(g.b, i);
+      if (sb != null) derived[g.a].pa += sb;
+      if (sa != null) derived[g.b].pa += sa;
+      derived[g.a].opps[wkNum(b.wk)] = g.b;
+      derived[g.b].opps[wkNum(b.wk)] = g.a;
+      if (!g.w) return;
+      if (g.w === g.a) { derived[g.a].w++; derived[g.b].l++; }
+      else { derived[g.b].w++; derived[g.a].l++; }
+    });
+  });
+
+  /* points for is independent of boards */
+  teams.forEach(t => {
+    const got = (t.scores || []).filter(s => s != null);
+    if (t.pf != null && got.length === weeks.length) {
+      const computed = r2(sum(got));
+      if (r2(t.pf) !== computed)
+        bad(sport, `${t.k} pf`, t.pf, computed, `sum of ${got.length} weekly scores (raw ${sum(got)})`);
+    }
+  });
+
+  /* ---- infer pairings for a scored week with no board ---- */
+  const inferred = {};
+  if (missing.length === 1) {
+    const mw = missing[0], mi = weeks.indexOf(mw);
+    const resid = {};
+    teams.forEach(t => {
+      if (t.pa == null) return;
+      resid[t.k] = r2(t.pa - derived[t.k].pa);
+    });
+    const cand = {};
+    keys.forEach(k => {
+      const hits = keys.filter(o => o !== k && score(o, mi) != null && r2(score(o, mi)) === resid[k]);
+      if (hits.length === 1) cand[k] = hits[0];
+    });
+    const paired = [];
+    keys.forEach(k => {
+      const o = cand[k];
+      if (o && cand[o] === k && !inferred[k]) { inferred[k] = o; inferred[o] = k; paired.push([k, o]); }
+    });
+    if (paired.length) {
+      notes.push(`${sport}: Week ${mw} is scored but has no board. Pairings INFERRED from stored pa minus known opponent scores, mutually consistent: ` +
+        paired.map(p => `${p[0]}-${p[1]}`).join(', ') + '.');
+      paired.forEach(([x, y]) => {
+        const sx = score(x, mi), sy = score(y, mi);
+        if (sx != null && sy != null) {
+          if (sx > sy) { derived[x].w++; derived[y].l++; }
+          else if (sy > sx) { derived[y].w++; derived[x].l++; }
+          else { derived[x].t++; derived[y].t++; }
+          derived[x].pa += sy; derived[y].pa += sx;
+        }
+      });
+    }
+    const unpaired = keys.filter(k => !inferred[k]);
+    if (unpaired.length)
+      unchecked.push(`${sport}: Week ${mw} pairing could not be inferred for ${unpaired.join(', ')}, so their rec and pa include one unverified game.`);
+  } else if (missing.length > 1) {
+    unchecked.push(`${sport}: Weeks ${missing.join(', ')} are scored but have no board, so rec and pa cannot be fully derived.`);
+  }
+
+  /* now compare rec and pa */
+  teams.forEach(t => {
+    const d = derived[t.k];
+    const stored = parseRec(t.rec);
+    const everyWeek = (missing.length === 0 || inferred[t.k]);
+    if (everyWeek) {
+      const comp = { w: d.w, l: d.l, t: d.t, hasTie: stored.hasTie || d.t > 0 };
+      if (recStr(comp) !== recStr(stored))
+        bad(sport, `${t.k} rec`, t.rec, recStr(comp), 'derived from board winners');
+      if (stored.g !== weeks.length)
+        bad(sport, `${t.k} rec games`, stored.g, weeks.length, 'games in record vs weeks scored');
+      if (t.pa != null) {
+        const comp2 = r2(d.pa);
+        if (r2(t.pa) !== comp2)
+          bad(sport, `${t.k} pa`, t.pa, comp2, `sum of opponents' scores (raw ${d.pa})`);
+      }
+    }
+  });
+
+  /* ---- all-play ---- */
+  teams.forEach(t => {
+    if (t.allplay == null) return;
+    let w = 0, l = 0, ties = [];
+    weeks.forEach((wk, i) => {
+      const me = score(t.k, i);
+      if (me == null) return;
+      keys.forEach(o => {
+        if (o === t.k) return;
+        const v = score(o, i);
+        if (v == null) return;
+        if (me > v) w++; else if (me < v) l++; else ties.push(`Week ${wk} vs ${o} (both ${me})`);
+      });
+    });
+    const stored = parseRec(t.allplay);
+    if (stored.w !== w || stored.l !== l)
+      bad(sport, `${t.k} allplay`, t.allplay, `${w}-${l}`, 'recomputed from weekly scores, strict comparison' + (ties.length ? `; ${ties.length} exact tie(s): ${ties.join('; ')}` : ''));
+    else if (ties.length)
+      notes.push(`${sport}: ${t.k} all-play has ${ties.length} exact tie(s) counted neither way: ${ties.join('; ')}.`);
+    const expect = (teams.length - 1) * weeks.length;
+    if (stored.w + stored.l !== expect)
+      bad(sport, `${t.k} allplay total`, `${stored.w + stored.l}  (stored string "${t.allplay}")`, expect,
+        `(teams - 1) x weeks = ${teams.length - 1} x ${weeks.length}` +
+        (ties.length
+          ? `; the W-L pair itself is correct, but ${ties.length} exact tie(s) are recorded neither way: ${ties.join('; ')}`
+          : ''));
+  });
+
+  /* ---- prediction cards ---- */
+  const benchChecked = {};
+  const forecasters = {};
+  scored.forEach(b => b.games.forEach(g => Object.keys(g.picks || {}).forEach(k => { forecasters[k] = 1; })));
+  const npick = scored.length ? scored.length * scored[0].games.length : 0;
+
+  /* boards whose cards all carry a confidence: the site's own Brier filter */
+  const confBoards = scored.filter(b => b.games.every(g => Object.keys(g.picks).every(k => g.picks[k][1] != null)));
+
+  Object.keys(forecasters).forEach(k => {
+    let correct = 0, seen = 0;
+    scored.forEach(b => b.games.forEach(g => {
+      const p = g.picks[k];
+      if (!p || !g.w) return;
+      seen++;
+      if (p[0] === g.w) correct++;
+    }));
+    /* Brier, site filter: whole boards with complete confidence */
+    let s1 = 0, n1 = 0;
+    confBoards.forEach(b => b.games.forEach(g => {
+      const p = g.picks[k];
+      if (!p || !g.w || p[1] == null) return;
+      s1 += Math.pow(p[1] / 100 - (p[0] === g.w ? 1 : 0), 2); n1++;
+    }));
+    /* Brier, per-pick variant: every pick that carries a confidence */
+    let s2 = 0, n2 = 0;
+    scored.forEach(b => b.games.forEach(g => {
+      const p = g.picks[k];
+      if (!p || !g.w || p[1] == null) return;
+      s2 += Math.pow(p[1] / 100 - (p[0] === g.w ? 1 : 0), 2); n2++;
+    }));
+
+    const t = byKey[k];
+    if (!t) {
+      /* a forecaster that is not a team may still be stored as a benchmark of the same name */
+      const bm = (L.benchmarks || []).filter(x => String(x.name).toLowerCase() === k.toLowerCase())[0];
+      if (!bm) {
+        unchecked.push(`${sport}: "${k}" forecasts (${correct}/${seen} correct, Brier ${n1 ? r3(s1 / n1) : 'n/a'}) but has no entry in teams[] or benchmarks[], so no stored figure to check against.`);
+        return;
+      }
+      benchChecked[bm.name] = 1;
+      let ok = true;
+      if (bm.pred != null && bm.pred !== correct) {
+        bad(sport, `benchmark "${bm.name}" pred`, bm.pred, correct, `correct picks over ${seen} picks`); ok = false;
+      }
+      if (bm.brier != null && n1 && r3(bm.brier) !== r3(s1 / n1)) {
+        bad(sport, `benchmark "${bm.name}" brier`, bm.brier, r3(s1 / n1), `mean (conf - outcome)^2 over ${n1} picks (raw ${s1 / n1})`); ok = false;
+      }
+      if (ok) notes.push(`${sport}: "${k}" is a forecaster but not a team; its figures are stored as benchmark "${bm.name}" and both check out (${correct}/${seen} correct, Brier ${r3(s1 / n1)}).`);
+      return;
+    }
+    if (t.pred != null && t.pred !== correct)
+      bad(sport, `${t.k} pred`, t.pred, correct, `correct picks over ${seen} picks on ${scored.length} scored boards (site denominator ${npick})`);
+    if (seen !== npick)
+      bad(sport, `${t.k} picks counted`, seen, npick, 'forecaster is missing from some games');
+    if (t.brier != null && n1) {
+      const c1 = r3(s1 / n1);
+      if (r3(t.brier) !== c1) {
+        const alt = n2 && r3(s2 / n2) === r3(t.brier) ? ` matches the per-pick variant instead (${r3(s2 / n2)} over ${n2} picks)` : '';
+        bad(sport, `${t.k} brier`, t.brier, c1, `mean (conf - outcome)^2 over ${n1} picks on ${confBoards.length} fully-scored cards (raw ${s1 / n1})${alt}`);
+      }
+    }
+  });
+
+  (L.benchmarks || []).forEach(b => {
+    if (benchChecked[b.name]) return;
+    unchecked.push(`${sport}: benchmark "${b.name}" (pred ${b.pred}, Brier ${b.brier}) is not recomputed: data.js does not state which forecasters it pools, nor the scoring-spread SD the points-for rule scales by.`);
+  });
+
+  /* ---- league-wide invariants ---- */
+  const tpf = r2(sum(teams.filter(t => t.pf != null).map(t => t.pf)));
+  const tpa = r2(sum(teams.filter(t => t.pa != null).map(t => t.pa)));
+  if (teams.every(t => t.pf != null && t.pa != null) && tpf !== tpa)
+    bad(sport, 'total pf vs total pa', tpf, tpa, 'every point scored is a point allowed by someone');
+  const tw = sum(teams.map(t => parseRec(t.rec).w));
+  const tl = sum(teams.map(t => parseRec(t.rec).l));
+  if (tw !== tl) bad(sport, 'total wins vs total losses', tw, tl, 'every win is someone else\'s loss');
+
+  if (missing.length) {
+    const covered = weeks.length - missing.length;
+    notes.push(`${sport}: boards cover ${covered} of ${weeks.length} scored weeks (no board for Week ${missing.join(', ')}).`);
+  }
+}
+
+/* -------------------------------------------------------------------- main */
+const { SITE, TEAMS, LEAGUES } = load();
+console.log(`check-data.js  ·  ${DATA_PATH}`);
+console.log(`SITE.updated = ${SITE.updated}\n`);
+Object.keys(LEAGUES).forEach(sport => checkLeague(sport, LEAGUES[sport], TEAMS));
+
+function section(title, rows) {
+  console.log('='.repeat(76));
+  console.log(`${title} (${rows.length})`);
+  console.log('='.repeat(76));
+  if (!rows.length) { console.log('  none\n'); return; }
+  rows.forEach(r => console.log('  ' + r));
+  console.log('');
+}
+
+section('FIGURES THAT DO NOT ADD UP', findings.map(f =>
+  `${f.league} · ${f.what}\n      stored:   ${f.stored}\n      computed: ${f.computed}\n      from:     ${f.detail}`));
+section('NOT CHECKED', unchecked);
+section('NOTES AND INFERENCES', notes);
+
+console.log(findings.length
+  ? `FAIL · ${findings.length} figure(s) disagree with the data.`
+  : 'PASS · every figure checked adds up.');
+process.exit(findings.length ? 1 : 0);

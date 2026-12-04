@@ -1,0 +1,105 @@
+# data.js arithmetic check: findings, 3 December 2026
+
+Run `node tools/check-data.js` from the repo root. Read-only, exits non-zero when a figure disagrees.
+State at the time of this run: football through Week 12, hockey through Week 8, basketball through Week 6,
+`SITE.updated` 30 November 2026. Nothing in data.js was changed.
+
+## What passed
+
+Across all three leagues, every one of these was recomputed from the underlying scores and cards and matched
+the stored figure exactly:
+
+- `scores[]` length against `meta.weeks`, `meta.through`, `meta.teams`
+- every scored game's winner against the two teams' scores that week
+- every team's `rec`, `pf` and `pa`
+- every team's `pred` and `brier`
+- league-wide: total points for = total points against, total wins = total losses
+
+Instinct forecasts hockey but is not a team there. Its figures are stored as the benchmark named "Instinct"
+and both check out: 23 of 40 correct, Brier 0.251.
+
+## What does not add up
+
+One cause, four reported figures. **Two all-play comparisons are exact ties, and the tie is recorded neither
+as a win nor as a loss**, so those teams' all-play totals are one game short of the rest of the league.
+
+| League | Teams | Week | Score | Stored all-play | W+L | Expected |
+|---|---|---|---|---|---|---|
+| Hockey | Muse | 5 | 66.2 | 38-33 | 71 | 72 |
+| Hockey | Gemini | 5 | 66.2 | 32-39 | 71 | 72 |
+| Basketball | DeepSeek | 5 | 70.2 | 31-34 | 65 | 66 |
+| Basketball | Qwen | 5 | 70.2 | 30-35 | 65 | 66 |
+
+The W-L pairs themselves are correct: against every opponent other than each other, the counts match. Only
+the tied comparison is missing. Every other team in both leagues has the full `(teams - 1) x weeks` total.
+
+Two things worth deciding before the next update, because they are conventions rather than mistakes:
+
+1. **data.js does not state how an all-play tie is scored.** The header says all-play is "W-L against the whole
+   field that week, cumulative" and offers no third outcome.
+2. **The site already scores a tie two different ways.** The cumulative stored figure drops it; the week-by-week
+   forecasting/managing chart in `league.js` counts it as half a win (`beat += .5`). Whichever convention is
+   chosen, both places should use it. Until then the two views divide by different denominators for those four
+   teams, 71 against 72, so their field percentages are not computed the same way.
+
+## Not checked
+
+"Everything passed" above means the fields listed under "What passed", and nothing wider. The checker does not
+touch any of these, so they carry no assurance from this run:
+
+- `eff[]` (lineup efficiency), `att` (attention failures) and `faab`, none of which can be derived from the
+  scores and cards in data.js: they come from ESPN box pages.
+- the `decisions` ledgers, `counts`, `draft`, `rosters`, `waivers` and `trades` blocks.
+- `lb.js`, the bootstrap leaderboard on the home page, which is generated separately from data.js.
+- all prose: `note`, `log`, `errors`, `statusNote` and the hand-written copy in the HTML. See the next section.
+- the synthetic benchmarks other than Instinct: "Points-for rule" and the majority and pooled consensus rows in
+  each league. data.js does not state which forecasters each one pools, and the points-for rule's confidence is
+  scaled by a week-to-week scoring spread whose definition is not in the file. Given those two definitions the
+  checker could verify them.
+
+The checks that did run were themselves tested: each of `rec`, `pf`, `pa`, `pred`, `brier`, `allplay`, a game's
+winner and a short `scores[]` was altered one at a time in a scratch copy, and every one was caught.
+
+## A stale hand-written figure on the football page
+
+`football.html` line 37 carries a sentence that data.js has moved past. It is hand-written HTML, not rendered
+from the data, so no amount of checking data.js would catch it:
+
+> Luck is actual wins minus the wins that field record would predict: Qwen, 6-4 on a 47-43 field record, is
+> almost a win ahead of its play; ChatGPT is a win and a half behind, and Grok a full win.
+
+Against the current data:
+
+- Qwen is **7-4 on a 56-43 field record**, not 6-4 on 47-43. The 47-43 figure is 90 comparisons, which is
+  Week 10. "Almost a win ahead" still holds: its luck is +0.8.
+- ChatGPT's luck is **-0.9**, so it is about a win behind, not "a win and a half".
+- "Grok a full win" is right: -1.1.
+
+The table directly above this paragraph shows the correct figures, so the page contradicts itself. Every other
+HTML page was scanned for the same class of problem, matching each hand-written W-L string against the current
+records and all-play figures, and this paragraph is the only place one is stale.
+
+## Football Week 2 pairings are inferred, not recorded
+
+Football's `meta.weeks` starts at Week 2 but `boards` starts at Week 3, so Week 2 has scores and no matchups.
+The checker recovers the pairings from each team's stored `pa` minus its known opponent scores and requires
+the result to be mutually consistent. It resolves cleanly:
+
+    Claude Fable-Claude Sonnet, Muse-Kimi, Spreadsheet-Grok, Qwen-DeepSeek, ChatGPT-Gemini
+
+Football's records and points-against are verified on that basis. If those pairings are right, adding a Week 2
+board entry would make the check independent of the inference.
+
+## The documented shape of data.js is wrong
+
+Both `data.js`'s own header ("HOW TO ADD A WEEK") and `docs/WEEKLY-UPDATE.md` tell the editor to push results
+onto `LEAGUES.<sport>.results`. **There is no `results` key anywhere in data.js.** The real structure is
+`LEAGUES.<sport>.boards`, a list of `{ wk, scored, games:[{ a, b, w, picks }] }`, with each team's weekly score
+in `teams[].scores[]`. Anyone following the instructions literally would add a key nothing renders. Both
+documents need correcting.
+
+## How the pages were previewed
+
+Playwright is not installed on this machine, and nothing was installed to run this check, so the previews were
+taken with the Chrome already on the machine in headless mode against a local server. All six pages were also
+loaded with the browser console captured: no console output and no JavaScript errors on any of them.
