@@ -29,6 +29,9 @@ Ian says: "Update the site from docs/rounds/<file>." The session then:
    left alone by the same convention.) The number started as MMDD and has drifted past it, so do not derive it
    from the date: 1204 shipped on 2 December. Then re-reads the hand-written prose on the pages the week
    touches: those figures are typed into the HTML, not rendered from data.js, and no check will catch them.
+   The hockey and basketball footnotes explain the third figure in a W-L-T all-play string; football's does
+   not, because football has never had one. If the checker reports a first tie in football, that clause needs
+   adding to football.html too.
 5. Previews the pages it touched (screenshots of the league page and the home page) and shows Ian the diff and the
    numbers that moved.
 6. Commits on a branch and pushes to main only when Ian says so (main publishes the site).

@@ -55,9 +55,11 @@ entries give all-play as the raw W-L string, and the only "54" in the HTML pages
 Only app.js changed, but `app.js?v=` and `league.js?v=` both went to 1205, because the three script tags have
 moved together as one number since 002bbed and keeping them in step is cheaper than tracking which changed.
 
-Still open, not changed here: no page says what the third figure in `38-33-1` means. The table footnotes on
-hockey.html and basketball.html give the right totals (seventy-two and sixty-six, which the W-L-T strings now
-sum to), but a reader meets the third number with no explanation. Worth a clause in Ian's own voice.
+Closed: the table footnotes on hockey.html and basketball.html now read "An exact tie counts half and shows as
+a third figure", so a reader no longer meets the third number cold. football.html does not get the clause,
+because football has never had a tie and a rule about a case that does not appear on the page is noise. The
+weekly procedure now says to add it there if the checker ever reports a first football tie. The clause states
+no figure, so it cannot go stale.
 
 ## What the run found (now fixed)
 
@@ -141,7 +143,7 @@ editing to add a week. That is not true of two things, and both fail silently:
 
 Neither was in the step list. Both are now, in data.js's header and in docs/WEEKLY-UPDATE.md.
 
-## SITE.updated is stale on the live site (found, not fixed)
+## SITE.updated is stale on the live site (checker now catches it)
 
 `SITE.updated` reads `"30 November 2026"` and has read that through four publishes. Parsing `TEAMS` and
 `LEAGUES` out of data.js at each one and comparing, the data itself changed every time:
@@ -160,10 +162,23 @@ not just the league ones: league.js:246, index.html:93, study.html:223 and archi
 
 Step 6 of the list in data.js already says to bump it, so this is the procedure being missed rather than a
 missing instruction. No arithmetic check can catch it: data.js holds no other date to compare against, and the
-only evidence that it is wrong comes from git, not from the file. Two ways to close it, for Ian to pick:
-have check-data.js shell out to git and flag `SITE.updated` when it predates the newest commit that changed
-data.js, or leave it to the eye and keep it on the weekly list. Not changed here, because the right value is
-the date of the next publish, which has not happened.
+only evidence that it is wrong comes from git.
+
+**The checker now catches it.** `checkUpdated()` compares `SITE.updated` against the newest commit on
+origin/main whose parsed `TEAMS` and `LEAGUES` differ from the commit before it, so a publish that changed only
+comments or only `SITE` does not trigger it. It compares against origin/main rather than the working branch,
+because "updated" means last published and work in progress is not stale. Without an origin/main, or with a
+date that does not parse, it reports under NOT CHECKED rather than failing. It is the one check that reads git
+instead of data.js.
+
+It currently reports FAIL, which is correct: the live site is wrong. **The value is deliberately left at
+30 November.** The right value is the date of the next publish, which has not happened, and guessing it would
+only move the error. Whoever publishes next sets it, and the checker will not let it through otherwise.
+
+Behaviour proved by running it, not by reading it: `"2 December 2026"` passes (equal to the publish date),
+`"3 December 2026"` passes, `"29 November 2026"` and `"1 December 2026"` fail, `"sometime last week"` goes to
+NOT CHECKED, and a copy of the tree with no git repo and a copy with commits but no origin/main both go to
+NOT CHECKED rather than failing.
 
 ## Football Week 2 pairings are inferred, not recorded
 

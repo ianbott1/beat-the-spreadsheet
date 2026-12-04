@@ -28,6 +28,11 @@
                         per-pick variant so a definition mismatch is visible.
      league     total pf = total pa; total wins = total losses; all-play W+L =
                 (teams - 1) x weeks scored.
+     updated    SITE.updated is not older than the newest commit on
+                origin/main that changed the data. This is the one check that
+                reads git rather than data.js, because nothing inside the file
+                can contradict a hand-typed date. Skipped, not failed, when
+                there is no origin/main.
 
    WEEKS WITH SCORES BUT NO BOARD
      Football's Week 2 is scored but has no board, so its pairings are not in
@@ -39,6 +44,7 @@
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
+const cp = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..');
 const DATA_PATH = path.join(ROOT, 'data.js');
@@ -324,11 +330,92 @@ function checkLeague(sport, L, TEAMS) {
   }
 }
 
+/* ------------------------------------------------- SITE.updated vs history
+
+   SITE.updated is typed by hand and is rendered on all six pages
+   (league.js, index.html, study.html, archive.html). Nothing inside data.js
+   can contradict it, so the only evidence that it is stale comes from git:
+   if origin/main already carries a data change dated after SITE.updated,
+   readers are being told the site is older than it is.
+
+   Compares against origin/main, not the working branch, because "updated"
+   means last published. Work in progress on a branch is not stale.
+   Commits that changed only comments or only SITE itself do not count, so
+   the signature below is TEAMS and LEAGUES only.                            */
+
+const MONTHS = ['january','february','march','april','may','june','july',
+                'august','september','october','november','december'];
+
+function parseSiteDate(s) {
+  const m = String(s).trim().match(/^(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})$/);
+  if (!m) return null;
+  const mi = MONTHS.indexOf(m[2].toLowerCase());
+  if (mi < 0) return null;
+  return Date.UTC(Number(m[3]), mi, Number(m[1]));
+}
+
+function dataSignature(src) {
+  const ctx = {};
+  vm.createContext(ctx);
+  vm.runInContext(src + ';__out=JSON.stringify({T:TEAMS,L:LEAGUES});', ctx);
+  return ctx.__out;
+}
+
+function checkUpdated(SITE) {
+  const git = args => cp.execSync('git ' + args,
+    { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 1e8 });
+
+  try { git('rev-parse --verify --quiet origin/main'); }
+  catch (e) {
+    unchecked.push('SITE.updated: no origin/main in this checkout, so there is no published history to compare it against.');
+    return;
+  }
+
+  const stated = parseSiteDate(SITE.updated);
+  if (stated == null) {
+    unchecked.push(`SITE.updated ("${SITE.updated}") does not parse as "D Month YYYY", so it cannot be compared against the publish history.`);
+    return;
+  }
+
+  let revs;
+  try {
+    revs = git('log --format=%H%x09%ad --date=short -15 origin/main -- data.js')
+      .trim().split('\n').filter(Boolean).map(l => l.split('\t'));
+  } catch (e) {
+    unchecked.push('SITE.updated: could not read the git history of data.js, so staleness is not checked.');
+    return;
+  }
+
+  const seen = revs.map(([sha, date]) => {
+    let sig = null;
+    try { sig = dataSignature(git(`show ${sha}:data.js`)); } catch (e) { /* unreadable revision */ }
+    return { sha, date, sig };
+  });
+
+  let last = null;
+  for (let i = 0; i < seen.length - 1; i++) {
+    if (seen[i].sig && seen[i + 1].sig && seen[i].sig !== seen[i + 1].sig) { last = seen[i]; break; }
+  }
+  if (!last) {
+    unchecked.push('SITE.updated: no data-changing commit found in the last 15 revisions of data.js on origin/main, so staleness is not checked.');
+    return;
+  }
+
+  const published = Date.parse(last.date + 'T00:00:00Z');
+  if (stated < published) {
+    bad('site', 'SITE.updated',
+      `"${SITE.updated}"`,
+      `"${last.date}" or later`,
+      `origin/main ${last.sha.slice(0, 7)} changed the data on ${last.date}, after the date the site claims. It is rendered on all six pages, so readers are told the site is older than it is.`);
+  }
+}
+
 /* -------------------------------------------------------------------- main */
 const { SITE, TEAMS, LEAGUES } = load();
 console.log(`check-data.js  ·  ${DATA_PATH}`);
 console.log(`SITE.updated = ${SITE.updated}\n`);
 Object.keys(LEAGUES).forEach(sport => checkLeague(sport, LEAGUES[sport], TEAMS));
+checkUpdated(SITE);
 
 function section(title, rows) {
   console.log('='.repeat(76));
