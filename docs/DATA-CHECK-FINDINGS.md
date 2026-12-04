@@ -2,7 +2,8 @@
 
 Run `node tools/check-data.js` from the repo root. Read-only, exits non-zero when a figure disagrees.
 State at the time of this run: football through Week 12, hockey through Week 8, basketball through Week 6,
-`SITE.updated` 30 November 2026. No figure in data.js was changed.
+`SITE.updated` 30 November 2026. Everything the run found has since been settled; each section says how.
+The checker now passes.
 
 ## What passed
 
@@ -18,14 +19,26 @@ the stored figure exactly:
 Instinct forecasts hockey but is not a team there. Its figures are stored as the benchmark named "Instinct"
 and both check out: 23 of 40 correct, Brier 0.251.
 
-## Still open: how an all-play tie is scored
+## How an all-play tie is scored (settled: W-L-T)
 
-This is the one finding nobody has settled, and the checker will keep failing on it every week until it is.
+Ian's decision: **an exact tie is recorded as the third figure of a W-L-T string, never dropped.** W + L + T now
+always equals (teams - 1) x weeks scored, and the checker enforces that.
 
-## What does not add up
+Applied to the four teams below: hockey Muse `38-33` to `38-33-1` and Gemini `32-39` to `32-39-1`, basketball
+DeepSeek `31-34` to `31-34-1` and Qwen `30-35` to `30-35-1`. Nothing else in data.js moved, and the cache-bust
+went from `?v=1204` to `?v=1205` on all six pages because data values changed.
 
-One cause, four reported figures. **Two all-play comparisons are exact ties, and the tie is recorded neither
-as a win nor as a loss**, so those teams' all-play totals are one game short of the rest of the league.
+The displayed percentages did not move. `pct()` in app.js takes W / (W + L), so it ignores the T figure, which
+means a tie counts neither way in the percentage exactly as before; only the string now shows that it happened.
+One residual worth knowing: the week-by-week chart in league.js still scores a tie as half a win, so the two
+views reach their percentage by different arithmetic. Computing both for the four teams, three display the same
+either way and only hockey's Muse differs: 53.52% under `pct()`, shown as 54%, against 53.47% with half credit,
+which would show as 53%. Nothing on the site is wrong as a result, but the two could be brought into line.
+
+## What the run found (now fixed)
+
+One cause, four reported figures. **Two all-play comparisons were exact ties, and the tie was recorded neither
+as a win nor as a loss**, so those teams' all-play totals were one game short of the rest of the league.
 
 | League | Teams | Week | Score | Stored all-play | W+L | Expected |
 |---|---|---|---|---|---|---|
@@ -34,17 +47,11 @@ as a win nor as a loss**, so those teams' all-play totals are one game short of 
 | Basketball | DeepSeek | 5 | 70.2 | 31-34 | 65 | 66 |
 | Basketball | Qwen | 5 | 70.2 | 30-35 | 65 | 66 |
 
-The W-L pairs themselves are correct: against every opponent other than each other, the counts match. Only
-the tied comparison is missing. Every other team in both leagues has the full `(teams - 1) x weeks` total.
+The W-L pairs themselves were correct: against every opponent other than each other, the counts matched. Only
+the tied comparison was missing.
 
-Two things worth deciding before the next update, because they are conventions rather than mistakes:
-
-1. **data.js does not state how an all-play tie is scored.** The header says all-play is "W-L against the whole
-   field that week, cumulative" and offers no third outcome.
-2. **The site already scores a tie two different ways.** The cumulative stored figure drops it; the week-by-week
-   forecasting/managing chart in `league.js` counts it as half a win (`beat += .5`). Whichever convention is
-   chosen, both places should use it. Until then the two views divide by different denominators for those four
-   teams, 71 against 72, so their field percentages are not computed the same way.
+**Fixed**, as described at the top: each of the four now carries a T, and data.js's header states the rule, so
+the convention is written down rather than implied.
 
 ## Not checked
 
@@ -62,7 +69,9 @@ touch any of these, so they carry no assurance from this run:
   checker could verify them.
 
 The checks that did run were themselves tested: each of `rec`, `pf`, `pa`, `pred`, `brier`, `allplay`, a game's
-winner and a short `scores[]` was altered one at a time in a scratch copy, and every one was caught.
+winner and a short `scores[]` was altered one at a time in a scratch copy, and every one was caught. After the
+all-play check was rewritten for W-L-T it was tested again: a spurious T on an untied team, a wrong T count and
+a dropped T are all caught.
 
 ## A stale hand-written figure on the football page (fixed)
 
@@ -81,11 +90,15 @@ Against the current data:
 
 The table directly above this paragraph showed the correct figures, so the page contradicted itself.
 
-Every hand-written paragraph carrying a figure, on every page, was then read and checked against values computed
-from data.js. The football paragraph was the only stale one. The others hold: basketball's "Grok, 1-5 on a 36-30
-field record, is the unluckiest team so far" is right (luck -2.27, the lowest in that league), and hockey's
-claims about Grok's 621.7 points and 51.5-point lead, the spreadsheet's 6-2 and 49-23, Claude Fable's 46-26, and
-Kimi at 4-4 on 22-50 with about a win and a half of luck (+1.56, the most in hockey) are all right.
+The hand-written paragraphs on football.html, hockey.html, basketball.html and index.html were then read, and
+their claims about records, all-play figures, points and luck were checked against values computed from data.js.
+The football paragraph was the only stale one. The others hold: basketball's "Grok, 1-5 on a 36-30 field record,
+is the unluckiest team so far" is right (luck -2.27, the lowest in that league), and hockey's claims about
+Grok's 621.7 points and 51.5-point lead, the spreadsheet's 6-2 and 49-23, Claude Fable's 46-26, and Kimi at 4-4
+on 22-50 with about a win and a half of luck (+1.56, the most in hockey) are all right.
+
+That is the scope of the prose check: those four pages, and claims about records, all-play, points and luck.
+study.html and archive.html were not read, and no Brier or forecasting claim was checked against the cards.
 
 **Fixed.** It now reads: "Qwen, 7-4 on a 56-43 field record, is almost a win ahead of its play; Grok is a full win
 behind, and ChatGPT nearly as much." Measured luck is Qwen +0.78, Grok -1.11, ChatGPT -0.89. Nothing else on the
@@ -97,8 +110,9 @@ data.js, so they need re-reading by hand whenever the standings move.
 data.js's header opened by saying everything the site renders comes from this file and nothing else needs
 editing to add a week. That is not true of two things, and both fail silently:
 
-- Every HTML page loads `data.js?v=1204`. If that number is not bumped, readers are served the previous week's
-  figures out of cache however correct data.js is. All six pages currently agree on `1204`.
+- Every HTML page loads `data.js?v=NNNN`. If that number is not bumped, readers are served the previous week's
+  figures out of cache however correct data.js is. It was `1204` when this was found, and is `1205` now that the
+  all-play strings have changed. All six pages agree.
 - The hand-written prose, as the football paragraph above shows.
 
 Neither was in the step list. Both are now, in data.js's header and in docs/WEEKLY-UPDATE.md.

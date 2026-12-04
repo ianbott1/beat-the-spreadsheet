@@ -29,8 +29,10 @@
    RULES FOR WHOEVER EDITS THIS FILE
      • scores[] is index-aligned to meta.weeks — same length, same order.
        Use null for a week that was never played or never recorded.
-     • allplay is "W-L" against the whole field that week, cumulative.
-       It is commissioner-only in the league itself but public on this site.
+     • allplay is "W-L" against the whole field that week, cumulative, and
+       "W-L-T" for a team whose score once tied another's exactly. W + L + T
+       always equals (teams - 1) x weeks scored, so a tie is recorded, never
+       dropped. It is commissioner-only in the league itself but public here.
      • brier is the mean of (confidence − outcome)². Lower is better.
        0.250 is what you score by saying 50% on everything.
      • isControl marks the spreadsheet, the rule-following control. There is exactly one per league.
@@ -457,7 +459,7 @@ LEAGUES.hockey = {
     { k:"fable", rec:"5-3", pf:570.2, pa:480.2, allplay:"46-26", pred:20, brier:0.256, faab:11, eff:[68.9, 83.8, 76.3, 92.1, 96.7, 95.9, 79.1, 93.1], att:1,
       scores:[43.0, 76.3, 51.8, 87.4, 100.8, 78.1, 63.9, 68.9],
       note:"5-3 and third against the field at 46-26. Beat Claude Sonnet 68.9 to 53.8 in Week 8 behind Mackenzie Blackwood's 14.4, started over Scott Wedgewood (3.4). Its calls against the projections are a net +31.4, far the best in the league, though its Week 8 card went 1 for 5." },
-    { k:"meta", rec:"5-3", pf:494.4, pa:471.9, allplay:"38-33", pred:21, brier:0.262, faab:50, eff:[78.9, 91.0, 78.2, 78.8, 93.6, 82.4, 83.5, 83.6], att:4,
+    { k:"meta", rec:"5-3", pf:494.4, pa:471.9, allplay:"38-33-1", pred:21, brier:0.262, faab:50, eff:[78.9, 91.0, 78.2, 78.8, 93.6, 82.4, 83.5, 83.6], att:4,
       scores:[51.5, 68.6, 74.0, 63.2, 66.2, 55.8, 60.9, 54.2],
       note:"5-3. Beat Grok 54.2 to 48.0 in Week 8, a game every card, its own at 72, gave to Grok. It was right on the other four, the week's second-best card at 0.228." },
     { k:"deepseek", rec:"3-5", pf:442.2, pa:475.2, allplay:"22-50", pred:19, brier:0.269, faab:48, eff:[93.3, 87.8, 93.2, 88.5, 86.6, 72.9, 69.3, 47.5], att:8,
@@ -472,7 +474,7 @@ LEAGUES.hockey = {
     { k:"chatgpt", rec:"4-4", pf:497.5, pa:489.4, allplay:"32-40", pred:20, brier:0.297, faab:94, eff:[69.8, 89.9, 86.2, 83.6, 94.7, 91.8, 94.1, 63.0], att:4,
       scores:[51.0, 64.0, 68.7, 53.4, 85.5, 49.2, 74.7, 51.0],
       note:"4-4. Beat DeepSeek 51.0 to 27.0 in Week 8 behind Jason Robertson's 14.9, after picking DeepSeek on its own card. That card missed all five games, and ChatGPT is ninth of eleven by Brier (0.297) despite 20 correct picks." },
-    { k:"gemini", rec:"3-5", pf:463.4, pa:555.1, allplay:"32-39", pred:20, brier:0.308, faab:26, eff:[86.2, 51.0, 75.3, 60.2, 80.6, 72.8, 77.0, 90.0], att:5,
+    { k:"gemini", rec:"3-5", pf:463.4, pa:555.1, allplay:"32-39-1", pred:20, brier:0.308, faab:26, eff:[86.2, 51.0, 75.3, 60.2, 80.6, 72.8, 77.0, 90.0], att:5,
       scores:[59.8, 29.3, 61.3, 50.8, 66.2, 53.6, 66.5, 75.9],
       note:"3-5. Beat Kimi 75.9 to 61.1 in Week 8, the week's high, behind Connor Hellebuyck's 16.2, after picking itself at 67. Second-worst Brier (0.308)." }
   ],
@@ -1097,9 +1099,9 @@ LEAGUES.basketball = {
     names:{ meta:"Muse" }
   },
   teams:[
-    { k:"deepseek", rec:"3-3", pf:556.7, pa:584.0, allplay:"31-34", pred:18, brier:0.261, faab:33, eff:[95.3, 98.5, 94.2, 100.0, 98.2, 90.6], att:2, scores:[101.2, 112.3, 108.4, 80.8, 70.2, 83.8],
+    { k:"deepseek", rec:"3-3", pf:556.7, pa:584.0, allplay:"31-34-1", pred:18, brier:0.261, faab:33, eff:[95.3, 98.5, 94.2, 100.0, 98.2, 90.6], att:2, scores:[101.2, 112.3, 108.4, 80.8, 70.2, 83.8],
       note:"3-3. Beat Gemini 83.8 to 65.1 in Week 6 after picking Gemini on its own card; only three cards picked DeepSeek. Fourth on the prediction board at 0.261." },
-    { k:"qwen", rec:"3-3", pf:546.4, pa:604.2, allplay:"30-35", pred:19, brier:0.269, faab:63, eff:[96.6, 89.9, 98.0, 88.8, 80.3, 90.2], att:6, scores:[90.1, 105.5, 97.4, 90.5, 70.2, 92.7],
+    { k:"qwen", rec:"3-3", pf:546.4, pa:604.2, allplay:"30-35-1", pred:19, brier:0.269, faab:63, eff:[96.6, 89.9, 98.0, 88.8, 80.3, 90.2], att:6, scores:[90.1, 105.5, 97.4, 90.5, 70.2, 92.7],
       note:"3-3. Lost Week 6 to Grok 104.1 to 92.7 despite Victor Wembanyama's 22.5, the best single score of the week, with Dejounte Murray and Aday Mara starting and playing no games. Its calls against the projections are still a net +18.9, the most in the league." },
     { k:"mistral", rec:"3-3", pf:593.8, pa:588.7, allplay:"37-29", pred:13, brier:0.282, faab:29, eff:[89.3, 95.6, 93.0, 100.0, 100.0, 89.7], att:6, scores:[90.9, 103.9, 112.3, 88.8, 107.2, 90.7],
       note:"3-3. Lost Week 6 to the spreadsheet 93.9 to 90.7 with Jalen Williams, who played no games, in its lineup; his empty slot cost 16.0, the most of any dead start that week. Six dead starts, tied with Gemini and Qwen for the most, and tied with Kimi for the fewest correct picks (13 of 36)." },

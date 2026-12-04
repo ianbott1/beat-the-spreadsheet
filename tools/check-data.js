@@ -17,8 +17,9 @@
      records    rec derived from the scored boards.
      points     pf  = sum of that team's scores[].
                 pa  = sum of its opponents' scores, opponent taken from boards.
-     all-play   recomputed from every team's score that week, cumulative,
-                strict comparisons, exact ties reported.
+     all-play   recomputed from every team's score that week, cumulative.
+                An exact tie is recorded as the third figure of W-L-T, so
+                W + L + T must equal (teams - 1) x weeks.
      cards      pred  = correct picks over every scored board (the site's own
                         denominator: scored boards x games per board).
                 brier = mean of (confidence - outcome)^2 over the boards whose
@@ -225,17 +226,18 @@ function checkLeague(sport, L, TEAMS) {
       });
     });
     const stored = parseRec(t.allplay);
-    if (stored.w !== w || stored.l !== l)
-      bad(sport, `${t.k} allplay`, t.allplay, `${w}-${l}`, 'recomputed from weekly scores, strict comparison' + (ties.length ? `; ${ties.length} exact tie(s): ${ties.join('; ')}` : ''));
+    /* an exact tie is recorded as the third figure, W-L-T; a team with none stays W-L */
+    const want = ties.length ? `${w}-${l}-${ties.length}` : `${w}-${l}`;
+    if (stored.w !== w || stored.l !== l || stored.t !== ties.length)
+      bad(sport, `${t.k} allplay`, t.allplay, want,
+        'recomputed from weekly scores' +
+        (ties.length ? `; ${ties.length} exact tie(s) belong in the T figure: ${ties.join('; ')}` : ''));
     else if (ties.length)
-      notes.push(`${sport}: ${t.k} all-play has ${ties.length} exact tie(s) counted neither way: ${ties.join('; ')}.`);
+      notes.push(`${sport}: ${t.k} all-play carries ${ties.length} exact tie(s), recorded as T: ${ties.join('; ')}.`);
     const expect = (teams.length - 1) * weeks.length;
-    if (stored.w + stored.l !== expect)
-      bad(sport, `${t.k} allplay total`, `${stored.w + stored.l}  (stored string "${t.allplay}")`, expect,
-        `(teams - 1) x weeks = ${teams.length - 1} x ${weeks.length}` +
-        (ties.length
-          ? `; the W-L pair itself is correct, but ${ties.length} exact tie(s) are recorded neither way: ${ties.join('; ')}`
-          : ''));
+    if (stored.w + stored.l + stored.t !== expect)
+      bad(sport, `${t.k} allplay total`, `${stored.w + stored.l + stored.t}  (stored string "${t.allplay}")`, expect,
+        `W + L + T must equal (teams - 1) x weeks = ${teams.length - 1} x ${weeks.length}`);
   });
 
   /* ---- prediction cards ---- */
