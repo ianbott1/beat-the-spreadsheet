@@ -23,9 +23,12 @@ Ian says: "Update the site from docs/rounds/<file>." The session then:
    `node tools/check-data.js` from the repo root: it does all of these, is read-only, and exits non-zero on a
    mismatch. Settle everything it reports before going on. docs/DATA-CHECK-FINDINGS.md records what it found on
    3 December 2026, and what it does not cover.
-4. Bumps the `?v=NNNN` cache-bust in every HTML page, to the same MMDD number on every script tag that changed
-   (`data.js` always; `app.js` and `league.js` when they were edited), or readers are served last week's figures
-   out of cache. Then re-reads the hand-written prose on the pages the week touches: those figures are typed into the HTML, not rendered from data.js, and no check will catch them.
+4. Bumps the `?v=` cache-bust in every HTML page: one number, higher than the current one, on every
+   `data.js`, `app.js` and `league.js` tag it carries, whether or not that file changed. They have moved together as one
+   number since 002bbed, and keeping them in step is cheaper than tracking which changed. (`archive.js?v=3` is
+   left alone by the same convention.) The number started as MMDD and has drifted past it, so do not derive it
+   from the date: 1204 shipped on 2 December. Then re-reads the hand-written prose on the pages the week
+   touches: those figures are typed into the HTML, not rendered from data.js, and no check will catch them.
 5. Previews the pages it touched (screenshots of the league page and the home page) and shows Ian the diff and the
    numbers that moved.
 6. Commits on a branch and pushes to main only when Ian says so (main publishes the site).

@@ -28,19 +28,32 @@ Applied to the four teams below: hockey Muse `38-33` to `38-33-1` and Gemini `32
 DeepSeek `31-34` to `31-34-1` and Qwen `30-35` to `30-35-1`. Nothing else in data.js moved, and `data.js?v=`
 went from 1204 to 1205 on all six pages because data values changed.
 
-Both views now count a tie as half a win (settled separately, after the W-L-T decision). `pct()` in app.js
-originally took W / (W + L), ignoring the T figure, while the week-by-week chart in league.js already scored a
-tie as half, so the two views reached their percentage by different arithmetic. `pct()` now takes
-(W + T/2) / (W + L + T), which matches the chart and matches the decision to record a tie rather than drop it.
-`pct()` is called only on all-play strings, from league.js:15, league.js:67 and app.js:711, all verified before
-the change; index.html has a separate local `pct` that formats fractions and is untouched.
+Both views now count a tie as half a win. `pct()` in app.js originally took W / (W + L), ignoring the T figure,
+while the week-by-week chart in league.js already scored a tie as half, so the two views reached their
+percentage by different arithmetic. `pct()` now takes (W + T/2) / (W + L + T).
+
+**Which side moved was my call, not Ian's.** Ian approved "bring the league.js chart onto the same tie
+convention", which reads as changing the chart. I changed the table instead, because the chart's half-credit
+already matches the decision to record a tie rather than drop it, and making the chart ignore ties would
+contradict that decision. The cost is that a published figure moves, 54% to 53% for hockey's Muse. Reverting is
+one line: restore `pct()` to `W / (W + L)` in app.js:16 and drop the `app.js?v=` bump.
+
+Every consumer of `allplay` was enumerated before the change, not just the callers of `pct()`: league.js:15
+(luck), league.js:26 (the displayed cell), league.js:67 (sort), app.js:711 (sort) and app.js:719 (prints the raw
+string). app.js:198 builds a tooltip with its own percentage, but `dumbbell` is exported and never called, and
+no page renders a `ch-row`, so it is dead code. index.html has a separate local `pct` that formats fractions and
+is untouched. There is no third convention anywhere.
 
 Measured across all three leagues, exactly one displayed figure moves: hockey's Muse, 53.52% before against
 53.47% now, shown as 54% before and 53% now. The other three tied teams round the same either way, the
 "Against the field" sort order is unchanged in all three leagues, and every luck figure is unchanged at the one
 decimal the table shows. Comparing the chart's season-to-date value with the table's percentage for all 32
-team rows, the two now agree to within 1.4e-14. Because app.js and league.js changed, `app.js?v=` and
-`league.js?v=` went to 1205 as well, which is the convention the last two publishes followed.
+team rows, the two now agree to within 1.4e-14. No prose states the figure that moved: the team notes and log
+entries give all-play as the raw W-L string, and the only "54" in the HTML pages is a hockey game score
+(54.2 to 48.0) and basketball's 12-54.
+
+Only app.js changed, but `app.js?v=` and `league.js?v=` both went to 1205, because the three script tags have
+moved together as one number since 002bbed and keeping them in step is cheaper than tracking which changed.
 
 Still open, not changed here: no page says what the third figure in `38-33-1` means. The table footnotes on
 hockey.html and basketball.html give the right totals (seventy-two and sixty-six, which the W-L-T strings now
@@ -130,16 +143,27 @@ Neither was in the step list. Both are now, in data.js's header and in docs/WEEK
 
 ## SITE.updated is stale on the live site (found, not fixed)
 
-`SITE.updated` reads `"30 November 2026"`. It has read that through four publishes: 2719e65 (1 December) and
-ea5165f, 002bbed and 8ecdb86 (all 2 December). league.js:246 renders it, so every league page on the live site
-currently tells readers it was updated on 30 November when the last publish was 2 December.
+`SITE.updated` reads `"30 November 2026"` and has read that through four publishes. Parsing `TEAMS` and
+`LEAGUES` out of data.js at each one and comparing, the data itself changed every time:
+
+| Commit | Date | Data vs previous | SITE.updated |
+|---|---|---|---|
+| a5dd2ec | 30 Nov | (baseline) | 30 November 2026 |
+| 2719e65 | 1 Dec | changed | 30 November 2026 |
+| ea5165f | 2 Dec | changed | 30 November 2026 |
+| 002bbed | 2 Dec | changed | 30 November 2026 |
+| 8ecdb86 | 2 Dec | changed | 30 November 2026 |
+
+So the date is genuinely wrong, not merely unchanged through code-only publishes. It renders on all six pages,
+not just the league ones: league.js:246, index.html:93, study.html:223 and archive.html:55 each set it, and
+"Updated 30 November" appears in the dumped DOM of every page.
 
 Step 6 of the list in data.js already says to bump it, so this is the procedure being missed rather than a
 missing instruction. No arithmetic check can catch it: data.js holds no other date to compare against, and the
 only evidence that it is wrong comes from git, not from the file. Two ways to close it, for Ian to pick:
-have check-data.js shell out to git and flag `SITE.updated` when it predates the newest commit touching
-data.js, or leave it to the eye and keep it on the weekly list. Not changed here, because the right value
-depends on when the next publish happens.
+have check-data.js shell out to git and flag `SITE.updated` when it predates the newest commit that changed
+data.js, or leave it to the eye and keep it on the weekly list. Not changed here, because the right value is
+the date of the next publish, which has not happened.
 
 ## Football Week 2 pairings are inferred, not recorded
 
