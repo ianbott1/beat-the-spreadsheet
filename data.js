@@ -2,9 +2,9 @@
    THE CONTROL GROUP: data file
    ----------------------------------------------------------------------------
    Almost everything the site renders comes from this file. Two things live
-   outside it and go stale silently: the ?v= cache-bust on the data.js script
-   tag in every HTML page, and the hand-written prose in those pages, which
-   repeats figures this file also holds.
+   outside it and go stale silently: the ?v= cache-bust on the script tags in
+   every HTML page, and the hand-written prose in those pages, which repeats
+   figures this file also holds.
 
    HOW TO ADD A WEEK (football, hockey or basketball, same shape):
      1. Add the week's board to  LEAGUES.<sport>.boards :
@@ -20,8 +20,10 @@
      4. Add one entry to    LEAGUES.<sport>.log      (the narrative)
      5. Add any new entries to LEAGUES.<sport>.errors
      6. Bump  LEAGUES.<sport>.meta.through  and  meta.status , and SITE.updated
-     7. Bump the  data.js?v=NNNN  cache-bust in every HTML page, or readers
-        are served last week's figures out of cache
+     7. Bump the  ?v=NNNN  cache-bust in every HTML page, to the same MMDD
+        number on every script tag that changed ( data.js  always;  app.js
+        and  league.js  when edited), or readers are served last week's
+        figures out of cache
      8. Re-read the hand-written prose on the pages you touched. It is typed
         into the HTML, not rendered from here, so no check will catch it
      9. Run  node tools/check-data.js  and settle anything it reports

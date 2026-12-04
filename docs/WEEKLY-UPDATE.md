@@ -23,8 +23,9 @@ Ian says: "Update the site from docs/rounds/<file>." The session then:
    `node tools/check-data.js` from the repo root: it does all of these, is read-only, and exits non-zero on a
    mismatch. Settle everything it reports before going on. docs/DATA-CHECK-FINDINGS.md records what it found on
    3 December 2026, and what it does not cover.
-4. Bumps the `data.js?v=NNNN` cache-bust in every HTML page, and re-reads the hand-written prose on the pages the
-   week touches: those figures are typed into the HTML, not rendered from data.js, and no check will catch them.
+4. Bumps the `?v=NNNN` cache-bust in every HTML page, to the same MMDD number on every script tag that changed
+   (`data.js` always; `app.js` and `league.js` when they were edited), or readers are served last week's figures
+   out of cache. Then re-reads the hand-written prose on the pages the week touches: those figures are typed into the HTML, not rendered from data.js, and no check will catch them.
 5. Previews the pages it touched (screenshots of the league page and the home page) and shows Ian the diff and the
    numbers that moved.
 6. Commits on a branch and pushes to main only when Ian says so (main publishes the site).

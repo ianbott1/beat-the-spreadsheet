@@ -25,15 +25,26 @@ Ian's decision: **an exact tie is recorded as the third figure of a W-L-T string
 always equals (teams - 1) x weeks scored, and the checker enforces that.
 
 Applied to the four teams below: hockey Muse `38-33` to `38-33-1` and Gemini `32-39` to `32-39-1`, basketball
-DeepSeek `31-34` to `31-34-1` and Qwen `30-35` to `30-35-1`. Nothing else in data.js moved, and the cache-bust
-went from `?v=1204` to `?v=1205` on all six pages because data values changed.
+DeepSeek `31-34` to `31-34-1` and Qwen `30-35` to `30-35-1`. Nothing else in data.js moved, and `data.js?v=`
+went from 1204 to 1205 on all six pages because data values changed.
 
-The displayed percentages did not move. `pct()` in app.js takes W / (W + L), so it ignores the T figure, which
-means a tie counts neither way in the percentage exactly as before; only the string now shows that it happened.
-One residual worth knowing: the week-by-week chart in league.js still scores a tie as half a win, so the two
-views reach their percentage by different arithmetic. Computing both for the four teams, three display the same
-either way and only hockey's Muse differs: 53.52% under `pct()`, shown as 54%, against 53.47% with half credit,
-which would show as 53%. Nothing on the site is wrong as a result, but the two could be brought into line.
+Both views now count a tie as half a win (settled separately, after the W-L-T decision). `pct()` in app.js
+originally took W / (W + L), ignoring the T figure, while the week-by-week chart in league.js already scored a
+tie as half, so the two views reached their percentage by different arithmetic. `pct()` now takes
+(W + T/2) / (W + L + T), which matches the chart and matches the decision to record a tie rather than drop it.
+`pct()` is called only on all-play strings, from league.js:15, league.js:67 and app.js:711, all verified before
+the change; index.html has a separate local `pct` that formats fractions and is untouched.
+
+Measured across all three leagues, exactly one displayed figure moves: hockey's Muse, 53.52% before against
+53.47% now, shown as 54% before and 53% now. The other three tied teams round the same either way, the
+"Against the field" sort order is unchanged in all three leagues, and every luck figure is unchanged at the one
+decimal the table shows. Comparing the chart's season-to-date value with the table's percentage for all 32
+team rows, the two now agree to within 1.4e-14. Because app.js and league.js changed, `app.js?v=` and
+`league.js?v=` went to 1205 as well, which is the convention the last two publishes followed.
+
+Still open, not changed here: no page says what the third figure in `38-33-1` means. The table footnotes on
+hockey.html and basketball.html give the right totals (seventy-two and sixty-six, which the W-L-T strings now
+sum to), but a reader meets the third number with no explanation. Worth a clause in Ian's own voice.
 
 ## What the run found (now fixed)
 
@@ -116,6 +127,19 @@ editing to add a week. That is not true of two things, and both fail silently:
 - The hand-written prose, as the football paragraph above shows.
 
 Neither was in the step list. Both are now, in data.js's header and in docs/WEEKLY-UPDATE.md.
+
+## SITE.updated is stale on the live site (found, not fixed)
+
+`SITE.updated` reads `"30 November 2026"`. It has read that through four publishes: 2719e65 (1 December) and
+ea5165f, 002bbed and 8ecdb86 (all 2 December). league.js:246 renders it, so every league page on the live site
+currently tells readers it was updated on 30 November when the last publish was 2 December.
+
+Step 6 of the list in data.js already says to bump it, so this is the procedure being missed rather than a
+missing instruction. No arithmetic check can catch it: data.js holds no other date to compare against, and the
+only evidence that it is wrong comes from git, not from the file. Two ways to close it, for Ian to pick:
+have check-data.js shell out to git and flag `SITE.updated` when it predates the newest commit touching
+data.js, or leave it to the eye and keep it on the weekly list. Not changed here, because the right value
+depends on when the next publish happens.
 
 ## Football Week 2 pairings are inferred, not recorded
 

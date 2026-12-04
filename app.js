@@ -13,7 +13,7 @@
 
 var el = function(t,c,x){var n=document.createElement(t); if(c)n.className=c; if(x!=null)n.textContent=x; return n;};
 var team = function(k){return TEAMS[k]||{name:k,sigil:["#####","#...#","#...#","#...#","#####"]};};
-var pct = function(wl){var p=String(wl).split("-").map(Number); var t=p[0]+p[1]; return t?100*p[0]/t:0;};
+var pct = function(wl){var p=String(wl).split("-").map(Number); var w=p[0]||0, l=p[1]||0, t=p[2]||0, g=w+l+t; return g?100*(w+t/2)/g:0;};
 
 /* ---------- tooltip ---------- */
 var tip = el("div"); tip.id = "tip";
