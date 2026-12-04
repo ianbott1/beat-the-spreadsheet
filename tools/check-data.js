@@ -28,11 +28,15 @@
                         per-pick variant so a definition mismatch is visible.
      league     total pf = total pa; total wins = total losses; all-play W+L =
                 (teams - 1) x weeks scored.
-     updated    SITE.updated is not older than the newest commit on
-                origin/main that changed the data. This is the one check that
-                reads git rather than data.js, because nothing inside the file
-                can contradict a hand-typed date. Skipped, not failed, when
-                there is no origin/main.
+     updated    SITE.updated is not stale. Two cases. If this tree's data
+                already differs from origin/main, the date must be today or
+                later, which is what catches staleness being introduced on the
+                day a week is added. If the tree matches origin/main, the date
+                must not predate the newest commit there that changed the
+                data. This is the one check that reads git rather than
+                data.js, because nothing inside the file can contradict a
+                hand-typed date. Skipped, not failed, when there is no
+                origin/main.
 
    WEEKS WITH SCORES BUT NO BOARD
      Football's Week 2 is scored but has no board, so its pairings are not in
@@ -377,6 +381,30 @@ function checkUpdated(SITE) {
     return;
   }
 
+  /* Case 1: this tree already differs from what is published. Whatever is
+     here is about to become the site, so the date must not predate today.
+     This is the case that catches staleness being INTRODUCED, which the
+     published-history check below cannot see: on the day a week is added,
+     origin/main still carries the old data and the old date agrees with it. */
+  let published = null;
+  try { published = dataSignature(git('show origin/main:data.js')); } catch (e) { /* unreadable */ }
+  if (published !== null) {
+    const here = dataSignature(fs.readFileSync(DATA_PATH, 'utf8'));
+    if (here !== published) {
+      const now = new Date();
+      const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+      if (stated < today) {
+        bad('site', 'SITE.updated',
+          `"${SITE.updated}"`,
+          'today or later',
+          'the data in this working tree already differs from origin/main, so publishing it would put a date on the site earlier than the day the data changed.');
+      }
+      return;
+    }
+  }
+
+  /* Case 2: this tree matches origin/main, so only the published history can
+     show the date is wrong. */
   let revs;
   try {
     revs = git('log --format=%H%x09%ad --date=short -15 origin/main -- data.js')
@@ -401,8 +429,8 @@ function checkUpdated(SITE) {
     return;
   }
 
-  const published = Date.parse(last.date + 'T00:00:00Z');
-  if (stated < published) {
+  const lastChange = Date.parse(last.date + 'T00:00:00Z');
+  if (stated < lastChange) {
     bad('site', 'SITE.updated',
       `"${SITE.updated}"`,
       `"${last.date}" or later`,

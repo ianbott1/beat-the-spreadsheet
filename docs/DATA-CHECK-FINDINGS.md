@@ -3,7 +3,8 @@
 Run `node tools/check-data.js` from the repo root. Read-only, exits non-zero when a figure disagrees.
 State at the time of this run: football through Week 12, hockey through Week 8, basketball through Week 6,
 `SITE.updated` 30 November 2026. Everything the run found has since been settled; each section says how.
-The checker now passes.
+The checker reports one finding on this branch, deliberately: `SITE.updated` is wrong on the live site and is
+left for whoever publishes next to set. Every arithmetic figure it checks adds up.
 
 ## What passed
 
@@ -35,14 +36,24 @@ percentage by different arithmetic. `pct()` now takes (W + T/2) / (W + L + T).
 **Which side moved was my call, not Ian's.** Ian approved "bring the league.js chart onto the same tie
 convention", which reads as changing the chart. I changed the table instead, because the chart's half-credit
 already matches the decision to record a tie rather than drop it, and making the chart ignore ties would
-contradict that decision. The cost is that a published figure moves, 54% to 53% for hockey's Muse. Reverting is
-one line: restore `pct()` to `W / (W + L)` in app.js:16 and drop the `app.js?v=` bump.
+contradict that decision. The cost is that a published figure moves, 54% to 53% for hockey's Muse. Reverting
+now means three edits, not one: restore `pct()` to `W / (W + L)` in app.js:16, drop the `app.js?v=` bump, and
+remove the "An exact tie counts half" clause from the hockey.html and basketball.html footnotes.
 
-Every consumer of `allplay` was enumerated before the change, not just the callers of `pct()`: league.js:15
-(luck), league.js:26 (the displayed cell), league.js:67 (sort), app.js:711 (sort) and app.js:719 (prints the raw
-string). app.js:198 builds a tooltip with its own percentage, but `dumbbell` is exported and never called, and
-no page renders a `ch-row`, so it is dead code. index.html has a separate local `pct` that formats fractions and
-is untouched. There is no third convention anywhere.
+**The home page was already using half credit, so this change fixed a live contradiction, not just an
+inconsistency of method.** `lb.js` is a generated file holding bootstrap field shares that the home page
+renders, and it never mentions `allplay`, so a grep for that word misses it. Checking its stored share against
+both formulas for all four tied teams: hockey Muse 0.5347, hockey Gemini 0.4514, basketball DeepSeek 0.4773,
+basketball Qwen 0.4621. All four match (W + T/2) / (W + L + T) and none matches W / (W + L). Rendering
+index.html with the Hockey view selected, the home page shows Muse at **53%**, while the hockey page's table
+showed **54%** before this change. Two pages of the site gave different numbers for the same figure.
+
+Every consumer of the field share was then enumerated, not just the callers of `pct()`: league.js:15 (luck),
+league.js:26 (the displayed cell), league.js:67 (sort), app.js:711 (sort), app.js:719 (prints the raw string),
+and `lb.js` via index.html:140. app.js:198 builds a tooltip with its own percentage, but `dumbbell` is exported
+and never called and no page renders a `ch-row`, so it is dead code. index.html:103 has a separate local `pct`
+that formats fractions and is untouched. With `lb.js` accounted for, there is no third convention: every live
+view now counts a tie as half.
 
 Measured across all three leagues, exactly one displayed figure moves: hockey's Muse, 53.52% before against
 53.47% now, shown as 54% before and 53% now. The other three tied teams round the same either way, the
@@ -164,21 +175,29 @@ Step 6 of the list in data.js already says to bump it, so this is the procedure 
 missing instruction. No arithmetic check can catch it: data.js holds no other date to compare against, and the
 only evidence that it is wrong comes from git.
 
-**The checker now catches it.** `checkUpdated()` compares `SITE.updated` against the newest commit on
-origin/main whose parsed `TEAMS` and `LEAGUES` differ from the commit before it, so a publish that changed only
-comments or only `SITE` does not trigger it. It compares against origin/main rather than the working branch,
-because "updated" means last published and work in progress is not stale. Without an origin/main, or with a
-date that does not parse, it reports under NOT CHECKED rather than failing. It is the one check that reads git
-instead of data.js.
+**The checker now catches it, in two cases.** A first version only asked whether the date was older than the
+last data change already on origin/main, which would have let every one of the four bad publishes through:
+on the day a week is added, origin/main still carries the old data and the old date agrees with it. So:
+
+- **The tree's data already differs from origin/main.** Whatever is here is about to become the site, so the
+  date must be today or later. This is the case that catches staleness being introduced.
+- **The tree's data matches origin/main.** Only the published history can show the date is wrong, so it must
+  not predate the newest commit there whose parsed `TEAMS` and `LEAGUES` differ from the commit before it. A
+  publish that changed only comments or only `SITE` does not count.
+
+Without an origin/main, or with a date that does not parse, it reports under NOT CHECKED rather than failing.
+It is the one check that reads git instead of data.js.
 
 It currently reports FAIL, which is correct: the live site is wrong. **The value is deliberately left at
 30 November.** The right value is the date of the next publish, which has not happened, and guessing it would
 only move the error. Whoever publishes next sets it, and the checker will not let it through otherwise.
 
-Behaviour proved by running it, not by reading it: `"2 December 2026"` passes (equal to the publish date),
-`"3 December 2026"` passes, `"29 November 2026"` and `"1 December 2026"` fail, `"sometime last week"` goes to
-NOT CHECKED, and a copy of the tree with no git repo and a copy with commits but no origin/main both go to
-NOT CHECKED rather than failing.
+Behaviour proved by running it, not by reading it. On this branch, where the data differs from origin/main
+and today is 3 December: `"30 November 2026"` fails, `"2 December 2026"` fails, `"3 December 2026"` passes,
+`"4 December 2026"` passes. With origin/main's own data.js checked into the tree, so the second case applies:
+`"30 November 2026"` fails and `"2 December 2026"` passes. `"sometime last week"` goes to NOT CHECKED, and a
+copy of the tree with no git repo and a copy with commits but no origin/main both go to NOT CHECKED rather
+than failing.
 
 ## Football Week 2 pairings are inferred, not recorded
 

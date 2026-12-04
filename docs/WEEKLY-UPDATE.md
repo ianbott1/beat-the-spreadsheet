@@ -23,6 +23,17 @@ Ian says: "Update the site from docs/rounds/<file>." The session then:
    `node tools/check-data.js` from the repo root: it does all of these, is read-only, and exits non-zero on a
    mismatch. Settle everything it reports before going on. docs/DATA-CHECK-FINDINGS.md records what it found on
    3 December 2026, and what it does not cover.
+
+   The checker also checks `SITE.updated`, which is typed by hand and is rendered on all six pages. Set it on
+   the day you publish, not the day you prepare the change, in exactly the form `"D Month YYYY"`:
+
+   ```
+   updated: "7 December 2026",
+   ```
+
+   It is near the top of data.js in the `SITE` object. The checker fails while that date is earlier than today
+   whenever the tree's data differs from origin/main, so it cannot be forgotten the way it was through the four
+   publishes between 30 November and 2 December.
 4. Bumps the `?v=` cache-bust in every HTML page: one number, higher than the current one, on every
    `data.js`, `app.js` and `league.js` tag it carries, whether or not that file changed. They have moved together as one
    number since 002bbed, and keeping them in step is cheaper than tracking which changed. (`archive.js?v=3` is
