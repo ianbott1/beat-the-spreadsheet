@@ -68,8 +68,24 @@ update:
 Football matching to four decimals on all ten teams is the proof that `lb.f` and `lb.b` are the same quantities
 as the all-play share and the Brier in `data.js`; it is only the week coverage that differs.
 
-The visible effect: the home page will show hockey's Muse at 53% against the field next to a 6-3 record, while
-the hockey page shows the same team at 57%, and the leaderboard is sorted by the stale figure.
+Nothing on the home page is typed: every figure and every bolded answer paragraph is generated at load. So the
+problem is not stale prose, it is two sources of different ages rendered side by side. The split, read off
+index.html:
+
+| Home-page block | Source | State after this update |
+|---|---|---|
+| Overall leaderboard: score, ranks-first-in, managing, forecasting, likely rank, bars and whiskers | `lb.js` | one week behind in hockey and basketball |
+| Per-league leaderboard: "Against the field", whiskers, "Brier score" | `lb.js` | one week behind |
+| Per-league leaderboard: "Record", "Picks right", "Points", and the caption's week span | `data.js` | current |
+| "Are the best managers also the best forecasters?" chart and paragraph | `lb.js` | one week behind |
+| "Does skill carry from one sport to another?" table and paragraph | `lb.js` | one week behind, except the basketball week count spliced in from `data.js` |
+| "Where do the models lose points?" chart and paragraph | `data.js` `decisions` | Weeks 1-8 and 1-6, as everywhere |
+| "Do the models know when they're guessing?" chart and paragraph | `data.js` `boards` | current, and recomputed to 58%, 44%, 54% of 812, spreadsheet 55 at 73% |
+| "Do they make things up?" chart and paragraph | `data.js` `counts` | current, 42 false claims and 42 void |
+
+The visible effect: one row of the hockey leaderboard shows Muse at 53% against the field next to a 6-3 record,
+while the hockey page shows the same team at 57%; the table is sorted by the stale figure; and the correlation
+paragraph says basketball is "seven weeks old" while the correlations behind it rest on six.
 
 **This is not fixed here.** Regenerating it means writing the 2,000-resample bootstrap from scratch, and the
 interval columns are random, so a rebuild would also move football's published whiskers, which nothing this
@@ -81,7 +97,9 @@ this branch and a publish.
 
 ## Not rendered at all
 
-Worth knowing before writing anything for them: `log` (no page has the `log-list` container `weekLog` needs),
-`errors` on the league pages, `decisions.attention`, `decisions.judgment`, `waivers`, `trades`,
-`decomposition`, `preseason`, `att` and `faab`. The hockey and basketball "This week" sections are hidden
+Worth knowing before writing anything for them: the per-team `note` strings (no page has the `tnotes`
+container `teamNotes` needs), `log` (same, no `log-list`), `errors` on the league pages,
+`decisions.attention`, `decisions.judgment`, `waivers`, `trades`, `decomposition`, `preseason`, `att` and
+`faab`. The notes and the log are still written every week, because the weekly procedure asks for them and
+they are the record of what happened, but no reader sees them until a page grows a container. The hockey and basketball "This week" sections are hidden
 whenever the league has no unscored board, which has been true for both since before this update.
