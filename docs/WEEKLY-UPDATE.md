@@ -22,7 +22,9 @@ Ian says: "Update the site from docs/rounds/<file>." The session then:
    brier recomputed from the prediction cards. Any figure the file doesn't give stays null. Run
    `node tools/check-data.js` from the repo root: it does all of these, is read-only, and exits non-zero on a
    mismatch. Settle everything it reports before going on. docs/DATA-CHECK-FINDINGS.md records what it found on
-   3 December 2026, and what it does not cover.
+   3 December 2026, and what it does not cover. docs/LAGGING-FIELDS.md says which fields a round file cannot
+   refresh (lineup efficiency, the decisions ledger, rosters) and records that lb.js, which the home page
+   renders alongside data.js, has no generator in this repo and goes out of step with every week added.
 
    The checker also checks `SITE.updated`, which is typed by hand and is rendered on all six pages. Set it on
    the day you publish, not the day you prepare the change, in exactly the form `"D Month YYYY"`:

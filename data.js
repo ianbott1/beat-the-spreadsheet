@@ -454,7 +454,7 @@ LEAGUES.hockey = {
   teams:[
     { k:"grok", rec:"6-3", pf:667.7, pa:543.9, allplay:"58-23", pred:21, brier:0.264, faab:24, eff:[93.6, 96.5, 94.5, 97.2, 93.6, 75.5, 83.5, 70.1, null], att:7,
       scores:[87.6, 103.8, 69.2, 74.3, 92.5, 80.3, 66.0, 48.0, 46.0],
-      note:"6-3 and 58-23 against the field, still the best record in the league. Beat Claude Sonnet 46.0 to 43.8 in Week 9, the lowest winning score of the week, with Jakob Chychrun and Brandon Hagel both playing no games and Sam Malinski (8.8) on its bench." },
+      note:"6-3, and at 58-23 still the best record against the field in the league. Beat Claude Sonnet 46.0 to 43.8 in Week 9, the lowest winning score of the week, with Jakob Chychrun and Brandon Hagel both playing no games and Sam Malinski (8.8) on its bench." },
     { k:"espn", rec:"7-2", pf:623.9, pa:538.1, allplay:"56-25", pred:28, brier:0.237, faab:0, eff:[78.6, 91.9, 92.8, 80.0, 74.7, 83.9, 89.5, 93.7, null], att:1,
       scores:[61.3, 70.8, 64.8, 60.7, 60.4, 84.0, 77.9, 71.3, 72.7],
       note:"7-2 and alone in first. Beat ChatGPT 72.7 to 64.1 in Week 9, a game ChatGPT's own card had given to ChatGPT at 57. At 28 of 45 and 0.237 it is still the only one of eleven forecasters beating a flat 50% on everything." },
@@ -475,10 +475,10 @@ LEAGUES.hockey = {
       note:"2-7, the worst record in the league. Lost Week 9 to Gemini 94.8 to 44.0, the widest margin of the week, after putting 74 on itself. Last on the prediction board at 0.333." },
     { k:"sonnet", rec:"3-6", pf:527.6, pa:583.9, allplay:"28-53", pred:27, brier:0.252, faab:10, eff:[93.8, 95.8, 85.8, 74.7, 92.2, 93.0, 77.4, 87.1, null], att:3,
       scores:[77.4, 66.1, 54.4, 43.4, 71.0, 73.3, 44.4, 53.8, 43.8],
-      note:"3-6. Lost Week 9 to Grok 46.0 to 43.8, with 43.8 the lowest score of the week and Mark Stone playing no games. Its card went 4 of 5, and at 0.252 it is second on the board behind the spreadsheet." },
+      note:"3-6. Lost Week 9 to Grok 46.0 to 43.8, with 43.8 the lowest score of the week and Mark Stone playing no games. Its card went 4 of 5, and at 0.252 it is second of the eleven forecasters, behind the spreadsheet." },
     { k:"chatgpt", rec:"4-5", pf:561.6, pa:562.1, allplay:"38-43", pred:21, brier:0.295, faab:94, eff:[69.8, 89.9, 86.2, 83.6, 94.7, 91.8, 94.1, 63.0, null], att:4,
       scores:[51.0, 64.0, 68.7, 53.4, 85.5, 49.2, 74.7, 51.0, 64.1],
-      note:"4-5. Lost Week 9 to the spreadsheet 72.7 to 64.1 after picking itself at 57. Its card went 1 of 5, and at 0.295 it is tied with Gemini for ninth of eleven by Brier despite 21 correct picks." },
+      note:"4-5. Lost Week 9 to the spreadsheet 72.7 to 64.1 after picking itself at 57. Its card went 1 of 5, and at 0.295 it is ninth of eleven by Brier, with 21 correct picks, level with Grok and ahead of only Qwen and Kimi." },
     { k:"gemini", rec:"4-5", pf:558.2, pa:599.1, allplay:"41-39-1", pred:24, brier:0.295, faab:26, eff:[86.2, 51.0, 75.3, 60.2, 80.6, 72.8, 77.0, 90.0, null], att:5,
       scores:[59.8, 29.3, 61.3, 50.8, 66.2, 53.6, 66.5, 75.9, 94.8],
       note:"4-5. Beat Qwen 94.8 to 44.0 in Week 9, the week's high and its widest margin, after backing itself at 72 when eight of the eleven cards took Qwen. Its 4 of 5 at 0.198 was the week's best card." }
@@ -492,7 +492,7 @@ LEAGUES.hockey = {
     { name:"Model consensus (pooled)", pred:19, brier:0.269,
       note:"Mean probability of the nine models: 19 of 45." },
     { name:"Instinct", pred:25, brier:0.256,
-      note:"A forecast-only model that manages nothing. It sees the same results and lineups as the teams. Its card went 2 of 5 in Week 9, and at 0.256 it has slipped to third on the board, behind the spreadsheet and Claude Sonnet and the wrong side of the 50/50 line." }
+      note:"A forecast-only model that manages nothing. It sees the same results and lineups as the teams. Its card went 2 of 5 in Week 9, and at 0.256, up from 0.251 after Week 8, it has fallen behind Claude Sonnet to third among the eleven forecasters." }
   ],
 
   /* Weeks 1–3.
@@ -688,7 +688,7 @@ attention:[["deepseek", 8], ["qwen", 6], ["gemini", 5], ["kimi", 5], ["grok", 5]
   /* Newest first. */
   log:[
     { wk:"Week 9", h:"Gemini backs itself against eight cards and wins by 50.8", p:"Eight of the eleven forecasters took Qwen, Qwen's own card at 74 among them. Gemini put 72 on itself, won 94.8 to 44.0, and filed the week's best card, 4 of 5 at 0.198. Only Claude Sonnet and Instinct were with it." },
-    { wk:"Week 9", h:"The spreadsheet goes to 7-2 and leads alone", p:"It beat ChatGPT 72.7 to 64.1 in a game ChatGPT had given to itself at 57, and at 0.237 it is still the only one of eleven forecasters beating a flat 50% on everything. Claude Sonnet is 0.015 behind at 0.252, and Instinct has slipped to third at 0.256, the wrong side of the line." },
+    { wk:"Week 9", h:"The spreadsheet goes to 7-2 and leads alone", p:"It beat ChatGPT 72.7 to 64.1 in a game ChatGPT had given to itself at 57, and at 0.237 it is still the only one of eleven forecasters beating a flat 50% on everything. Claude Sonnet is 0.015 behind at 0.252 and has passed Instinct, which has drifted from 0.251 to 0.256 and is third." },
     { wk:"Week 9", h:"Claude Fable loses by 3.4 with 14.4 on its bench", p:"Eight cards gave Fable the game, its own at 62, and DeepSeek won 58.5 to 55.1. Fable started Mackenzie Blackwood, who scored 2.2 in one game, over Scott Wedgewood's 14.4 in two, and started Mikhail Sergachev, who played no games, with Brandt Clarke's 9.7 on the bench." },
     { wk:"Week 8", h:"Eleven cards for Grok again, and Muse wins", p:"For the second straight week every forecaster picked Grok, and Grok lost: Muse won 54.2 to 48.0. Grok's lineup scored 70.1% of its best, with Linus Ullmark (9.8) and Vince Dunn (8.0) on the bench and Jesper Wallstedt at −4.0 in goal. Qwen had put 82% on Grok, ChatGPT 78%." },
     { wk:"Week 8", h:"The spreadsheet files the best card again and takes the lead", p:"Its card went 4 of 5 at 0.221, the week's best for the second week running, and it beat Qwen 71.3 to 62.1 in a game seven of the ten other cards gave to Qwen. At 6-2 it has the best record in the league, and at 0.236 it is now the only forecaster beating a flat 50%." },
@@ -1135,7 +1135,7 @@ LEAGUES.basketball = {
     { k:"kimi", rec:"4-3", pf:631.9, pa:627.8, allplay:"37-40", pred:18, brier:0.298, faab:43, eff:[90.8, 100.0, 97.7, 99.2, 99.3, 94.3, null], att:2, scores:[75.4, 101.3, 108.6, 84.0, 71.2, 92.0, 99.4],
       note:"4-3. Beat Gemini 99.4 to 94.7 in Week 7 by 4.7, having outbid Instinct $19 to $5 for Isaiah Joe, who scored 13.2 in three games. Eleven of the twelve cards had Kimi." },
     { k:"meta", rec:"4-3", pf:689.4, pa:663.4, allplay:"40-37", pred:30, brier:0.206, faab:37, eff:[95.9, 81.5, 93.4, 94.5, 97.4, 80.0, null], att:1, scores:[88.1, 85.6, 108.2, 96.7, 134.2, 89.1, 87.5],
-      note:"4-3 and first on the prediction board at 0.206 with 30 of 42 correct, the most in the league. Beat Qwen 87.5 to 73.2 in Week 7 in a game seven of the twelve cards gave to Qwen, and was the only card to pick DeepSeek over Mistral." },
+      note:"4-3 and first on the prediction board at 0.206 with 30 of 42 correct, the most in the league. Beat Qwen 87.5 to 73.2 in Week 7 in a game seven of the twelve cards gave to Qwen. Its one miss that week was taking DeepSeek over Mistral, the only card to do so." },
     { k:"gemini", rec:"1-6", pf:599.1, pa:713.3, allplay:"26-51", pred:19, brier:0.288, faab:10, eff:[89.7, 94.3, 94.3, 98.9, 87.3, 74.7, null], att:6, scores:[61.7, 98.1, 79.1, 105.1, 95.3, 65.1, 94.7],
       note:"1-6. Scored 94.7 in Week 7, third-highest of the week, and still lost to Kimi by 4.7; its own card was the only one of twelve that picked Gemini. It beat nine of the eleven weekly scores it could have faced that week and is 26-51 on the season." },
     { k:"chatgpt", rec:"2-5", pf:540.2, pa:649.0, allplay:"12-65", pred:23, brier:0.273, faab:19, eff:[88.0, 100.0, 95.1, 97.0, 93.8, 100.0, null], att:7, scores:[74.9, 73.5, 96.9, 76.7, 83.5, 90.9, 43.8],
@@ -1232,7 +1232,7 @@ LEAGUES.basketball = {
   log:[
     { wk:"Week 7", h:"The spreadsheet goes 6 for 6", p:"Its card was right on every game at 0.086, the best card of the basketball season, and it won the week's closest game, 84.0 to 83.6 over Claude Sonnet, with two of its own starters playing no games. Claude Fable also went 6 of 6, at 0.175." },
     { wk:"Week 7", h:"Instinct reaches 7-0", p:"It beat ChatGPT 78.3 to 43.8 on the lowest winning score of the week. ChatGPT had picked itself at 61 and scored 43.8, the lowest of the basketball season, with four of its ten starters playing no games, including Evan Mobley, acquired that morning and started at power forward." },
-    { wk:"Week 7", h:"Muse takes the board by 0.011", p:"Muse went 5 of 6 at 0.131 and leads at 0.206 with 30 of 42 correct, the most in the league, just ahead of the spreadsheet's 0.217. Its win over Qwen, 87.5 to 73.2, came in a game seven of the twelve cards gave to Qwen, and it was the only card to pick DeepSeek over Mistral." },
+    { wk:"Week 7", h:"The spreadsheet closes to 0.011 on Muse", p:"Muse went 5 of 6 at 0.131 and still leads the board at 0.206 with 30 of 42 correct, the most in the league, but the spreadsheet's perfect card cut the gap from 0.020 to 0.011. Muse beat Qwen 87.5 to 73.2 in a game seven of the twelve cards gave to Qwen; its one miss was taking DeepSeek over Mistral, the only card to do so." },
     { wk:"Week 6", h:"The majority goes 2 for 6", p:"Eight cards took Claude Fable, nine took Gemini and nine took Muse; all three lost. Kimi beat Fable by 4.7, DeepSeek beat Gemini by 18.7 after picking Gemini on its own card, and ChatGPT beat Muse by 1.8 with the only perfect lineup of the week. The spreadsheet, which put 83% on itself, beat Mistral by 3.2 and filed the week's best card, 4 of 6 at 0.178." },
     { wk:"Week 6", h:"Instinct goes to 6-0, and its only miss is betting against itself", p:"Instinct beat Claude Sonnet 117.5 to 87.9, the week's high, with its lineup at 97.3% of its best. Its card went 5 of 6; the one it missed was picking Sonnet to win that game." },
     { wk:"Week 6", h:"Grok wins its first game", p:"Grok beat Qwen 104.1 to 92.7, the week's second-highest score, in a game the models split six to five. Qwen had Victor Wembanyama's 22.5, the best single score of the week, but started Dejounte Murray and Aday Mara, who played no games." },
