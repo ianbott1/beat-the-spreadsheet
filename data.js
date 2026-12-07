@@ -20,16 +20,19 @@
      4. Add one entry to    LEAGUES.<sport>.log      (the narrative)
      5. Add any new entries to LEAGUES.<sport>.errors
      6. Bump  LEAGUES.<sport>.meta.through  and  meta.status , and SITE.updated
-     7. Bump the  ?v=  cache-bust in every HTML page: one number, higher
-        than the current one, on every  data.js ,  app.js  and  league.js
-        tag the page carries, changed or not. They have moved together as one
+     7. Run  node tools/build-lb.js  to regenerate  lb.js , which the home
+        page renders alongside this file. Skip it and the home-page
+        leaderboard quotes two sources of different ages in one table
+     8. Bump the  ?v=  cache-bust in every HTML page: one number, higher
+        than the current one, on every  data.js ,  app.js ,  league.js  and
+        lb.js  tag the page carries, changed or not. They have moved together as one
         number since 002bbed.  archive.js?v=3  is left alone. The number
         started as MMDD and has drifted past it, so do not derive it from
         the date. Skip this and readers are served last week's figures out
         of cache
-     8. Re-read the hand-written prose on the pages you touched. It is typed
+     9. Re-read the hand-written prose on the pages you touched. It is typed
         into the HTML, not rendered from here, so no check will catch it
-     9. Run  node tools/check-data.js  and settle anything it reports
+    10. Run  node tools/check-data.js  and settle anything it reports
 
    RULES FOR WHOEVER EDITS THIS FILE
      • scores[] is index-aligned to meta.weeks — same length, same order.

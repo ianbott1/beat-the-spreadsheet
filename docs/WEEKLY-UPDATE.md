@@ -23,8 +23,11 @@ Ian says: "Update the site from docs/rounds/<file>." The session then:
    `node tools/check-data.js` from the repo root: it does all of these, is read-only, and exits non-zero on a
    mismatch. Settle everything it reports before going on. docs/DATA-CHECK-FINDINGS.md records what it found on
    3 December 2026, and what it does not cover. docs/LAGGING-FIELDS.md says which fields a round file cannot
-   refresh (lineup efficiency, the decisions ledger, rosters) and records that lb.js, which the home page
-   renders alongside data.js, has no generator in this repo and goes out of step with every week added.
+   refresh (lineup efficiency, the decisions ledger, rosters) and documents tools/build-lb.js, the generator for
+   lb.js, which the home page renders alongside data.js.
+1. **Regenerate lb.js.** After data.js is edited, run `node tools/build-lb.js`. The home-page leaderboard reads
+   both files in one table, so skipping this leaves it quoting two sources of different ages. Keep lb.js on the
+   same `?v=` number as data.js, app.js and league.js.
 
    The checker also checks `SITE.updated`, which is typed by hand and is rendered on all six pages. Set it on
    the day you publish, not the day you prepare the change, in exactly the form `"D Month YYYY"`:

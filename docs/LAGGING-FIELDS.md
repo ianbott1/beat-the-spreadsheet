@@ -48,53 +48,59 @@ exactly on 7 December.
   go stale in place. It cannot be recomputed: `data.js` does not hold the scoring-spread SD its confidence is
   scaled by. Left at Weeks 2 to 8 and Weeks 2 to 6.
 
-## lb.js, which this update breaks
+## lb.js, now generated
 
-`lb.js` is a generated file holding bootstrap field shares and Brier scores for the home-page leaderboard. It is
-not generated from anything in this repo: there is no generator in `tools/`, and `data.js` is the only input it
-names. The home page's leaderboard mixes the two sources in one table (index.html:140): "Against the field",
-its whiskers and "Brier score" come from `lb.js`, while "Record", "Picks right" and "Points" come from
-`data.js`, and the caption is `weekSpan(L)` off `data.js`.
+`lb.js` holds the bootstrap figures the home page needs and `data.js` does not: per-league field shares and
+Brier scores with 90% intervals, and the overall leaderboard's score, ranks-first-in share and likely rank.
+It used to be a hand-dropped file with no generator in the repo, so adding a week to `data.js` left the
+home-page leaderboard quoting two sources of different ages in one table. `tools/build-lb.js` now generates it
+from `data.js`, and it is part of the weekly update: run it after editing `data.js`.
 
-So adding a week to `data.js` alone puts that table in conflict with itself. Measured on 7 December, after this
-update:
+```
+node tools/build-lb.js          # rewrite lb.js
+node tools/build-lb.js --check  # compare point estimates against lb.js on disk
+```
 
-| League | lb.js covers | data.js covers | Largest field-share gap | Largest Brier gap |
-|---|---|---|---|---|
-| Football | Week 12 | Week 12 | 0.0000 on every team | 0.000 on every team |
-| Hockey | Week 8 | Week 9 | Gemini, 0.451 vs 0.512 | Gemini, 0.308 vs 0.295 |
-| Basketball | Week 6 | Week 7 | Gemini and Kimi, 0.071 | the spreadsheet, 0.239 vs 0.217 |
+### What it computes
 
-Football matching to four decimals on all ten teams is the proof that `lb.f` and `lb.b` are the same quantities
-as the all-play share and the Brier in `data.js`; it is only the week coverage that differs.
+- `leagues.<sport>.<team>.f` is the field share recomputed from `scores[]`, an exact tie counting half, which is
+  the same quantity as `allplay` in `data.js`. `.b` is the Brier over scored boards.
+- `overall.<team>.m` is the mean, over the leagues the team plays, of its normalised rank by `f` descending;
+  `.f` is the same by `b` ascending. Ties take midranks. `o = (m + f)/2`, and the page shows
+  `Score = 100 x (1 - o)`.
+- `p1` is the share of 2,000 resamples in which the team has the lowest `o`; `r_lo`/`r_hi` are the 5th and 95th
+  percentiles of its overall finishing rank.
+- Resampling is n-of-n over the weeks of each league, with one seeded mulberry32 stream per league so that a
+  league nothing touched stays stable. Scores and cards are drawn independently within a league.
 
-Nothing on the home page is typed: every figure and every bolded answer paragraph is generated at load. So the
-problem is not stale prose, it is two sources of different ages rendered side by side. The split, read off
-index.html:
+### How the method was recovered
 
-| Home-page block | Source | State after this update |
+The file was reverse-engineered from the published `lb.js`, not from a spec. Against the pre-update snapshot of
+`data.js`, **all 100 stored point estimates reproduce exactly**. The random columns were then matched by running
+eight seeds and asking whether each stored endpoint falls inside the spread:
+
+| Variant | Stored endpoints inside the seed spread | Spreadsheet `p1` (stored 0.87) |
 |---|---|---|
-| Overall leaderboard: score, ranks-first-in, managing, forecasting, likely rank, bars and whiskers | `lb.js` | one week behind in hockey and basketball |
-| Per-league leaderboard: "Against the field", whiskers, "Brier score" | `lb.js` | one week behind |
-| Per-league leaderboard: "Record", "Picks right", "Points", and the caption's week span | `data.js` | current |
-| "Are the best managers also the best forecasters?" chart and paragraph | `lb.js` | one week behind |
-| "Does skill carry from one sport to another?" table and paragraph | `lb.js` | one week behind, except the basketball week count spliced in from `data.js` |
-| "Where do the models lose points?" chart and paragraph | `data.js` `decisions` | Weeks 1-8 and 1-6, as everywhere |
-| "Do the models know when they're guessing?" chart and paragraph | `data.js` `boards` | current, and recomputed to 58%, 44%, 54% of 812, spreadsheet 55 at 73% |
-| "Do they make things up?" chart and paragraph | `data.js` `counts` | current, 42 false claims and 42 void |
+| One week draw per league shared by scores and cards | 155/200 | 0.837 to 0.854, mean 0.844 |
+| Separate draws for scores and cards | 162/200 | 0.856 to 0.881, mean 0.870 |
 
-The visible effect: one row of the hockey leaderboard shows Muse at 53% against the field next to a 6-3 record,
-while the hockey page shows the same team at 57%; the table is sorted by the stale figure; and the correlation
-paragraph says basketball is "seven weeks old" while the correlations behind it rest on six.
+A shared draw sat below the stored `p1` on all eight seeds, so the independent draw is the method. Two details
+the data **could not** distinguish, and which are therefore chosen rather than recovered: the percentile
+convention (ceil, floor, round and two n-1 variants were indistinguishable, seed-to-seed variation swamping the
+difference between them; `pctile` uses nearest-rank) and the original seed. The largest single remaining
+disagreement is `overall/mistral.o_hi`, 0.0227 out, which is within the seed-to-seed spread.
 
-**This is not fixed here.** Regenerating it means writing the 2,000-resample bootstrap from scratch, and the
-interval columns are random, so a rebuild would also move football's published whiskers, which nothing this
-week changed. That is a decision for Ian, not a side effect of a results update. `lb.js` also carries no `?v=`
-on index.html:87, so a rebuild would be served from cache until that is added.
+### What regenerating moved
 
-Until it is resolved, the home page contradicts the league pages, and that is the one thing standing between
-this branch and a publish.
+Point estimates for hockey and basketball caught up a week; football's whiskers moved too, which is resampling
+noise and not a result. Two places changed hands on the overall leaderboard: Instinct passed Claude Fable into
+second, and Kimi passed Qwen into ninth. The spreadsheet's ranks-first-in share went from 0.87 to 0.90. The
+generated correlation paragraph moved from 0.65 to 0.70 across the ten three-sport teams, and the figure
+counting the two basketball-only teams went from 0.48 to 0.71, which exposed a hardcoded "drops to" in
+index.html:189 (now conditional, since it rises).
 
+`lb.js` now carries `?v=1206` on index.html:87; it previously carried no `?v=` at all, so a rebuild would have
+been served from cache. Keep it on the same `?v=` number as `data.js`, `app.js` and `league.js`.
 ## Not rendered at all
 
 Worth knowing before writing anything for them: the per-team `note` strings (no page has the `tnotes`

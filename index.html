@@ -84,7 +84,7 @@
 
 <script src="data.js?v=1206"></script>
 <script src="app.js?v=1206"></script>
-<script src="lb.js"></script>
+<script src="lb.js?v=1206"></script>
 <script>
 (function(){
 "use strict";
@@ -186,7 +186,7 @@ function fmtp(p){ return p<0.001 ? "<0.001" : p.toFixed(p<0.01?3:2); }
   document.getElementById("a2").innerHTML = "<b>Largely, yes.</b> "+(M.espn===1&&F.espn===1 ? "The spreadsheet is first at both. " : "")
     + "Behind it, "+list(tier2)+" are in the top seven at both jobs, and "+list(bottom)+" are in the bottom six at both. "
     + "Across the ten teams that play all three sports the rank correlation is "+rhoM.toFixed(2)+" (p = "+fmtp(pM)+"). "
-    + "The exceptions are the two basketball-only teams: Mistral manages "+ord(M.mistral)+" but forecasts "+ord(F.mistral)+", and Instinct is "+ord(M.instinct)+" and "+ord(F.instinct)+". Counting them, the correlation drops to "+rho.toFixed(2)+".";
+    + "The exceptions are the two basketball-only teams: Mistral manages "+ord(M.mistral)+" but forecasts "+ord(F.mistral)+", and Instinct is "+ord(M.instinct)+" and "+ord(F.instinct)+". Counting them, the correlation "+(rho<rhoM?"drops":rho>rhoM?"rises":"stays")+" to "+rho.toFixed(2)+".";
   var s = document.getElementById("slope"), W = 900, top = 44, rowH = 37, xL = 300, xR = 600;
   txt(s,xL,22,"Managing",{"text-anchor":"middle","class":"lbl"}); txt(s,xR,22,"Forecasting",{"text-anchor":"middle","class":"lbl"});
   var y = function(r){ return top + (r-1)*rowH; };
