@@ -17,9 +17,10 @@ The two consensus benchmarks are refreshed too. They are not checked by the chec
 reproduces their stored values from the existing boards, and only extends them once it matches. The pools are
 the ones their notes state: in hockey the nine models (the ten teams less the spreadsheet; Instinct is a
 forecaster, not a team), in basketball the eleven (the twelve teams less the spreadsheet). Both reproduced
-exactly on 7 December. Football is the exception: the same rule reproduces its published figures only through
-Week 9, and the rows carried from Week 10 do not follow from its cards. See "The football benchmarks drifted
-at Week 10" below before touching them.
+exactly on 7 December. Football was the exception: the same rule reproduced its published figures only
+through Week 9, and the rows carried from Week 10 did not follow from its cards. They were restated on
+8 December and now recompute like the other two. See "The football benchmarks drifted at Week 10" below
+before touching them.
 
 ## Deliberately left behind, and why
 
@@ -157,14 +158,14 @@ Imputing about 60, or using the week's own vote share, reproduces the stored 0.2
 single treatment reproduces both rows at Week 9, but all of them agree to within 0.002 there, against the
 0.015 to 0.020 divergence from Week 10 on. So Week 3 is not what went wrong; it only sets the third decimal.
 
-**What was done in Week 13.** The three football benchmark rows were left at their published values and
-pinned with `of:50`, the span they actually cover, and each note now says so. Without the pin, scoring
-Week 13 would have raised the denominator to 55 and rendered "26 of 55" and "30 of 55", figures no reckoning
-supports.
+**What was done in Week 13, now superseded.** The three football benchmark rows were first left at their
+published values and pinned with `of:50`, the span they actually covered, to stop Week 13 rendering "26 of
+55" and "30 of 55" against figures no reckoning supported. A day later the two consensus rows were restated
+instead and dropped the pin. Only the Points-for row still carries it.
 
 **On the rule above, through Week 13**, counting Week 3 in the tally and excluding it from the Brier, which
 is the only treatment that invents no number: majority **27 of 55 at 0.280**, pooled **26 of 55 at 0.258**,
-each Brier taken over the 50 cards that state a confidence. Per week the majority went 2, 2, 1, 4, 2, 4, 3,
+each Brier taken over the 50 games from Week 4 on. Per week the majority went 2, 2, 1, 4, 2, 4, 3,
 5, 1, 2, 1 across Weeks 3 to 13.
 
 Those figures place the pooled row fifth of thirteen forecasters and the majority row eleventh, with only
@@ -175,8 +176,7 @@ game Muse lost.
 **Decided, 8 December 2026: Ian restated them.** The two consensus rows now read majority 27 of 55 at 0.280
 and pooled 26 of 55 at 0.258, recomputed from `boards`. Both dropped their `of:50` pin, because
 `CG.pickCount` already gives 55 and hockey and basketball carry no `of` on their consensus rows either; only
-the Points-for row keeps one. The notes state the span and say the Brier covers the 50 cards with a stated
-confidence. The block comment above `benchmarks` in `data.js` now warns against incrementing these by hand.
+the Points-for row keeps one. The notes state the span and say the Brier starts at Week 4. The block comment above `benchmarks` in `data.js` now warns against incrementing these by hand.
 
 Nothing else on the site cited the old figures: the only prose quoting a consensus row is `hockey.html`,
 about hockey's own 22 of 45 at 0.276, which reproduces exactly. The football Week 5 log entry's "four of five
