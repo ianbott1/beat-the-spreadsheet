@@ -17,7 +17,9 @@ The two consensus benchmarks are refreshed too. They are not checked by the chec
 reproduces their stored values from the existing boards, and only extends them once it matches. The pools are
 the ones their notes state: in hockey the nine models (the ten teams less the spreadsheet; Instinct is a
 forecaster, not a team), in basketball the eleven (the twelve teams less the spreadsheet). Both reproduced
-exactly on 7 December.
+exactly on 7 December. Football is the exception: the same rule reproduces its published figures only through
+Week 9, and the rows carried from Week 10 do not follow from its cards. See "The football benchmarks drifted
+at Week 10" below before touching them.
 
 ## Deliberately left behind, and why
 
@@ -101,14 +103,14 @@ index.html:189 (now conditional, since it rises).
 
 `lb.js` now carries `?v=1206` on index.html:87; it previously carried no `?v=` at all, so a rebuild would have
 been served from cache. Keep it on the same `?v=` number as `data.js`, `app.js` and `league.js`.
-## The football benchmarks cannot be reproduced
+## The football benchmarks drifted at Week 10, and the cards are not at fault
 
-Found while adding football Week 13, on 7 December 2026.
+Found while adding football Week 13, on 7 December 2026, and diagnosed on 8 December.
 
-Each league carries three synthetic benchmarks. Two of them, the majority-vote and pooled-probability consensus
-of the models' cards, are recomputable from `boards` alone. The rule that reproduces them is: pool the nine
-models (every forecaster except the spreadsheet); for the majority, take the side with more votes at that
-side's mean confidence, skipping a tie; for the pooled figure, average every card as a probability for the home
+Each league carries three synthetic benchmarks. Two of them, the majority-vote and pooled-probability
+consensus of the models' cards, are recomputable from `boards` alone. The rule is: pool the nine models
+(every forecaster except the spreadsheet); for the majority, take the side with more votes at that side's
+mean confidence, skipping a tie; for the pooled figure, average every card as a probability for the home
 side and take whichever side clears 50%.
 
 That rule reproduces **hockey and basketball exactly**, all four stored values to the third decimal:
@@ -120,29 +122,59 @@ That rule reproduces **hockey and basketball exactly**, all four stored values t
 | Basketball majority | 24 at 0.255 | 24/42 at 0.255 |
 | Basketball pooled | 25 at 0.252 | 25/42 at 0.252 |
 
-It does not reproduce football, which stores 26 at 0.281 and 26 at 0.260 against a computed 24/45 at 0.268 and
-23/45 at 0.251. Six variants were tried (pooling all ten forecasters, excluding the two teams in the game,
-counting Week 3's confidence-free cards as votes, and using vote share as the probability where no confidence
-was stated). None reproduces both stored rows.
+**The cards are not the problem.** The football rows were recomputed twice: once from today's `boards`, and
+once from the boards stored in each historical commit itself, in case a later pass had rewritten a card. Both
+passes give the same figures at every cut-point. Whatever moved, the picks and confidences did not.
 
-The majority **count** is explained. `git log -G` on the benchmark lines gives its increments: 18 at the first
-publish, then +5, +1, +2 for Weeks 10, 11 and 12. Those match the per-week counts the straightforward rule
-produces (Week 10 five, Week 11 one, Week 12 two), and the cumulative total through Week 9 is 18 exactly once
-Week 3's confidence-free cards are counted as votes. The site's own notes agree: Week 10 "all five", Week 11
-"1 for 5", Week 12 "2 for 5". What remains unexplained is the two Brier figures and the pooled count.
+| Through | Stored majority | Computed | Stored pooled | Computed |
+|---|---|---|---|---|
+| Week 9 (`d1f66d3`) | 18 at 0.269 | 18/35 at 0.267 | 17 at 0.251 | 17/35 at 0.250 |
+| Week 10 (`c153b42`) | 23 at 0.262 | 23/40 at 0.242 | 23 at 0.244 | **22**/40 at 0.229 |
+| Week 11 (`7a2f086`) | 24 at 0.278 | 24/45 at 0.262 | 24 at 0.257 | **23**/45 at 0.245 |
+| Week 12 (`2719e65`) | 26 at 0.281 | 26/50 at 0.268 | 26 at 0.260 | **25**/50 at 0.251 |
 
-**What was done in Week 13.** The three football benchmark rows were left at their published values and pinned
-with `of:50`, the span they actually cover, and each note now says so. Without the pin, scoring Week 13 would
-have raised the denominator to 55 and rendered "26 of 55" and "30 of 55", figures no reckoning supports. Hockey
-and basketball already carried `of` on their Points-for row; football carried none on any row.
+Two things break at Week 10, and only at Week 10:
 
-**Open for Ian.** Either leave the three rows frozen at Weeks 3 to 12, or restate them on the rule that
-demonstrably produces the other two leagues' published figures, which for Weeks 3 to 13 gives majority 25 of 50
-at 0.280 and pooled 24 of 50 at 0.258 against the stored 26 at 0.281 and 26 at 0.260. Restating a published
-benchmark is his call, not a side effect of a results update.
+- **The pooled count gained 6 correct picks in a week with 5 games**, 17 to 23. That is arithmetically
+  impossible. The Week 9 value of 17 is independently correct and every increment after Week 10 is correct
+  (+1, then +2), so it is a single-point slip whose +1 the site still carries.
+- **Both Brier figures stopped tracking a recomputation.** At Week 9 the gap is 0.002 on the majority row and
+  0.001 on the pooled row. At Week 10 it jumps to 0.020 and 0.015, and it never closes again. Week 10 was the
+  consensus's best week, 5 of 5 on every benchmark; a recomputation takes the majority Brier from 0.267 down
+  to 0.242, while the stored value moved only 0.269 to 0.262.
 
-The Points-for rule is a separate case and still cannot be recomputed at all: `data.js` does not hold the
-scoring-spread SD its confidence is scaled by. It is pinned at `of:50` for the same reason.
+A cumulative mean never recovers from a wrong level, so every football benchmark figure published since
+17 November inherits it. What is measured is that the stored rows from Week 10 on do not follow from the cards
+in their own commit. The likely cause is that the Week 10 update was entered rather than recomputed, but that
+is inference about process, not a run.
+
+**Week 3's missing confidences are a real gap, and a separate one.** Football Week 3's cards carry picks but
+no confidence, which `data.js` says in its own comment above `boards`. A pick count can include those five
+games; a Brier score cannot, because there is no stated probability to score. Both stored counts do include
+Week 3 (35 = seven weeks of five through Week 9). For the Brier, eleven candidate treatments were tested, and
+the choice matters: at the Week 9 cut the majority row ranges from 0.265 (impute 50) to 0.315 (impute 100).
+Imputing about 60, or using the week's own vote share, reproduces the stored 0.269 on that row exactly. No
+single treatment reproduces both rows at Week 9, but all of them agree to within 0.002 there, against the
+0.015 to 0.020 divergence from Week 10 on. So Week 3 is not what went wrong; it only sets the third decimal.
+
+**What was done in Week 13.** The three football benchmark rows were left at their published values and
+pinned with `of:50`, the span they actually cover, and each note now says so. Without the pin, scoring
+Week 13 would have raised the denominator to 55 and rendered "26 of 55" and "30 of 55", figures no reckoning
+supports.
+
+**On the rule above, through Week 13**, counting Week 3 in the tally and excluding it from the Brier, which
+is the only treatment that invents no number: majority **27 of 55 at 0.280**, pooled **26 of 55 at 0.258**,
+each Brier taken over the 50 cards that state a confidence. Per week the majority went 2, 2, 1, 4, 2, 4, 3,
+5, 1, 2, 1 across Weeks 3 to 13.
+
+**Open for Ian.** Restating a published benchmark is his call, not a side effect of a results update. The
+case for restating is that the stored pooled count is impossible and both Briers are off level by an amount
+ten times the ambiguity in the method. The case against is that the site has shown these figures since
+November.
+
+The Points-for rule is a separate case. Its history shows no impossible jump (+5, +2, +3 across Weeks 10 to
+12, all possible in a five-game week), but it still cannot be recomputed at all, because `data.js` does not
+hold the scoring-spread SD its confidence is scaled by. It is pinned at `of:50` for the same reason.
 
 ## Not rendered at all
 
