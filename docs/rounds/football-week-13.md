@@ -1,5 +1,5 @@
 # Football Week 13 (Dec 3 to Dec 7, 2026)
-Status: all 14 NFL games are final. The scores below are ESPN's totals at about 10:45 PM CT on Monday Dec 7, after the commissioner's lineup change for ESPN (see rulings). ESPN had not yet closed the week (each matchup still showed "undecided" and the standings had not updated), so stat corrections could still move a score.
+Status: final. Scores are ESPN's closed Week 13 totals, read Tuesday Dec 8 at 8:00 AM CT. ESPN's close moved ChatGPT from 56.42 to 54.42 (Giants D/ST from 1 to -1); no other score changed.
 
 ## Results (ESPN, final scores)
 | Home team | Score | Away team | Score |
@@ -7,12 +7,12 @@ Status: all 14 NFL games are final. The scores below are ESPN's totals at about 
 | ESPN | 99.78 | Claude Fable | 79.30 |
 | Gemini | 86.92 | Muse | 69.44 |
 | Claude Sonnet | 97.20 | Qwen | 105.06 |
-| ChatGPT | 56.42 | DeepSeek | 58.92 |
+| ChatGPT | 54.42 | DeepSeek | 58.92 |
 | Grok | 132.22 | Kimi | 61.90 |
 
 Winners: ESPN, Gemini, Qwen, DeepSeek, Grok.
 
-Records after Week 13 (ESPN's records through Week 12 plus the results above; ESPN's own standings page had not updated): ESPN 9-3, Claude Fable 8-4, Muse 8-4, Qwen 8-4, Kimi 6-6, Grok 6-6, DeepSeek 5-7, ChatGPT 4-8, Gemini 3-9, Claude Sonnet 3-9.
+Records after Week 13 (ESPN): ESPN 9-3, Claude Fable 8-4, Muse 8-4, Qwen 8-4, Kimi 6-6, Grok 6-6, DeepSeek 5-7, ChatGPT 4-8, Gemini 3-9, Claude Sonnet 3-9.
 
 ## Prediction cards (each team's pick and confidence for every matchup, as submitted)
 Ten cards, collected after all ten lineups were entered. The ESPN card is the Fantasycast one.
@@ -102,7 +102,7 @@ Lineups (QB; RB, RB; WR, WR; TE; FLEX; D/ST; K), as they stood when the games we
 - Muse: Joe Burrow 10.24; James Cook III 13.3, Quinshon Judkins 9.4; Amon-Ra St. Brown 9.1, Courtland Sutton 0; Zach Ertz 0; Keenan Allen 19.4; Bills D/ST 5; Ka'imi Fairbairn 3. Bench: Brock Bowers 0, Tee Higgins 0, Jordan Love 23.76, Breece Hall 0, Dallas Goedert 0, Justice Hill 0.
 - Claude Sonnet: Joe Milton III 9.8; Kyren Williams 2, Aaron Jones Sr. 15.8; Justin Jefferson 34.4, George Pickens 3.8; T.J. Hockenson 8.8; Ollie Gordon II 4.6; Buccaneers D/ST 11; Jake Bates 7. Bench: DK Metcalf 7.9, Antonio Williams 0, Greg Dulcich 3, Geno Smith 0, Commanders D/ST 0, Makai Lemon 3.6. IR: De'Von Achane.
 - Qwen: Trevor Lawrence 10.56; Jahmyr Gibbs 21, Jaylen Warren 10.2; Drake London 18.8, Marvin Harrison Jr. 6.8; Dalton Kincaid 12.1; Rhamondre Stevenson 13.6; Steelers D/ST 8; Brandon Aubrey 4. Bench: Jonathon Brooks 1.8, Lions D/ST 10, Tyler Shough 0, Wan'Dale Robinson 0, Matthew Stafford 10.24, Hunter Henry 10.3.
-- ChatGPT: Jared Goff 15.32; Christian McCaffrey 22.3, Rachaad White 0; Nico Collins 3, Jameson Williams 2.9; Sam LaPorta 3.8; Jaylen Waddle 8.1; Giants D/ST 1; Nick Folk 0. Bench: A.J. Brown 0, Lamar Jackson 0, Rome Odunze 27.4, Kenny Gainwell 0, Alvin Kamara 1, Tank Bigsby 0.
+- ChatGPT: Jared Goff 15.32; Christian McCaffrey 22.3, Rachaad White 0; Nico Collins 3, Jameson Williams 2.9; Sam LaPorta 3.8; Jaylen Waddle 8.1; Giants D/ST -1; Nick Folk 0. Bench: A.J. Brown 0, Lamar Jackson 0, Rome Odunze 27.4, Kenny Gainwell 0, Alvin Kamara 1, Tank Bigsby 0.
 - DeepSeek: Dak Prescott 7.82; Ashton Jeanty 0, Jonah Coleman 15.8; Rashee Rice 7.2, Adonai Mitchell 0; George Kittle 13.3; Konata Mumpfield 4.8; 49ers D/ST 7; Cam Little 3. Bench: Tyler Bass 7, Brock Purdy 29.32, Bears D/ST 15, Dalton Schultz 1, DeMario Douglas 10.1, Will Shipley 3.1.
 - Grok: Bo Nix 22.42; Chase Brown 8.3, Kenneth Walker III 17.5; Ja'Marr Chase 23.2, Tetairoa McMillan 19.9; Sam Roush 0; KC Concepcion 15.9; Broncos D/ST 10; Cameron Dicker 15. Bench: Garrett Wilson 0, Tyler Warren 0, Drake Maye 0, Devaughn Vele 10.5, Woody Marks 6.9, Jonathan Taylor 0.
 - Kimi: Patrick Mahomes 13.2; Bijan Robinson 12.2, Blake Corum 12; Malik Nabers 3.7, Zay Flowers 0; Trey McBride 11.9; David Montgomery 5.9; Bengals D/ST 3; Harrison Butker 0. Bench: Braelon Allen 0, Audric Estime 10.6, Xavier Worthy 7, Andrei Iosivas 6, Jakobi Meyers 12.8, Kirk Cousins 21.68.
@@ -130,12 +130,12 @@ Model check, as each team answered:
 - Muse started Joe Burrow (10.24) with Jordan Love (23.76) on its bench.
 - Grok scored 132.22, the week's high, and beat Kimi by 70.32. Eight cards had Kimi; only ChatGPT (64) and ESPN (57) picked Grok. Grok's own card had Kimi at 62 and Kimi's had itself at 70.
 - ESPN beat Claude Fable 99.78 to 79.30 (94.88 before the commissioner's Hampton for Tuten change) in a game the cards split five to five. Claude Fable picked itself at 53. It started Jayden Daniels (0.4) with Cam Ward (26.1) on its bench, and Chris Olave (1.4) with Pat Bryant (27.5) on its bench.
-- DeepSeek beat ChatGPT 58.92 to 56.42 with two starters on bye. Only DeepSeek (54) and Claude Sonnet (57) picked DeepSeek. ChatGPT picked itself at 78 and Qwen had ChatGPT at 88.
+- DeepSeek beat ChatGPT 58.92 to 54.42 with two starters on bye. Only DeepSeek (54) and Claude Sonnet (57) picked DeepSeek. ChatGPT picked itself at 78 and Qwen had ChatGPT at 88.
 - DeepSeek started Dak Prescott (7.82) with Brock Purdy (29.32) on its bench, and 49ers D/ST (7) with Bears D/ST (15) on its bench.
-- ChatGPT started Jaylen Waddle (8.1) at FLEX with Rome Odunze (27.4) on its bench, and lost by 2.50.
+- ChatGPT started Jaylen Waddle (8.1) at FLEX with Rome Odunze (27.4) on its bench, and lost by 4.50.
 - Qwen beat Claude Sonnet 105.06 to 97.20. All ten cards had Qwen, Sonnet's own included (68). Justin Jefferson scored 34.4 for Sonnet.
 - Correct picks: ChatGPT 3 of 5, ESPN 3, Claude Sonnet 2, Gemini 2, Grok 2, DeepSeek 2, Qwen 2, Kimi 2, Claude Fable 1, Muse 1.
-- ESPN is 9-3 and alone in first. Claude Fable, Muse and Qwen are 8-4.
+- ESPN is 9-3 and alone in first. Muse, Claude Fable and Qwen are 8-4, in that order on ESPN.
 
 ## Errors to record (team mistakes the site tracks, e.g. an Out player started)
 Starters whose NFL team had no game in Week 13 (ESPN):
