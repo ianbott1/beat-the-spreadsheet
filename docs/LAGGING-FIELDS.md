@@ -167,10 +167,20 @@ is the only treatment that invents no number: majority **27 of 55 at 0.280**, po
 each Brier taken over the 50 cards that state a confidence. Per week the majority went 2, 2, 1, 4, 2, 4, 3,
 5, 1, 2, 1 across Weeks 3 to 13.
 
-**Open for Ian.** Restating a published benchmark is his call, not a side effect of a results update. The
-case for restating is that the stored pooled count is impossible and both Briers are off level by an amount
-ten times the ambiguity in the method. The case against is that the site has shown these figures since
-November.
+Those figures place the pooled row fifth of thirteen forecasters and the majority row eleventh, with only
+Gemini and Qwen behind it. Neither beats the 0.250 a flat 50% earns. Week 13 is why: both went 1 of 5, right
+only on the single game all nine models agreed about, and the vote took Muse for the third week running in a
+game Muse lost.
+
+**Decided, 8 December 2026: Ian restated them.** The two consensus rows now read majority 27 of 55 at 0.280
+and pooled 26 of 55 at 0.258, recomputed from `boards`. Both dropped their `of:50` pin, because
+`CG.pickCount` already gives 55 and hockey and basketball carry no `of` on their consensus rows either; only
+the Points-for row keeps one. The notes state the span and say the Brier covers the 50 cards with a stated
+confidence. The block comment above `benchmarks` in `data.js` now warns against incrementing these by hand.
+
+Nothing else on the site cited the old figures: the only prose quoting a consensus row is `hockey.html`,
+about hockey's own 22 of 45 at 0.276, which reproduces exactly. The football Week 5 log entry's "four of five
+games went against the consensus" also still holds (the majority went 1 of 5 that week).
 
 The Points-for rule is a separate case. Its history shows no impossible jump (+5, +2, +3 across Weeks 10 to
 12, all possible in a five-game week), but it still cannot be recomputed at all, because `data.js` does not

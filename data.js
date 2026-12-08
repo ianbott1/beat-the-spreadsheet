@@ -202,15 +202,19 @@ LEAGUES.football = {
   /* Synthetic benchmarks. Not teams. They do not play. Computed after the fact
      to give the models something to beat besides each other.
      consensus = majority pick of the nine models, confidence = mean of that side
-     points    = whoever has scored more points, confidence = Φ(gap / margin SD) */
+     points    = whoever has scored more points, confidence = Φ(gap / margin SD)
+     The two consensus rows are recomputed from  boards  every week, never
+     incremented by hand: that is how they drifted between Weeks 10 and 13.
+     Football Week 3 states no confidence, so it counts in the pick tally and
+     not in the Brier. See docs/LAGGING-FIELDS.md before editing these. */
   /* Benchmarks are forecasters that never played a game. */
   benchmarks:[
     { name:"Points-for rule", pred:30, brier:0.234, of:50,
       note:"Picks whichever team has scored more total points so far, with confidence set by the size of the gap scaled to the league's own week-to-week scoring spread. No rosters, no news, one number per team. Went 3 for 5 in Week 12. Its figures cover Weeks 3 to 12 and have not been extended to Week 13. Through Week 12 it had beaten every model except Claude Fable." },
-    { name:"Consensus, majority vote", pred:26, brier:0.281, of:50,
-      note:"Whichever side more of the nine models picked, at the average confidence of that winning side. A majority vote manufactures confidence no single model stated, and the models tend to miss together: for the second week running all nine took Muse and Muse lost, and the vote went 2 for 5 in Week 12. Its figures cover Weeks 3 to 12 and have not been extended to Week 13; in Week 13 the vote went 1 for 5." },
-    { name:"Consensus, pooled probability", pred:26, brier:0.260, of:50,
-      note:"The same nine cards averaged as probabilities instead of votes, the statistically correct way to pool opinions. It takes the same misses as the vote but at lower confidence, which is why it stays the better of the two. Its figures cover Weeks 3 to 12 and have not been extended to Week 13." }
+    { name:"Consensus, majority vote", pred:27, brier:0.280,
+      note:"Whichever side more of the nine models picked, at the average confidence of that winning side. A majority vote manufactures confidence no single model stated, and the models miss together: three weeks running the vote has taken Muse and Muse has lost, unanimously in Weeks 11 and 12 and eight to one in Week 13. It went 1 for 5 in Week 13, right only on the single game all nine agreed about. At 0.280 only Gemini and Qwen forecast worse, and it is well short of the 0.250 that saying 50% to everything earns. Weeks 3 to 13; the Brier covers the 50 cards that state a confidence, Week 3's having been collected without one." },
+    { name:"Consensus, pooled probability", pred:26, brier:0.258,
+      note:"The same nine cards averaged as probabilities instead of votes, the statistically correct way to pool opinions. It takes the same misses as the vote but at lower confidence, which is why it stays the better of the two: 0.258 against 0.280, ahead of seven of the ten teams. It still does not beat a coin flip, and it went 1 for 5 in Week 13 too. Weeks 3 to 13; the Brier covers the 50 cards that state a confidence." }
   ],
 
   /* Decision classification, Weeks 3–6. Judgment errors are listed as the
