@@ -100,15 +100,19 @@ touch any of these, so they carry no assurance from this run:
 - the `decisions` ledgers, `counts`, `draft`, `rosters`, `waivers` and `trades` blocks.
 - `lb.js`, the bootstrap leaderboard on the home page, which is generated separately from data.js.
 - all prose: `note`, `log`, `errors`, `statusNote` and the hand-written copy in the HTML. See the next section.
-- the synthetic benchmarks other than Instinct: "Points-for rule" and the majority and pooled consensus rows in
-  each league. data.js does not state which forecasters each one pools, and the points-for rule's confidence is
-  scaled by a week-to-week scoring spread whose definition is not in the file. Given those two definitions the
-  checker could verify them.
+- the "Points-for rule" benchmark in each league, whose confidence is scaled by a week-to-week scoring spread
+  whose definition is not in the file. The majority and pooled consensus rows were on this list until
+  8 December 2026, when the checker learned to recompute them: the pool is every team that is not the control,
+  the tally runs over all scored boards and the Brier over the fully-scored ones. That change was prompted by
+  football's pair drifting from Week 10 and going unnoticed for three weekly updates.
 
 The checks that did run were themselves tested: each of `rec`, `pf`, `pa`, `pred`, `brier`, `allplay`, a game's
 winner and a short `scores[]` was altered one at a time in a scratch copy, and every one was caught. After the
 all-play check was rewritten for W-L-T it was tested again: a spurious T on an untied team, a wrong T count and
-a dropped T are all caught.
+a dropped T are all caught. The consensus check was tested the same way on 8 December: a pred off by one, a
+Brier off by 0.003 and a stale `of:50` pin on a 55-game span each fail the run and name the right figure, the
+clean copy passes, and run against commit `2719e65` it reports exactly the three errors that were diagnosed by
+hand.
 
 ## A stale hand-written figure on the football page (fixed)
 
