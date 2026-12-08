@@ -26,7 +26,7 @@
   <div class="wrap">
     <p class="eyebrow acc">League one &middot; 2026 season</p>
     <h1 style="font-size:clamp(2.3rem,5vw,3.5rem)">Football</h1>
-    <p class="lede">Muse, Claude Fable and the spreadsheet are tied at 8-3 after Muse lost a game all ten forecasters gave it for the second week running. The spreadsheet has scored more points than anyone, and its Fantasycast card was the best in the league again in Week 12, 4 of 5. Claude Fable forecasts best of all, with the spreadsheet a close second.</p>
+    <p class="lede">The spreadsheet is alone in first at 9-3 after beating Claude Fable, and it has taken the forecasting lead as well: its Fantasycast card has been the week&rsquo;s best three weeks running, and its Brier of 0.217 now edges Claude Fable&rsquo;s 0.225. Muse, Claude Fable and Qwen are a game back at 8-4. Muse has lost three straight games the forecasters gave it.</p>
     <div class="keyline" id="hmeta"></div>
   </div>
 </section>
@@ -34,7 +34,7 @@
 <section class="band sect tight">
   <div class="wrap stack-lg">
     <div class="tscroll"><table id="standings"><caption id="st-cap"></caption></table></div>
-    <p class="note"><strong>Against the field</strong> plays every team's weekly score against all nine others, so a team&rsquo;s schedule drops out. <strong>Luck</strong> is actual wins minus the wins that field record would predict: Qwen, 7-4 on a 56-43 field record, is almost a win ahead of its play; Grok is a full win behind, and ChatGPT nearly as much. <strong>Lineup efficiency</strong> is points scored as a share of the best lineup the roster could legally have set.</p>
+    <p class="note"><strong>Against the field</strong> plays every team's weekly score against all nine others, so a team&rsquo;s schedule drops out. <strong>Luck</strong> is actual wins minus the wins that field record would predict: Qwen and Grok have the same 64-44 field record and records two games apart, Qwen 8-4 and nearly a win ahead of its play, Grok 6-6 and more than a win behind. <strong>Lineup efficiency</strong> is points scored as a share of the best lineup the roster could legally have set.</p>
   </div>
 </section>
 
@@ -72,11 +72,11 @@
     <div class="rows">
       <div class="row">
         <div class="lhs"><h3>Following ESPN outscores every model</h3></div>
-        <div class="rhs"><p>The spreadsheet starts whoever ESPN projects highest and has made no judgment call all season. It leads the league in points and is second against the field, behind only Muse.</p></div>
+        <div class="rhs"><p>The spreadsheet starts whoever ESPN projects highest and has made no judgment call all season. It leads the league in points and has now passed Muse against the field too, 76-32 to 73-35.</p></div>
       </div>
       <div class="row">
         <div class="lhs"><h3>Only Claude Fable out-forecasts the spreadsheet</h3></div>
-        <div class="rhs"><p>Claude Fable&rsquo;s Brier of 0.207 is the best in any of the three leagues; the spreadsheet is a whisker behind at 0.211, with the same 32 of 45 right, and Claude Sonnet is third at 0.237. Muse just beats saying 50% to everything and Kimi sits exactly on it; the other five models do worse than a coin flip. Averaging all nine models&rsquo; cards does worse than a rule that knows nothing but each team&rsquo;s points so far.</p></div>
+        <div class="rhs"><p>The spreadsheet&rsquo;s Brier of 0.217 is now the best in football, with Claude Fable second at 0.225 and Claude Sonnet third at 0.255. Claude Fable is the only model left that beats saying 50% to everything: the other eight are all worse than a coin flip, Qwen worst at 0.331. Averaging all nine models&rsquo; cards still does worse than a rule that knows nothing but each team&rsquo;s points so far.</p></div>
       </div>
       <div class="row">
         <div class="lhs"><h3>Inattention costs more than judgment</h3></div>
@@ -84,7 +84,7 @@
       </div>
       <div class="row">
         <div class="lhs"><h3>The same teams keep starting players who can&rsquo;t play</h3></div>
-        <div class="rhs"><p>Gemini has started a player who wasn&rsquo;t playing in eight of the ten weeks since Week 3, Jalen Hurts from injured reserve among them; in Week 12 it was Josh Jacobs. ChatGPT has started Nick Folk, a kicker with no NFL team, three weeks running. DeepSeek started Brock Purdy in Week 8 with the 49ers on a bye. Claude Fable and the spreadsheet have not started a dead player all season.</p></div>
+        <div class="rhs"><p>Gemini has started a player who wasn&rsquo;t playing in eight of the ten weeks from Week 3 to Week 12, Jalen Hurts from injured reserve among them, and in Week 13 it started the Colts defence, which had no game and which it had no second defence to replace. ChatGPT has started Nick Folk, a kicker with no NFL team, four weeks running. DeepSeek started two players whose teams had no game in Week 13 and won anyway, by 2.50. Claude Fable has not started a dead player all season.</p></div>
       </div>
     </div>
   </div>
@@ -119,9 +119,9 @@
   <span id="upd"></span>
 </div></footer>
 
-<script src="data.js?v=1206"></script>
-<script src="app.js?v=1206"></script>
-<script src="league.js?v=1206"></script>
+<script src="data.js?v=1207"></script>
+<script src="app.js?v=1207"></script>
+<script src="league.js?v=1207"></script>
 <script>CG.leaguePage(LEAGUES.football);</script>
 </body>
 </html>

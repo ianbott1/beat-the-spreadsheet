@@ -101,11 +101,56 @@ index.html:189 (now conditional, since it rises).
 
 `lb.js` now carries `?v=1206` on index.html:87; it previously carried no `?v=` at all, so a rebuild would have
 been served from cache. Keep it on the same `?v=` number as `data.js`, `app.js` and `league.js`.
+## The football benchmarks cannot be reproduced
+
+Found while adding football Week 13, on 7 December 2026.
+
+Each league carries three synthetic benchmarks. Two of them, the majority-vote and pooled-probability consensus
+of the models' cards, are recomputable from `boards` alone. The rule that reproduces them is: pool the nine
+models (every forecaster except the spreadsheet); for the majority, take the side with more votes at that
+side's mean confidence, skipping a tie; for the pooled figure, average every card as a probability for the home
+side and take whichever side clears 50%.
+
+That rule reproduces **hockey and basketball exactly**, all four stored values to the third decimal:
+
+| League | Stored | Computed |
+|---|---|---|
+| Hockey majority | 22 at 0.276 | 22/45 at 0.276 |
+| Hockey pooled | 19 at 0.269 | 19/45 at 0.269 |
+| Basketball majority | 24 at 0.255 | 24/42 at 0.255 |
+| Basketball pooled | 25 at 0.252 | 25/42 at 0.252 |
+
+It does not reproduce football, which stores 26 at 0.281 and 26 at 0.260 against a computed 24/45 at 0.268 and
+23/45 at 0.251. Six variants were tried (pooling all ten forecasters, excluding the two teams in the game,
+counting Week 3's confidence-free cards as votes, and using vote share as the probability where no confidence
+was stated). None reproduces both stored rows.
+
+The majority **count** is explained. `git log -G` on the benchmark lines gives its increments: 18 at the first
+publish, then +5, +1, +2 for Weeks 10, 11 and 12. Those match the per-week counts the straightforward rule
+produces (Week 10 five, Week 11 one, Week 12 two), and the cumulative total through Week 9 is 18 exactly once
+Week 3's confidence-free cards are counted as votes. The site's own notes agree: Week 10 "all five", Week 11
+"1 for 5", Week 12 "2 for 5". What remains unexplained is the two Brier figures and the pooled count.
+
+**What was done in Week 13.** The three football benchmark rows were left at their published values and pinned
+with `of:50`, the span they actually cover, and each note now says so. Without the pin, scoring Week 13 would
+have raised the denominator to 55 and rendered "26 of 55" and "30 of 55", figures no reckoning supports. Hockey
+and basketball already carried `of` on their Points-for row; football carried none on any row.
+
+**Open for Ian.** Either leave the three rows frozen at Weeks 3 to 12, or restate them on the rule that
+demonstrably produces the other two leagues' published figures, which for Weeks 3 to 13 gives majority 25 of 50
+at 0.280 and pooled 24 of 50 at 0.258 against the stored 26 at 0.281 and 26 at 0.260. Restating a published
+benchmark is his call, not a side effect of a results update.
+
+The Points-for rule is a separate case and still cannot be recomputed at all: `data.js` does not hold the
+scoring-spread SD its confidence is scaled by. It is pinned at `of:50` for the same reason.
+
 ## Not rendered at all
 
 Worth knowing before writing anything for them: the per-team `note` strings (no page has the `tnotes`
 container `teamNotes` needs), `log` (same, no `log-list`), `errors` on the league pages,
 `decisions.attention`, `decisions.judgment`, `waivers`, `trades`, `decomposition`, `preseason`, `att` and
 `faab`. The notes and the log are still written every week, because the weekly procedure asks for them and
-they are the record of what happened, but no reader sees them until a page grows a container. The hockey and basketball "This week" sections are hidden
-whenever the league has no unscored board, which has been true for both since before this update.
+they are the record of what happened, but no reader sees them until a page grows a container. Each league's "This week" section is hidden
+whenever it has no unscored board. That was already true of hockey and basketball; football joined them when
+Week 13 was scored, since no Week 14 cards are in. The whole section disappears rather than rendering an empty
+heading, so nothing needs doing, but it is why the football page is shorter this week.
