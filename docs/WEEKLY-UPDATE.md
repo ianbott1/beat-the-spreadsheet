@@ -19,7 +19,7 @@ Ian says: "Update the site from docs/rounds/<file>." The session then:
    Note there is no `results` key: boards plus scores[] is where a week lives.
 3. Checks the arithmetic by running it, not by eye: records and points for/against derived from the boards and the
    weekly scores, scores[] the same length as meta.weeks, all-play recomputed from every team's score that week,
-   brier recomputed from the prediction cards. Any figure the file doesn't give stays null. Run
+   brier recomputed from the prediction cards, and both consensus benchmark rows recomputed from the boards. Any figure the file doesn't give stays null. Run
    `node tools/check-data.js` from the repo root: it does all of these, is read-only, and exits non-zero on a
    mismatch. Settle everything it reports before going on. docs/DATA-CHECK-FINDINGS.md records what it found on
    3 December 2026, and what it does not cover. docs/LAGGING-FIELDS.md says which fields a round file cannot

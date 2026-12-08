@@ -26,6 +26,11 @@
                         cards all carry a confidence, which is the filter the
                         site's own forecasting chart uses. Reported alongside a
                         per-pick variant so a definition mismatch is visible.
+     consensus  the two consensus benchmark rows recomputed from the boards:
+                the pool is every non-control team, the tally runs over all
+                scored boards and the Brier over the fully-scored ones. The
+                points-for rule stays unchecked; data.js does not hold the
+                scoring-spread SD it scales by.
      league     total pf = total pa; total wins = total losses; all-play W+L =
                 (teams - 1) x weeks scored.
      updated    SITE.updated is not stale. Two cases. If this tree's data
@@ -314,9 +319,80 @@ function checkLeague(sport, L, TEAMS) {
     }
   });
 
+  /* ---- consensus benchmarks, recomputed from the boards ----
+     These two are the only benchmarks data.js states a rule for, and they
+     are the reason this section exists: football's pair were incremented by
+     hand from Week 10 and drifted for three weeks before anything noticed.
+     Pool: every team that is not the control, which is the "nine models" and
+     "eleven models" the notes claim. Majority: the side with more votes, at
+     that side's mean confidence, skipping a tie. Pooled: every card read as a
+     probability for side a, whichever side clears 50%.
+     The tally runs over every scored board; the Brier runs over confBoards,
+     the same filter each team's own Brier uses, so a week collected without
+     confidences counts as a pick and not as a forecast. */
+  const pool = keys.filter(k => !(TEAMS[k] || {}).isControl);
+  const isConf = new Set(confBoards);
+  const C = { maj: { c: 0, n: 0, s: 0, bn: 0 }, poo: { c: 0, n: 0, s: 0, bn: 0 } };
+  let consTies = 0;
+  scored.forEach(b => {
+    const scoreIt = isConf.has(b);
+    b.games.forEach(g => {
+      if (!g.w) return;
+      const votes = pool.map(k => g.picks[k]).filter(Boolean);
+      if (!votes.length) return;
+      const tally = {};
+      votes.forEach(v => { tally[v[0]] = (tally[v[0]] || 0) + 1; });
+      const sides = Object.keys(tally).sort((x, y) => tally[y] - tally[x]);
+      const top = sides[0];
+      if (sides.length > 1 && tally[sides[1]] === tally[top]) {
+        consTies++;                       /* a split vote states no pick */
+      } else {
+        C.maj.n++; if (top === g.w) C.maj.c++;
+        const cs = votes.filter(v => v[0] === top).map(v => v[1]);
+        if (scoreIt && cs.every(c => c != null)) {
+          const pr = sum(cs) / cs.length / 100;
+          C.maj.s += Math.pow(pr - (top === g.w ? 1 : 0), 2); C.maj.bn++;
+        }
+      }
+      const full = votes.every(v => v[1] != null);
+      const pa = full
+        ? sum(votes.map(v => (v[0] === g.a ? v[1] / 100 : 1 - v[1] / 100))) / votes.length
+        : votes.filter(v => v[0] === g.a).length / votes.length;
+      const pick = pa >= 0.5 ? g.a : g.b;
+      C.poo.n++; if (pick === g.w) C.poo.c++;
+      if (scoreIt && full) {
+        const pr = pa >= 0.5 ? pa : 1 - pa;
+        C.poo.s += Math.pow(pr - (pick === g.w ? 1 : 0), 2); C.poo.bn++;
+      }
+    });
+  });
+
+  [['majority', C.maj], ['pool', C.poo]].forEach(([word, c]) => {
+    const row = (L.benchmarks || []).filter(b =>
+      /consensus/i.test(b.name) && new RegExp(word, 'i').test(b.name))[0];
+    if (!row) return;
+    benchChecked[row.name] = 1;
+    let ok = true;
+    if (row.pred != null && row.pred !== c.c) {
+      bad(sport, `benchmark "${row.name}" pred`, row.pred, c.c,
+        `correct calls over ${c.n} games, pooling ${pool.length} forecasters`); ok = false;
+    }
+    const den = row.of || npick;
+    if (den !== c.n) {
+      bad(sport, `benchmark "${row.name}" denominator`, den, c.n,
+        row.of ? 'stored of' : `site denominator (${npick})`); ok = false;
+    }
+    if (row.brier != null && c.bn && r3(row.brier) !== r3(c.s / c.bn)) {
+      bad(sport, `benchmark "${row.name}" brier`, row.brier, r3(c.s / c.bn),
+        `mean (conf - outcome)^2 over ${c.bn} games on ${confBoards.length} fully-scored boards (raw ${c.s / c.bn})`); ok = false;
+    }
+    if (ok) notes.push(`${sport}: benchmark "${row.name}" recomputed from the boards and checks out (${c.c}/${c.n}, Brier ${(c.s / c.bn).toFixed(3)} over ${c.bn} games).`);
+  });
+  if (consTies) notes.push(`${sport}: ${consTies} game(s) split the ${pool.length}-forecaster vote evenly, so the majority row states no pick on them.`);
+
   (L.benchmarks || []).forEach(b => {
     if (benchChecked[b.name]) return;
-    unchecked.push(`${sport}: benchmark "${b.name}" (pred ${b.pred}, Brier ${b.brier}) is not recomputed: data.js does not state which forecasters it pools, nor the scoring-spread SD the points-for rule scales by.`);
+    unchecked.push(`${sport}: benchmark "${b.name}" (pred ${b.pred}, Brier ${b.brier}) is not recomputed: data.js does not hold the scoring-spread SD its confidence is scaled by. The consensus rows above are recomputed; this one cannot be.`);
   });
 
   /* ---- league-wide invariants ---- */

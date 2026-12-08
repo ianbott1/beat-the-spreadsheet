@@ -13,11 +13,12 @@ rebuilt at all. This records which is which, so the next update does not have to
 Also refreshed: `boards`, `log`, `meta.weeks/through/current/statusNote`, `SITE.updated`, the `?v=` cache-bust,
 and the hand-written prose on the pages the week touches.
 
-The two consensus benchmarks are refreshed too. They are not checked by the checker, so the update script first
-reproduces their stored values from the existing boards, and only extends them once it matches. The pools are
-the ones their notes state: in hockey the nine models (the ten teams less the spreadsheet; Instinct is a
-forecaster, not a team), in basketball the eleven (the twelve teams less the spreadsheet). Both reproduced
-exactly on 7 December. Football was the exception: the same rule reproduced its published figures only
+The two consensus benchmarks are refreshed too, and since 8 December `tools/check-data.js` recomputes them
+from the boards and fails on a mismatch, so they no longer depend on whoever edits the file getting the sums
+right. The pool is every team that is not the control: in hockey the nine models (the ten teams less the
+spreadsheet; Instinct is a forecaster, not a team), in basketball the eleven. The tally runs over every scored
+board and the Brier over the fully-scored ones, so a week collected without confidences counts as a pick and
+not as a forecast. All six rows across the three leagues check out. Football was the exception: the same rule reproduced its published figures only
 through Week 9, and the rows carried from Week 10 did not follow from its cards. They were restated on
 8 December and now recompute like the other two. See "The football benchmarks drifted at Week 10" below
 before touching them.
@@ -169,7 +170,10 @@ each Brier taken over the 50 games from Week 4 on. Per week the majority went 2,
 5, 1, 2, 1 across Weeks 3 to 13.
 
 Those figures place the pooled row fifth of thirteen forecasters and the majority row eleventh, with only
-Gemini and Qwen behind it. Neither beats the 0.250 a flat 50% earns. Week 13 is why: both went 1 of 5, right
+Gemini and Qwen behind it. Neither beats the 0.250 a flat 50% earns. The checker now recomputes both, and run
+against commit `2719e65` it reports exactly the three errors diagnosed here: the majority Brier 0.281 against
+0.268, the pooled count 26 against 25 and the pooled Brier 0.260 against 0.251. Had it existed on 17 November
+the drift would have failed the build the day it was introduced. Week 13 is why: both went 1 of 5, right
 only on the single game all nine models agreed about, and the vote took Muse for the third week running in a
 game Muse lost.
 
