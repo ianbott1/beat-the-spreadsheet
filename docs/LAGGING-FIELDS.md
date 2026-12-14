@@ -200,3 +200,81 @@ they are the record of what happened, but no reader sees them until a page grows
 whenever it has no unscored board. That was already true of hockey and basketball; football joined them when
 Week 13 was scored, since no Week 14 cards are in. The whole section disappears rather than rendering an empty
 heading, so nothing needs doing, but it is why the football page is shorter this week.
+
+## A forecast-only guest: Ergo, from hockey Week 10 and basketball Week 8
+
+Ergo is the first entrant that files cards without managing a team. Adding it needed five changes, and
+two of them were places that had silently assumed every forecaster is either a team or Instinct.
+
+- **`TEAMS.ergo`.** Without it `teamName()` renders the raw key. No `LOGOS` entry and no `logos/ergo.png`
+  exists, so it falls back to a sigil, which is correct. It carries no `tier`: the round files say it runs
+  through OpenRouter and say nothing about price, and `tier` is a claim the site would be making up.
+- **`league.js` card-grid columns.** The old line hardcoded `instinct` as the only non-team column, so Ergo
+  would have vanished from "Every card, every week" without any error. Now the columns are the teams plus
+  every other forecaster found on any board, so a guest keeps its column on the weeks it sat out, where its
+  cells show the usual em dash.
+- **`index.html` fabrications chart.** It iterated `Object.keys(TEAMS)`, so Ergo would have appeared as a
+  model with a clean record. A forecast-only entrant makes no claims and cannot fabricate; the chart is now
+  filtered to keys that manage a team in some league. Before Ergo every `TEAMS` key managed a team
+  somewhere, so this filter changes nothing else.
+- **A benchmark row per league**, `Ergo`, with an explicit `of` (5 and 6). `check-data.js` then recomputes
+  it by name-match, the same way it already handled Instinct, and both rows check out.
+- **The consensus pool is unchanged.** It is teams minus the control, and Ergo is not a team, so hockey
+  stays nine models and basketball eleven.
+
+**Decided, 14 December 2026: a guest stays out of the ranked table.** Left in, Ergo's 0.215 sorted to the
+top of hockey's forecasting table, above the spreadsheet's 0.242, on five picks against fifty. The row did
+show `3/5`, but a reader scanning the table reads the order, not the denominator. Ian chose to hide it.
+
+The mechanism is a `guest:true` flag on the benchmark row, which `league.js` skips when it builds the
+forecasting table. Three things follow from doing it that way:
+
+- **The data stays in `data.js`**, so `check-data.js` goes on recomputing the row from the cards every week
+  and will catch it drifting, exactly as it does for Instinct and the consensus rows. A row that renders
+  nowhere is the easiest kind to let rot; this one is still checked.
+- **The guest keeps its column in "Every card, every week."** It files cards, so its picks belong in the
+  grid. Only the season ranking excludes it.
+- **Its figures move into the prose.** Both forecasting intros now give the guest's record and Brier in
+  words and say it is left out of the table, so nothing is hidden, only unranked. The season claims stay
+  scoped to "the eleven forecasters with a full season", and Q3 still says Ergo has no record to rank yet.
+
+The flag is general, not an Ergo special case: any later forecaster with a week or two of cards gets
+`guest:true` and behaves the same way. When Ergo has a full season, drop the flag and it joins the table.
+
+## Two fields I got wrong this week, and how to not repeat it
+
+- **`faab` is dollars SPENT, and the round files report dollars REMAINING.** I wrote the remaining figures
+  straight into `faab`, which inverted every team. It is caught above, in "Deliberately left behind", and
+  I had not re-read this file. The field renders nowhere and is pinned at the Week 4 waiver run; leave it.
+- **`errors` gets no weekly entries.** `git show 5297fce` adds three log entries per league and no `errors`
+  entry at all. The weekly counter for a dead start is the per-team `att`, which that commit does bump.
+  So this week increments `att` (hockey: Sonnet +1, Grok +2, Fable +2, Qwen +1; basketball: Grok +2,
+  Mistral +2, Sonnet +1, ESPN +1), counted from the lineups rather than from the round file's error list,
+  and adds nothing to `errors`.
+
+Both were caught only because the figures were checked against the file's own definitions rather than
+against what the round file happened to print. Before writing any field, read its comment in `data.js`
+and diff the previous weekly commit to see whether that field moves at all.
+
+## Two more things the weekly procedure does not spell out
+
+- **`counts.voidClaims` does move every week.** It is easy to miss because it sits well below `boards`, outside
+  the hunks a weekly diff usually touches. `git show 5297fce` changed basketball Grok from 2 to 5 in a one-line
+  hunk at `@@ -1439`. It feeds the home page's "Do they make things up?" chart, which is rendered from the data,
+  so leaving it stale silently understates a team. This week the basketball round file records three void waiver
+  claims for Grok, on players already rostered, so it goes 5 to 8, and the chart now reads 13 void for Grok
+  across the leagues. Hockey's only void waiver claim was DeepSeek's third-choice fallback on Victor Hedman,
+  which the file says was never reached, and hockey's errors section records no void claims, so hockey is
+  unchanged. `counts.fabrications` has nothing to add this week: neither file records a false claim.
+
+- **"Every card, every week" is not rendered at the moment, on any league page.** `thisWeek()` in `league.js`
+  returns early when no board is unscored and hides the whole `#week` section, and `#wk-all`, which hosts the
+  grid, lives inside it. All three leagues are fully scored right now, so the grid is hidden on football too
+  and has been since Week 13 shipped. This is not new and is not caused by the Ergo change. It does mean the
+  Ergo column fix cannot be seen on the live pages until next week's cards are filed before results; it was
+  verified instead by rendering `CG.boardsExplorer` directly with the new column logic, which produced the
+  twelve-team header plus Instinct and Ergo, and em dashes in Ergo's cells on weeks it did not file.
+
+  Related: `--t-ergo` is not defined in `theme.css`. Every use of `--t-<key>` has a fallback except
+  `study.html`'s entrants grid, and Ergo is not in that grid's hardcoded `order`, so nothing renders wrong
+  today. If Ergo is ever added there, define the colour first.

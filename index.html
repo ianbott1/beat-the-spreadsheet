@@ -82,9 +82,9 @@
   <span id="upd"></span>
 </div></footer>
 
-<script src="data.js?v=1209"></script>
-<script src="app.js?v=1209"></script>
-<script src="lb.js?v=1209"></script>
+<script src="data.js?v=1214"></script>
+<script src="app.js?v=1214"></script>
+<script src="lb.js?v=1214"></script>
 <script>
 (function(){
 "use strict";
@@ -298,7 +298,11 @@ function fmtp(p){ return p<0.001 ? "<0.001" : p.toFixed(p<0.01?3:2); }
 (function(){
   var F = {}, V = {};
   Object.keys(LG).forEach(function(lg){ (LG[lg].counts.fabrications||[]).forEach(function(p){ F[p[0]] = (F[p[0]]||0)+p[1]; }); (LG[lg].counts.voidClaims||[]).forEach(function(p){ V[p[0]] = (V[p[0]]||0)+p[1]; }); });
-  var ks = Object.keys(TEAMS).filter(function(k){ return k!=="espn"; }).sort(function(a,b){ return ((F[b]||0)+(V[b]||0))-((F[a]||0)+(V[a]||0)); });
+  /* Teams only: a forecast-only entrant (Ergo) makes no claims and cannot fabricate,
+     so it must not appear here as a model with a clean record. */
+  var managed = {};
+  Object.keys(LG).forEach(function(lg){ LG[lg].teams.forEach(function(t){ managed[t.k] = 1; }); });
+  var ks = Object.keys(TEAMS).filter(function(k){ return k!=="espn" && managed[k]; }).sort(function(a,b){ return ((F[b]||0)+(V[b]||0))-((F[a]||0)+(V[a]||0)); });
   var tf = ks.reduce(function(s,k){return s+(F[k]||0);},0), clean = ks.filter(function(k){ return !F[k]&&!V[k]; });
   document.getElementById("a5").innerHTML = "<b>Every week.</b> "+tf+" confirmed false claims so far, from players put on the wrong team to byes and injuries that weren&rsquo;t real, plus Gemini&rsquo;s habit of bidding on players other teams already own. "+(clean.length ? clean.map(nm).join(" and ")+(clean.length>1?" have":" has")+" none of either." : "Every model has at least one.")+" The spreadsheet can&rsquo;t make anything up.";
   var s = document.getElementById("fab"), L0 = 150, rowH = 30, max = Math.max.apply(null, ks.map(function(k){ return (F[k]||0)+(V[k]||0); })), sc = function(v){ return v/max*(900-L0-120); };

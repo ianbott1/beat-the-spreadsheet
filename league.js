@@ -42,7 +42,14 @@ function forecasting(tb, L){
   [["Forecaster",""],["Correct","c"],["Accuracy","acc"],["Brier","br"],["Against always saying 50%","d"]].forEach(function(h){var th=el("th",null,h[0]);if(h[1])th.dataset.key=h[1];hr.appendChild(th);});
   head.appendChild(hr); tb.appendChild(head);
   var rows = L.teams.map(function(t){ return {k:t.k, pred:t.pred, brier:t.brier, ctrl:team(t.k).isControl, n:NPICK}; });
-  (L.benchmarks||[]).forEach(function(b){ rows.push({k:null, name:b.name, note:b.note, pred:b.pred, brier:b.brier, synth:true, n:b.of||NPICK}); });
+  /* A benchmark marked guest:true is a forecaster with only a week or two of cards.
+     Its Brier would sort among season-long records it cannot be compared with, so it
+     is kept out of this table; its figures are given in the prose above instead. It
+     still files cards, so it keeps its column in "Every card, every week". */
+  (L.benchmarks||[]).forEach(function(b){
+    if(b.guest) return;
+    rows.push({k:null, name:b.name, note:b.note, pred:b.pred, brier:b.brier, synth:true, n:b.of||NPICK});
+  });
   var body = el("tbody");
   rows.forEach(function(r){
     var tr = el("tr"); if(r.ctrl) tr.className = "is-control"; if(r.synth) tr.className = "is-synth";
@@ -133,7 +140,16 @@ function thisWeek(box, L){
   var all = document.getElementById("wk-all");
   if(all){
     var cols = L.teams.map(function(t){ return t.k; });
-    if(Object.keys(b.games[0].picks).indexOf("instinct")>=0 && cols.indexOf("instinct")<0) cols.push("instinct");
+    /* Any forecaster that files cards without managing a team gets a column too:
+       Instinct in hockey, Ergo from hockey Week 10 and basketball Week 8. Taken
+       from every board, so a guest keeps its column on the weeks it sat out. */
+    (L.boards || []).forEach(function(bd){
+      (bd.games || []).forEach(function(g){
+        Object.keys(g.picks || {}).forEach(function(k){
+          if(cols.indexOf(k) < 0) cols.push(k);
+        });
+      });
+    });
     var det = el("details","wk-det"), sm = el("summary",null,"Every card, every week");
     det.appendChild(sm); var host = el("div"); det.appendChild(host); all.appendChild(det);
     var built = false; det.addEventListener("toggle",function(){ if(det.open && !built){ CG.boardsExplorer(host, L, cols); built = true; } });
