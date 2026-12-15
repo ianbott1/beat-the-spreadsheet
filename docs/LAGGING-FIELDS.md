@@ -320,8 +320,34 @@ against the paragraph beneath it, not just the paragraphs that changed.
 Add to the "Not rendered at all" list above: `CAPABILITIES` (defined in `data.js`, never read by any page),
 and `draft.avg`, `draft.top3` and `draft.note` (only `draftBoard` is read, by `app.js:443`, and football has
 no `draftBoard`). Two numeric claims in `CAPABILITIES` had gone stale by a wide margin, "Twenty-eight
-fabrications" against a true 42 and "Twelve void claims in football, sixteen more in hockey" against 14 and
-14; both are corrected this week. `draft.note` is still stale on two counts, saying Claude Fable is "first in
+fabrications" against a true 42 and "Twelve void claims in football" against a football total of 30; both are
+corrected this week. The void line mixed its units, counting Gemini alone in football but the whole league in
+hockey, where "sixteen" was and remains right; it now gives league totals on both sides. `draft.note` is still stale on two counts, saying Claude Fable is "first in
 the standings and first in forecasting" and Claude Sonnet "eighth against the field", when the spreadsheet is
 first at both and Sonnet is ninth. It is left as it stands rather than rewritten blind, because nothing reads
 it and the paragraph is an argument, not a figure.
+
+
+## An eighth starter on zero that the round file does not explain
+
+Football Week 14's lineups hold eight starters who scored exactly 0. Seven are in the round file's own
+"Errors to record" section. The eighth is the spreadsheet's DeVonta Smith at FLEX, and the file neither lists
+him nor says why not: Philadelphia is not among the teams it names as having no game, so he is not a dead
+start by the file's own test, and a receiver with no catches scores 0 legitimately. His 0 is real, not a gap
+in the data, because the spreadsheet's nine starters add to its stored 186.54 exactly.
+
+The prose is scoped to the models accordingly: "seven such starts across six models". If Smith belongs in the
+error list, the sentence and the bot's own record change, so this is a question for Ian rather than something
+to decide from the file.
+
+## The home page's 5% sentence contradicted the table under it
+
+`index.html` builds the answer to "Does skill carry from one sport to another?" from the six correlations, and
+appended "the others don't yet clear the usual 5% bar on their own" whenever fewer than all six p-values were
+below 0.05. Two managing pairs are now below it, 0.04 and 0.01, and the table under the sentence prints them
+in bold, so the page argued against its own figures. The clause now counts: with three of six significant it
+reads "two of the other five clear the usual 5% bar and the rest do not".
+
+Left alone, and worth knowing: the same sentence names `rows[0]`, football and hockey, as "the strongest
+link" rather than taking the maximum of the six. It is right today at 0.95, and it would be wrong the first
+week another pair overtakes it.

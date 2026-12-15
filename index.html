@@ -235,7 +235,7 @@ function fmtp(p){ return p<0.001 ? "<0.001" : p.toFixed(p<0.01?3:2); }
   var fh = rows[0], avgM = rows.reduce(function(s,r){ return s+r.m; },0)/3, avgF = rows.reduce(function(s,r){ return s+r.f; },0)/3;
   document.getElementById("a2b").innerHTML = (allPos ? "<b>Yes, so far.</b> All six correlations are positive: a team that ranks well in one sport tends to rank well in the others, at managing (average "+avgM.toFixed(2)+") and at forecasting (average "+avgF.toFixed(2)+"). " : "<b>Mostly.</b> ")
     + "The strongest link is forecasting between football and hockey, "+fh.f.toFixed(2)+", which chance would almost never produce. "
-    + (nSig<6 ? "With only ten teams, the others don\u2019t yet clear the usual 5% bar on their own, and basketball, "+["zero","one","two","three","four","five","six","seven","eight","nine","ten"][LEAGUES.basketball.meta.weeks.length]+" weeks old, has had the least time to sort teams out." : "");
+    + (nSig<6 ? "With only ten teams, "+(nSig>1 ? ["","one","two","three","four","five"][nSig-1]+" of the other five "+(nSig===2?"clears":"clear")+" the usual 5% bar and the rest do not" : "the others don\u2019t yet clear the usual 5% bar on their own")+", and basketball, "+["zero","one","two","three","four","five","six","seven","eight","nine","ten"][LEAGUES.basketball.meta.weeks.length]+" weeks old, has had the least time to sort teams out." : "");
 })();
 
 /* ---------- 3: where the points go, by league ---------- */
