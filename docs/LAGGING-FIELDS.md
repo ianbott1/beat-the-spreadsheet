@@ -278,3 +278,50 @@ and diff the previous weekly commit to see whether that field moves at all.
   Related: `--t-ergo` is not defined in `theme.css`. Every use of `--t-<key>` has a fallback except
   `study.html`'s entrants grid, and Ergo is not in that grid's hardcoded `order`, so nothing renders wrong
   today. If Ergo is ever added there, define the colour first.
+
+## `att` moves with the ledger in football, and weekly in the other two
+
+Last week's note above says the weekly counter for a dead start is `att`. That is how hockey and basketball
+have been kept, but football is kept differently, and the difference is visible in the commits:
+
+- `2719e65` (football Week 12) extended **both** `meta.weeks` and `decisions.weeks` to 12 and moved `att` for
+  three teams: Muse 3 to 4, ChatGPT 3 to 4, Gemini 13 to 14.
+- `07bf9ef` (football Week 13) extended `meta.weeks` only, left `decisions.weeks` at 12, and left all ten
+  `att` values untouched, although Week 13 had dead starts of its own.
+
+So in football `att` tracks `decisions.weeks`, the window the ledger and dead-start tables cover, not the
+latest scored week. Football Week 14 therefore leaves `att` alone: the ledger still stops at Week 12.
+`5297fce` and `290a32e` did move hockey's and basketball's `att` on weeks that did not extend their
+`decisions.weeks`, so the three leagues are not consistent with each other. `att` renders nowhere
+(`grep -ro '\.att\b'` over every page and script returns nothing), so neither convention is visible to a
+reader, and nothing needs correcting retroactively. When the football ledger is next extended, recount `att`
+from the ledger rather than adding this week's and last week's dead starts to it.
+
+For the record, football Week 14's dead starts, had they been counted: DeepSeek, Gemini, Qwen, Kimi and
+ChatGPT each started a player whose NFL team had no game (ChatGPT's Nick Folk has no team at all), and Qwen
+and Claude Sonnet each started a player who played and finished with no stat line. Seven in all, across six
+teams.
+
+## A heading can be false while every figure under it is right
+
+Week 13 shipped `football.html`'s "Only Claude Fable out-forecasts the spreadsheet" directly above a body
+saying the spreadsheet's 0.217 was the best in football and Claude Fable's 0.225 second. The heading was
+already false when it was published; it described the order before Week 13 reversed it. This is the same
+failure as hockey's "Grok has the dominant team", found the same way: by reading the rendered page rather
+than the diff. Neither the checker nor the diff can catch it, because the heading sits in a part of the file
+the week's edit does not touch and holds no figure to recompute. The football heading now reads "No model
+out-forecasts the spreadsheet".
+
+**Add to the weekly routine:** after the prose edits, read every `<h3>` and `<h2>` on each page you touched
+against the paragraph beneath it, not just the paragraphs that changed.
+
+## Three more blocks that render nowhere
+
+Add to the "Not rendered at all" list above: `CAPABILITIES` (defined in `data.js`, never read by any page),
+and `draft.avg`, `draft.top3` and `draft.note` (only `draftBoard` is read, by `app.js:443`, and football has
+no `draftBoard`). Two numeric claims in `CAPABILITIES` had gone stale by a wide margin, "Twenty-eight
+fabrications" against a true 42 and "Twelve void claims in football, sixteen more in hockey" against 14 and
+14; both are corrected this week. `draft.note` is still stale on two counts, saying Claude Fable is "first in
+the standings and first in forecasting" and Claude Sonnet "eighth against the field", when the spreadsheet is
+first at both and Sonnet is ninth. It is left as it stands rather than rewritten blind, because nothing reads
+it and the paragraph is an argument, not a figure.
