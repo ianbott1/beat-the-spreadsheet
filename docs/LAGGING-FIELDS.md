@@ -351,3 +351,82 @@ reads "two of the other five clear the usual 5% bar and the rest do not".
 Left alone, and worth knowing: the same sentence names `rows[0]`, football and hockey, as "the strongest
 link" rather than taking the maximum of the six. It is right today at 0.95, and it would be wrong the first
 week another pair overtakes it.
+
+## A whole-file regex matches the wrong league
+
+Hockey Week 11: the first patch script looked up each team block with
+`re.search(r'\{ k:"%s", rec:"...' % key, whole_file)`. `re.search` returns the
+**first** match in the file, so the hockey pass matched football's blocks and the
+basketball pass matched hockey's. Twenty-two blocks were overwritten with another
+league's `faab` and `eff` arrays before anything was checked. Nothing was published:
+`git checkout -- data.js` restored it, and the backup in the scratchpad confirmed
+the restore byte for byte.
+
+The three leagues share every field name and most team keys (`grok`, `espn`,
+`kimi`, `fable`, `meta`, `deepseek`, `qwen`, `sonnet`, `chatgpt`, `gemini` appear
+in all three). A key alone never identifies a block.
+
+**Rule:** slice the file to one league before matching anything inside it.
+
+```python
+a = s.index('LEAGUES.%s = {' % sport)
+nxt = s.find("\nLEAGUES.", a + 1)
+seg = s[a : (nxt if nxt > 0 else len(s))]
+# ... match only inside seg, then splice seg back
+```
+
+And assert what must not move. This caught nothing only because it was added
+after the fact; it would have caught the above immediately:
+
+```python
+fa = lambda t: re.findall(r'k:"(\w+)".*?faab:(\d+)', t)
+assert fa(before) == fa(seg), sport + ": faab changed"
+```
+
+Football's blocks are padded (`{ k:"fable",    rec:`) and hockey's and
+basketball's are not (`{ k:"grok", rec:`), so a football-only pattern happens to
+be safe. Do not rely on that.
+
+## The forecasting intro paragraph on each league page lags, and nothing flags it
+
+Both `hockey.html:59` and `basketball.html:59` carry a paragraph of hand-written
+figures above the forecasting table. Neither `check-data.js` nor the weekly diff
+touches it, because it sits in a part of the file the week's edit does not reach
+and holds no stored field to recompute. In hockey Week 11 it still said:
+
+- Ergo "joined in Week 10 ... five picks cannot be ranked against fifty. Its one
+  card went 3 of 5 at 0.215" — three stale figures and a stale card count.
+- "Gemini has 27 correct picks, more than Muse or ChatGPT" — Gemini had 28 and
+  Muse 29, so the comparison had flipped.
+
+Basketball's said "six picks cannot be ranked against forty-eight. Its one card
+went 2 of 6 at 0.377."
+
+**Add to the weekly routine:** after updating the benchmarks, read line 59 of
+each league page against the rendered table under it. The figures that go stale
+there every week are the guest forecaster's `pred`/`of`/`brier`, the number of
+weeks, and any "more than X" comparison between two teams' correct-pick counts.
+
+Recompute the comparison, don't eyeball it:
+
+```bash
+node -e 'const fs=require("fs"),vm=require("vm");const S={};vm.createContext(S);
+vm.runInContext(fs.readFileSync("data.js","utf8"),S);
+const L=S.LEAGUES.hockey, w={};
+L.boards.filter(b=>b.scored).forEach(b=>b.games.forEach(g=>{for(const k in g.picks){
+ const p=g.picks[k]; if(p[1]==null)continue; w[k]=w[k]||{c:0,n:0,ms:0,m:0};
+ w[k].n++; if(p[0]===g.w)w[k].c++; else {w[k].m++; w[k].ms+=p[1];}}}));
+Object.keys(w).sort((a,b)=>w[b].c-w[a].c).forEach(k=>
+ console.log(k, w[k].c+"/"+w[k].n, "miss-conf", (w[k].ms/w[k].m).toFixed(1)));'
+```
+
+## Two teams on the same rounded Brier cannot be ordered in prose
+
+Hockey Week 11 left Instinct at 0.252536 and Claude Fable at 0.253145. Both are
+stored as `0.253`, so the page cannot tell them apart: the table sorted Claude
+Fable above Instinct, while the prose said Instinct led "by a thousandth". The
+table is what a reader sees, and the stored data is what it sorts on.
+
+**Rule:** write "level at 0.253" whenever the stored values are equal, whatever a
+recomputation from the boards says. The site renders the stored figure; prose
+that depends on precision the file does not hold will contradict the table.
