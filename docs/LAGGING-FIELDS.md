@@ -328,7 +328,7 @@ first at both and Sonnet is ninth. It is left as it stands rather than rewritten
 it and the paragraph is an argument, not a figure.
 
 
-## An eighth starter on zero that the round file does not explain
+## An eighth starter on zero that the round file does not explain: settled
 
 Football Week 14's lineups hold eight starters who scored exactly 0. Seven are in the round file's own
 "Errors to record" section. The eighth is the spreadsheet's DeVonta Smith at FLEX, and the file neither lists
@@ -336,9 +336,18 @@ him nor says why not: Philadelphia is not among the teams it names as having no 
 start by the file's own test, and a receiver with no catches scores 0 legitimately. His 0 is real, not a gap
 in the data, because the spreadsheet's nine starters add to its stored 186.54 exactly.
 
-The prose is scoped to the models accordingly: "seven such starts across six models". If Smith belongs in the
-error list, the sentence and the bot's own record change, so this is a question for Ian rather than something
-to decide from the file.
+**Ian's ruling, 21 December 2026: Smith is not a dead start.** A player whose team played and who simply
+scored nothing is a bad week, not a start the manager could have avoided. The round file's own test stands:
+a dead start is a starter whose team had no game, or who played no games at all.
+
+Nothing on the site had to change. The published Week 14 prose was already scoped to the models ("seven such
+starts across six models"), the football ledger covers Weeks 2 to 12 so Week 14 is not costed, and the
+spreadsheet's `att` is 0.
+
+**Apply this when the football ledger is extended past Week 12.** Costing Week 14 means counting its dead
+starts, and the count is seven, not eight. Smith's 0 belongs in the variance column, not the dead-start one.
+The same test decides every later week: check whether the player's team had a game before counting a 0
+against the manager.
 
 ## The home page's 5% sentence contradicted the table under it
 
