@@ -184,7 +184,7 @@ sheet();
     else rest.push("In "+lg+" "+(m==="espn" ? "it leads at managing, but "+nm(f)+" forecasts better." : f==="espn" ? "it leads at forecasting, but "+nm(m)+" is ahead at managing." : nm(m)+" is ahead at managing and "+nm(f)+" at forecasting."));
   });
   document.getElementById("a1").innerHTML = (pos===1 ? "<b>Not so far.</b> The spreadsheet ranks first overall, and first in "+pct(O.espn.p1)+" of resamples." : "<b>Yes, for now.</b> "+nm(rank[0])+" ranks first overall and the spreadsheet is number "+pos+".")
-    + (both.length ? " It leads "+join(both)+" at both managing and forecasting." : "") + (rest.length ? " "+rest.join(" ") : "");
+    + (both.length ? (pos===1 ? " It" : " The spreadsheet")+" leads "+join(both)+" at both managing and forecasting." : "") + (rest.length ? " "+rest.join(" ") : "");
 })();
 
 

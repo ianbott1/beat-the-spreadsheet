@@ -227,13 +227,15 @@ top of hockey's forecasting table, above the spreadsheet's 0.242, on five picks 
 show `3/5`, but a reader scanning the table reads the order, not the denominator. Ian chose to hide it.
 
 The mechanism is a `guest:true` flag on the benchmark row, which `league.js` skips when it builds the
-forecasting table. Three things follow from doing it that way:
+forecasting table. Four things follow from doing it that way:
 
 - **The data stays in `data.js`**, so `check-data.js` goes on recomputing the row from the cards every week
   and will catch it drifting, exactly as it does for Instinct and the consensus rows. A row that renders
   nowhere is the easiest kind to let rot; this one is still checked.
 - **The guest keeps its column in "Every card, every week."** It files cards, so its picks belong in the
   grid. Only the season ranking excludes it.
+- **It is left off the "Who is rising" chart too** (22 December). Its short line drew above everyone's in
+  hockey's season-to-date view, the same false ranking the table avoids.
 - **Its figures move into the prose.** Both forecasting intros now give the guest's record and Brier in
   words and say it is left out of the table, so nothing is hidden, only unranked. The season claims stay
   scoped to "the eleven forecasters with a full season", and Q3 still says Ergo has no record to rank yet.
@@ -596,7 +598,8 @@ basketball quote all of theirs.
   Checked on 22 December against the data of 7, 14 and 15 December and on a
   ranking with the spreadsheet swapped out of first.
 - **League pages:** with no unscored board, the "This week" section shows the last
-  scored week's results instead of disappearing.
+  scored week's results instead of disappearing. It needs a winner (`w`) on every
+  game, so an exact tie would need code first.
 - **Every game:** the intro names the weeks that have lineups (`ARCH.weeks`,
   football Weeks 2 to 11) and mentions open cards only when there are some.
 - **Forecasting tables:** a benchmark row with `thru:N` is labelled "(to Week N)".

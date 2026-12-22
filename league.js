@@ -114,7 +114,7 @@ function lastWeek(box, L){
    .sort(function(x,y){ return x.r/x.n - y.r/y.n; }).forEach(function(x){
     var d = el("div","wkg"), sp = x.g.picks.espn;
     [x.a,x.z].forEach(function(k,j){ var r = el("div","wkr"+(j?"":" win")); r.appendChild(CG.nameTag(k,L)); r.appendChild(el("span","tn-r",pts[k]==null?"—":pts[k].toFixed(dp))); d.appendChild(r); });
-    var bits = [x.r===x.n ? "All "+x.n+" forecasters picked "+short(x.a)+"." : x.r===0 ? "None of the "+x.n+" forecasters picked "+short(x.a)+"." : x.r+" of "+x.n+" forecasters picked "+short(x.a)+(x.r<x.n/2 ? ", an upset." : ".")];
+    var bits = [x.r===x.n ? "All "+x.n+" forecasters picked "+short(x.a)+"." : x.r===0 ? "None of the "+x.n+" forecasters picked "+short(x.a)+", an upset." : x.r+" of "+x.n+" forecasters picked "+short(x.a)+(x.r<x.n/2 ? ", an upset." : ".")];
     if(sp && x.r<x.n && x.r>0) bits.push(sp[0]==="espn" ? "The spreadsheet took itself at "+sp[1]+"%." : sp[0]===x.a ? "The spreadsheet did, at "+sp[1]+"%." : "The spreadsheet took "+short(sp[0])+" at "+sp[1]+"%.");
     [x.a,x.z].forEach(function(k){ var p = x.g.picks[k]; if(k!=="espn" && p && p[0]!==k) bits.push(short(k)+" picked against itself."); });
     d.appendChild(el("p","wkg-p",bits.join(" "))); box.appendChild(d);
@@ -207,6 +207,9 @@ function trend(box, L){
   var fw = [], fc = {}, fk = keys.slice();
   var bds = (L.boards||[]).filter(function(b){ return b.scored && b.games.every(function(g){ return Object.keys(g.picks).every(function(k){ return g.picks[k][1]!=null; }); }); });
   bds.forEach(function(b){ b.games.forEach(function(g){ Object.keys(g.picks).forEach(function(k){ if(fk.indexOf(k)<0) fk.push(k); }); }); });
+  /* a guest with only a few cards stays off the chart for the same reason it stays out of the table */
+  var guests = (L.benchmarks||[]).filter(function(b){ return b.guest; }).map(function(b){ return b.name; });
+  fk = fk.filter(function(k){ return guests.indexOf(CG.teamName(k,L))<0; });
   fk.forEach(function(k){ fc[k] = []; });
   bds.forEach(function(b){ fw.push(Number(String(b.wk).replace(/\D/g,"")));
     fk.forEach(function(k){ var s = 0, n = 0; b.games.forEach(function(g){ var p = g.picks[k]; if(!p || !g.w) return; var c = p[1]/100, hit = p[0]===g.w ? 1 : 0; s += Math.pow(c-hit,2); n++; }); fc[k].push(n ? s/n : null); }); });

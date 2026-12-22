@@ -140,5 +140,5 @@ h2{font-size:clamp(1.8rem,2.8vw,2.5rem);line-height:1.02}
   .games-t > tbody > tr > td.empty{display:block}
   .box > div{padding:14px 12px;overflow-x:auto}
   .box h4{flex-wrap:wrap;gap:4px 10px}
-  .lu td.best{padding-left:8px;padding-right:0}
+  .lu td.best{padding-left:8px!important} /* v2.css zeroes every .detail cell with !important */
 }
