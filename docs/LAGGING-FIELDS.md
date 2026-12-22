@@ -542,13 +542,12 @@ elements rendered are the Q1-Q4 verdicts on study.html.
 Q4 and the "Does skill carry from one sport to another?" table use Spearman
 rank correlation **over every team in both leagues of the pair, the ESPN
 control included (n = 10), ranking within that pair, not across all twelve.**
-Getting any of those three wrong changes the answer: nine models without the
-control gives 0.60 where the site says 0.71, and ranking across all twelve
-teams gives 0.76 where it says 0.71.
 
-The "Are the best managers also the best forecasters?" figure uses the same
-method on the overall `lb.js` ranks: 0.71 for the ten teams in all three
-sports, 0.76 counting the two basketball-only entrants.
+The "Are the best managers also the best forecasters?" figure is a different
+statistic: managing against forecasting, on the overall `lb.js` ranks. It is
+0.71 for the ten teams in all three sports and 0.76 counting the two
+basketball-only entrants. Both choices matter there: leaving out the control
+gives 0.60, and ranking the ten across all twelve teams does not give 0.71.
 
 Measured 22 December 2026, unchanged by football Week 15 (it moved no team's
 rank at either job):
@@ -565,13 +564,51 @@ rank at either job):
 over `confBoards`, the boards where every card carries a confidence. Football's
 Week 3 cards have none, so the tally runs over 13 boards and the Brier over 12.
 A history script that ignores this reports a pooled Brier of 0.2558 where the
-site stores 0.248, and invents a crossing of the 0.250 line that never happened.
+site stores 0.248, and so gets the history of the 0.250 line wrong.
 
 The majority row has a second trap: a tied vote states no pick, so it is skipped
 from the majority denominator but still counted in the pooled one. That is why
 the two rows can show different tallies.
 
 Football's pooled row has been under 0.250 after Weeks 4, 9, 10, 11 and 15. It
-is not a first, and prose must not call it one. Regenerate the history with the
-script in this repo's history, or recompute it over `confBoards` before writing
-any claim of the form "the first time".
+is not a first, and prose must not call it one. No script in the repo
+prints that history: recompute it over `confBoards` before writing any claim of
+the form "the first time".
+
+## The false-claim log stopped in the opening weeks
+
+Found 22 December 2026. `counts.fabrications` (10 football, 10 hockey, 22
+basketball) and `errors[]` have not changed in any commit since 11 November. The
+latest entries are football Week 7, hockey Week 4 and basketball Week 2, and no
+round file carries false claims, so a weekly update cannot move them. The home
+page used to say "Every week. 42 confirmed false claims so far". It now says how
+far the log runs, taking the week from the entries themselves, so it corrects
+itself if the log is extended. Void bids are counted every week.
+
+Football counts 10 fabrications but quotes 4 of them in `errors[]`; hockey and
+basketball quote all of theirs.
+
+## Sentences the pages now work out for themselves
+
+- **Home:** the short answer under the intro, the exceptions in "best managers"
+  (a gap of four places or more, the same rule that thickens the chart line), the
+  strongest cross-sport link, the weeks costed, and who bids on rostered players.
+  Checked on 22 December against the data of 7, 14 and 15 December and on a
+  ranking with the spreadsheet swapped out of first.
+- **League pages:** with no unscored board, the "This week" section shows the last
+  scored week's results instead of disappearing.
+- **Every game:** the intro names the weeks that have lineups (`ARCH.weeks`,
+  football Weeks 2 to 11) and mentions open cards only when there are some.
+- **Forecasting tables:** a benchmark row with `thru:N` is labelled "(to Week N)".
+  The points-for rows stop at football Week 12, hockey Week 8 and basketball
+  Week 6. Change `thru` if they are ever extended.
+
+Still typed by hand, and still to be re-read each week: every league-page lede,
+standings note and card, and the Q1 to Q4 details in data.js.
+
+## Phones
+
+Below 640px the charts redraw at the screen's real width (`CG.fitDraw`) and the
+tables tighten; the rules are at the end of paper.css. `og.png` is the link
+preview image and carries no figures on purpose. If paper.css changes, bump its
+own `?v=` on all six pages (it is at 3).
