@@ -732,7 +732,17 @@ function errorBars(L, fabId, voidId){
   document.getElementById(voidId).appendChild(barChart(countRows(L, L.counts.voidClaims||[], "void claim", ["espn"]),{max:mx(L.counts.voidClaims||[])}));
 }
 
+/* Charts are drawn 900 units wide on a desktop. On a phone that shrinks their text past
+   reading, so below 640px a chart is redrawn at its real width instead. */
+function fitDraw(svg, draw){
+  var width = function(){ var w = svg.getBoundingClientRect().width || 900; return w<640 ? Math.max(280,Math.round(w)) : 900; };
+  var cur = width(); draw(cur, cur<900);
+  window.addEventListener("resize",function(){ var w = width(); if(w!==cur){ cur = w; draw(cur, cur<900); } });
+  return function(){ draw(cur, cur<900); };
+}
+
 window.CG = {
+  fitDraw:fitDraw,
   el:el, team:team, teamName:teamName, pct:pct, sigil:sigil, nameTag:nameTag, markSvg:markSvg,
   statusPill:statusPill, barChart:barChart, dumbbell:dumbbell, scatter:scatter,
   spark:spark, cellBar:cellBar, bindTip:bindTip, sortable:sortable, collapseAfter:collapseAfter, boardsExplorer:boardsExplorer, raceChart:raceChart, rosterExplorer:rosterExplorer, ledgerTable:ledgerTable, devTable:devTable, countRows:countRows,

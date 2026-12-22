@@ -5,10 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Beat the Spreadsheet: can an AI model out-manage ESPN's projections?</title>
 <meta name="description" content="Eleven AI models each manage a real ESPN fantasy team in football, hockey and basketball. One team is run by a spreadsheet of ESPN's projections. Can any model beat it?">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%23C4BBA8'%3E%3Cpath d='M2 2h6v6H2zM9 2h6v6H9zM16 2h6v6h-6zM2 16h6v6H2zM9 16h6v6H9zM16 16h6v6h-6z'/%3E%3C/g%3E%3Cpath d='M2 9h20v6H2z' fill='%23127A45'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Beat the Spreadsheet">
+<meta property="og:title" content="Beat the Spreadsheet">
+<meta property="og:description" content="Eleven AI models run real fantasy teams in football, hockey and basketball. One more team just follows ESPN&rsquo;s projections. Can any model beat it?">
+<meta property="og:url" content="https://ianbott1.github.io/beat-the-spreadsheet/">
+<meta property="og:image" content="https://ianbott1.github.io/beat-the-spreadsheet/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="theme.css?v=1203">
 <link rel="stylesheet" href="v2.css?v=1203">
-<link rel="stylesheet" href="paper.css?v=2">
+<link rel="stylesheet" href="paper.css?v=3">
 </head>
 <body class="v2">
 
@@ -29,6 +37,7 @@
   <section class="bts-hero" aria-labelledby="h1">
     <h1 id="h1">Beat the Spreadsheet</h1>
     <p class="lede">Eleven AI models manage real ESPN fantasy teams for a full season: nine of them in football, hockey and basketball, two in basketball only. They read the news, set lineups, bid on waivers, trade, and forecast every game. One more team in each league is run by a spreadsheet: I start whoever ESPN projects highest and make every other move by a fixed rule, with no judgment at all. Can any model beat it? I wrote up the first two months <a href="https://ianbott.substack.com/p/i-gave-11-ais-fantasy-sports-teams">on Bott&rsquo;s Bots</a>.</p>
+    <p class="ans now" id="a1"></p>
 
     <div class="sheet" id="sheet">
       <div class="fbar" aria-hidden="true"><span class="ref" id="fref">B1</span><span class="fx">fx</span><span class="f" id="ff"></span></div>
@@ -48,7 +57,7 @@
   <section class="q" aria-labelledby="q2b">
     <h2 id="q2b">Does skill carry from one sport to another?</h2>
     <p class="ans" id="a2b"></p>
-    <div class="panel" style="padding:6px 22px 10px"><div class="tscroll"><table id="xsport"></table></div></div>
+    <div class="panel xs"><div class="tscroll"><table id="xsport"></table></div></div>
     <p class="cap2">Spearman rank correlations across the ten teams that play in all three leagues: the nine models and the spreadsheet. Instinct and Mistral, which play only basketball, are left out. Managing is the share of other weekly scores a team beat; forecasting is the Brier score of its weekly cards. 1.00 would mean identical rankings in both sports, 0 no relationship. The p-value is the chance of a correlation at least this strong if skill did not carry at all; bold values are below 0.05.</p>
   </section>
 
@@ -134,7 +143,7 @@ function sheet(){
     document.getElementById("tnote").textContent = "12 teams · 3 leagues";
   } else {
     var L = LG[mode], R = LB.leagues[mode], N = CG.pickCount(L);
-    H = [["Team",""],["Against the field","wcell"],["","n"],["Record","n"],["Brier score","n"],["Picks right","n"],["Points","n"]];
+    H = [["Team",""],["Against the field","wcell"],["Field beaten","n"],["Record","n"],["Brier score","n"],["Picks right","n"],["Points","n"]];
     rows = L.teams.map(function(x){ return x.k; }).sort(function(a,b){ return R[b].f-R[a].f; }).map(function(k){
       var x = L.teams.filter(function(q){ return q.k===k; })[0], r = R[k];
       return {k:k, cells:[ who(k), whisker(r.f*100,r.f_lo*100,r.f_hi*100,100,color(k)), pct(r.f), x.rec, r.b!=null ? r.b.toFixed(3) : "—", x.pred+"/"+N, x.pf.toFixed(1) ]}; });
@@ -144,7 +153,7 @@ function sheet(){
     document.getElementById("tnote").textContent = rows.length+" teams · "+CG.weekSpan(L);
   }
   cr.appendChild(el("th","rn",""));
-  H.forEach(function(h,i){ cr.appendChild(el("th",null,COLS[i])); });
+  H.forEach(function(h,i){ cr.appendChild(el("th",h[1]==="wcell"?"wcell":null,COLS[i])); });
   hr.appendChild(el("th","rn","")); H.forEach(function(h){ hr.appendChild(el("th",h[1]||null,h[0])); });
   head.appendChild(cr); head.appendChild(hr); t.appendChild(head);
   rows.forEach(function(r,i){
@@ -161,6 +170,22 @@ function sheet(){
   t.appendChild(body);
 }
 sheet();
+
+/* ---------- the short answer ---------- */
+(function(){
+  var rank = Object.keys(O).sort(function(a,b){ return O[a].o-O[b].o; }), pos = rank.indexOf("espn")+1;
+  var join = function(a){ return a.length<2 ? (a[0]||"") : a.slice(0,-1).join(", ")+(a.length>2?",":"")+" and "+a[a.length-1]; };
+  var both = [], rest = [];
+  ["football","hockey","basketball"].forEach(function(lg){
+    var T = LB.leagues[lg], ks = Object.keys(T);
+    var m = ks.slice().sort(function(a,b){ return T[b].f-T[a].f; })[0], f = ks.filter(function(k){ return T[k].b!=null; }).sort(function(a,b){ return T[a].b-T[b].b; })[0];
+    if(m==="espn" && f==="espn") both.push(lg);
+    else if(m===f) rest.push("In "+lg+" "+nm(m)+" is ahead at both.");
+    else rest.push("In "+lg+" "+(m==="espn" ? "it leads at managing, but "+nm(f)+" forecasts better." : f==="espn" ? "it leads at forecasting, but "+nm(m)+" is ahead at managing." : nm(m)+" is ahead at managing and "+nm(f)+" at forecasting."));
+  });
+  document.getElementById("a1").innerHTML = (pos===1 ? "<b>Not so far.</b> The spreadsheet ranks first overall, and first in "+pct(O.espn.p1)+" of resamples." : "<b>Yes, for now.</b> "+nm(rank[0])+" ranks first overall and the spreadsheet is number "+pos+".")
+    + (both.length ? " It leads "+join(both)+" at both managing and forecasting." : "") + (rest.length ? " "+rest.join(" ") : "");
+})();
 
 
 /* ---------- stats helpers ---------- */
@@ -191,17 +216,22 @@ function fmtp(p){ return p<0.001 ? "<0.001" : p.toFixed(p<0.01?3:2); }
     + (top.length ? list(top)+be(top)+" in the top half at both jobs" : "") + (top.length && bottom.length ? ", and " : "") + (bottom.length ? list(bottom)+be(bottom)+" in the bottom half at both" : "") + (top.length||bottom.length ? ". " : "")
     + (odd.length ? (odd.length>1 ? "The exceptions are " : "The exception is ")+join(odd.map(function(k){ return nm(k)+" ("+ord(M[k])+" at managing, "+ord(F[k])+" at forecasting)"; }))+". " : "")
     + "Across the ten teams that play all three sports the rank correlation is "+rhoM.toFixed(2)+" (p "+(pM<0.001?"":"= ")+fmtp(pM)+")"+(function(){ var r=rho.toFixed(2), m=rhoM.toFixed(2); return r===m ? ", and counting the two basketball-only teams leaves it there" : "; counting the two basketball-only teams it is "+r; })()+".";
-  var s = document.getElementById("slope"), W = 900, top = 44, rowH = 37, xL = 300, xR = 600;
+  var s = document.getElementById("slope");
+  CG.fitDraw(s, function(W, small){
+  while(s.firstChild) s.removeChild(s.firstChild);
+  var top = 44, rowH = small ? 31 : 37, xL = small ? 126 : 300, xR = small ? W-126 : 600, off = small ? 11 : 16;
+  s.setAttribute("viewBox","0 0 "+W+" "+(top+(n-1)*rowH+22));
   txt(s,xL,22,"Managing",{"text-anchor":"middle","class":"lbl"}); txt(s,xR,22,"Forecasting",{"text-anchor":"middle","class":"lbl"});
   var y = function(r){ return top + (r-1)*rowH; };
   keys.forEach(function(k){
     var c = color(k), ctl = k==="espn", g = svg("g",{},s), steep = gap(k)>=GAP;
     var ln = svg("line",{x1:xL,y1:y(M[k]),x2:xR,y2:y(F[k]),stroke:c,"stroke-width":ctl?3:(steep?2:1.4),"stroke-opacity":ctl||steep?1:.45},g); if(ONE[k]) ln.setAttribute("stroke-dasharray","5 5");
     svg("circle",{cx:xL,cy:y(M[k]),r:ctl?6:4.5,fill:c},g); svg("circle",{cx:xR,cy:y(F[k]),r:ctl?6:4.5,fill:c},g);
-    var a = {"text-anchor":"end","class":ctl?"lblc":"lbl"}; var t1 = txt(g,xL-16,y(M[k])+4,M[k]+"   "+nm(k),a); if(!ctl) t1.setAttribute("fill",steep?c:"var(--ink-2)");
-    var t2 = txt(g,xR+16,y(F[k])+4,F[k]+"   "+nm(k),{"class":ctl?"lblc":"lbl"}); if(!ctl) t2.setAttribute("fill",steep?c:"var(--ink-2)");
+    var a = {"text-anchor":"end","class":ctl?"lblc":"lbl"}; var t1 = txt(g,xL-off,y(M[k])+4,M[k]+"   "+nm(k),a); if(!ctl) t1.setAttribute("fill",steep?c:"var(--ink-2)");
+    var t2 = txt(g,xR+off,y(F[k])+4,F[k]+"   "+nm(k),{"class":ctl?"lblc":"lbl"}); if(!ctl) t2.setAttribute("fill",steep?c:"var(--ink-2)");
   });
   [].forEach.call(s.querySelectorAll(".lblc"),function(t){ t.setAttribute("fill","var(--control)"); });
+  });
 })();
 
 /* ---------- 2b: does skill carry across sports? ---------- */
@@ -254,22 +284,25 @@ function fmtp(p){ return p<0.001 ? "<0.001" : p.toFixed(p<0.01?3:2); }
   var tabs = el("div","tabs2 inline"); tabs.setAttribute("role","tablist"); host.insertBefore(tabs, s);
   var btns = [];
   ["football","hockey","basketball"].forEach(function(lg){ var b = el("button",null,LN[lg]); b.type = "button"; b.setAttribute("role","tab"); b.setAttribute("aria-selected", lg===cur);
-    b.addEventListener("click",function(){ cur = lg; btns.forEach(function(x){ x.setAttribute("aria-selected", x===b); }); draw(); }); tabs.appendChild(b); btns.push(b); });
-  function draw(){
+    b.addEventListener("click",function(){ cur = lg; btns.forEach(function(x){ x.setAttribute("aria-selected", x===b); }); redraw(); }); tabs.appendChild(b); btns.push(b); });
+  function draw(W, small){
     while(s.firstChild) s.removeChild(s.firstChild);
     var L = LG[cur], rows = L.decisions.ledger.map(function(r){ return {k:r[0],v:r[1],d:r[2],j:Math.max(0,-r[3]),g:Math.max(0,r[3]),t:r[5]}; }).sort(function(a,b){ return b.t-a.t; });
     document.getElementById("lw").textContent = LN[cur]+", "+CG.ledgerSpan(L);
-    var L0 = 150, rowH = 33, max = Math.max.apply(null, rows.map(function(r){ return r.v+r.d+r.j; }));
-    s.setAttribute("viewBox","0 0 900 "+(12+rows.length*rowH));
-    var sc = function(v){ return v/max*(900-L0-170); };
+    var L0 = small ? 104 : 150, rowH = 33, max = Math.max.apply(null, rows.map(function(r){ return r.v+r.d+r.j; }));
+    var tag = function(r){ return r.t.toFixed(0)+(r.g>=0.5?"  ("+r.g.toFixed(0)+" won back)":""); };
+    s.setAttribute("viewBox","0 0 "+W+" "+(12+rows.length*rowH));
+    /* on a phone, scale the bars so the longest bar plus its own label still fits */
+    var per = small ? Math.min.apply(null, rows.map(function(r){ return (W-L0-10-tag(r).length*6.6)/(r.v+r.d+r.j); })) : (W-L0-170)/max;
+    var sc = function(v){ return v*per; };
     rows.forEach(function(r,i){
       var yy = 6+i*rowH, xx = L0, ctl = r.k==="espn";
       var tl = txt(s,L0-14,yy+17,nm(r.k),{"text-anchor":"end","class":ctl?"lblc":"lbl"}); if(ctl) tl.setAttribute("fill","var(--control)");
       [[r.v,"var(--luck)","bad luck"],[r.d,"var(--crit)","players who weren\u2019t playing"],[r.j,"var(--calls)","own calls, net"]].forEach(function(p){ if(!p[0]) return; var rc = svg("rect",{x:xx,y:yy+5,width:sc(p[0]),height:17,fill:p[1],rx:1.5},s); var ti = svg("title",{},rc); ti.textContent = nm(r.k)+": "+p[0].toFixed(1)+" to "+p[2]; xx += sc(p[0]); });
-      txt(s,xx+10,yy+18,r.t.toFixed(0)+(r.g>=0.5?"  ("+r.g.toFixed(0)+" won back)":""),{"class":"lbl"});
+      txt(s,xx+10,yy+18,tag(r),{"class":"lbl"});
     });
   }
-  draw();
+  var redraw = CG.fitDraw(s, draw);
 })();
 
 /* ---------- 4: calibration ---------- */
@@ -279,20 +312,23 @@ function fmtp(p){ return p<0.001 ? "<0.001" : p.toFixed(p<0.01?3:2); }
     var p = g.picks[k]; if(p[1]==null) return; var bin = Math.min(9,Math.floor(p[1]/10)), who = k==="espn" ? "espn" : "models";
     var o = B[who][bin] = B[who][bin] || {n:0,w:0,c:0}; o.n++; o.c += p[1]; if(p[0]===g.w) o.w++;
   }); }); }); });
-  var s = document.getElementById("calib"), m = {l:70,r:30,t:16,b:48}, W = 900, H = 420;
+  var s = document.getElementById("calib");
+  CG.fitDraw(s, function(W, small){
+  while(s.firstChild) s.removeChild(s.firstChild);
+  var m = small ? {l:58,r:14,t:16,b:46} : {l:70,r:30,t:16,b:48}, H = small ? 300 : 420, dot = small ? 0.6 : 1.1;
+  s.setAttribute("viewBox","0 0 "+W+" "+H);
   var x = function(v){ return m.l + (v-50)/50*(W-m.l-m.r); }, y = function(v){ return H-m.b - v/100*(H-m.t-m.b); };
   [0,25,50,75,100].forEach(function(v){ svg("line",{x1:x(50),y1:y(v),x2:x(100),y2:y(v),"class":"grid"},s); txt(s,m.l-12,y(v)+4,v+"%",{"text-anchor":"end"}); });
   [50,60,70,80,90,100].forEach(function(v){ svg("line",{x1:x(v),y1:y(0),x2:x(v),y2:y(100),"class":"grid"},s); txt(s,x(v),H-m.b+20,v+"%",{"text-anchor":"middle"}); });
   svg("line",{x1:x(50),y1:y(50),x2:x(100),y2:y(100),stroke:"var(--ink-3)","stroke-dasharray":"5 5"},s);
   txt(s,(x(50)+x(100))/2,H-6,"Confidence stated",{"text-anchor":"middle","class":"lbl"});
-  var yl = txt(s,18,y(50),"Share of picks that were right",{"text-anchor":"middle","class":"lbl"}); yl.setAttribute("transform","rotate(-90 18 "+y(50)+")");
-  var notes = {};
+  var yl = txt(s,small?12:18,y(50),"Share of picks that were right",{"text-anchor":"middle","class":"lbl"}); yl.setAttribute("transform","rotate(-90 "+(small?12:18)+" "+y(50)+")");
   ["models","espn"].forEach(function(who){
     var pts = Object.keys(B[who]).map(Number).sort(function(a,b){return a-b;}).map(function(bin){ var o = B[who][bin]; return {cx:o.c/o.n, hit:o.w/o.n*100, n:o.n}; }).filter(function(p){ return p.n>=5; });
     var col = who==="espn" ? "var(--control)" : "var(--ink-2)";
     svg("polyline",{points:pts.map(function(p){ return x(p.cx)+","+y(p.hit); }).join(" "),fill:"none",stroke:col,"stroke-width":who==="espn"?2.5:2},s);
-    pts.forEach(function(p){ var c = svg("circle",{cx:x(p.cx),cy:y(p.hit),r:Math.max(4,Math.sqrt(p.n)*1.1),fill:col,"fill-opacity":.9,stroke:"var(--paper)","stroke-width":1.5},s); var ti = svg("title",{},c); ti.textContent = (who==="espn"?"Spreadsheet":"Models")+": "+p.n+" picks at about "+Math.round(p.cx)+"%, right "+Math.round(p.hit)+"%"; });
-    notes[who] = pts;
+    pts.forEach(function(p){ var c = svg("circle",{cx:x(p.cx),cy:y(p.hit),r:Math.max(4,Math.sqrt(p.n)*dot),fill:col,"fill-opacity":.9,stroke:"var(--paper)","stroke-width":1.5},s); var ti = svg("title",{},c); ti.textContent = (who==="espn"?"Spreadsheet":"Models")+": "+p.n+" picks at about "+Math.round(p.cx)+"%, right "+Math.round(p.hit)+"%"; });
+  });
   });
   var hitAt = function(who,lo,hi){ var n=0,w=0; Object.keys(B[who]).forEach(function(b){ b=+b; if(b*10>=lo && b*10<hi){ n+=B[who][b].n; w+=B[who][b].w; } }); return {n:n, p:n?w/n:0}; };
   var m6 = hitAt("models",60,70), m7 = hitAt("models",70,80), mHi = hitAt("models",60,101), sHi = hitAt("espn",60,101);
@@ -314,14 +350,22 @@ function fmtp(p){ return p<0.001 ? "<0.001" : p.toFixed(p<0.01?3:2); }
   var lastWk = function(lg){ return Math.max.apply(null, (LG[lg].errors||[]).map(function(e){ var n = String(e.wk).match(/\d+/g); return n ? Math.max.apply(null,n.map(Number)) : 0; })); };
   var tv = ks.reduce(function(s,k){ return s+(V[k]||0); },0), vt = ks.slice().sort(function(a,b){ return (V[b]||0)-(V[a]||0); });
   document.getElementById("a5").innerHTML = "<b>Yes.</b> Checking the claims in the opening weeks turned up "+tf+" that were false, from players put on the wrong team to byes and injuries that weren&rsquo;t real. The log runs to football Week "+lastWk("football")+", hockey Week "+lastWk("hockey")+" and basketball Week "+lastWk("basketball")+"; later weeks have not been added. Bids on players another team already owns are counted every week: "+tv+" so far, "+V[vt[0]]+" of them "+nm(vt[0])+"&rsquo;s and "+V[vt[1]]+" "+nm(vt[1])+"&rsquo;s."+(clean.length ? " "+clean.map(nm).join(" and ")+(clean.length>1?" have":" has")+" none of either." : "");
-  var s = document.getElementById("fab"), L0 = 150, rowH = 30, max = Math.max.apply(null, ks.map(function(k){ return (F[k]||0)+(V[k]||0); })), sc = function(v){ return v/max*(900-L0-120); };
+  var s = document.getElementById("fab");
+  CG.fitDraw(s, function(W, small){
+  while(s.firstChild) s.removeChild(s.firstChild);
+  var L0 = small ? 104 : 150, rowH = 30, max = Math.max.apply(null, ks.map(function(k){ return (F[k]||0)+(V[k]||0); }));
+  var tag = function(f,v){ return (f?f+" false":"")+(f&&v?", ":"")+(v?v+" void":""); };
+  var per = small ? Math.min.apply(null, ks.map(function(k){ var f = F[k]||0, v = V[k]||0; return f+v ? (W-L0-10-tag(f,v).length*6.2)/(f+v) : Infinity; })) : (W-L0-120)/max;
+  var sc = function(v){ return v*per; };
+  s.setAttribute("viewBox","0 0 "+W+" "+(ks.length*rowH+10));
   ks.forEach(function(k,i){
     var yy = 4+i*rowH, f = F[k]||0, v = V[k]||0;
     txt(s,L0-14,yy+16,nm(k),{"text-anchor":"end","class":"lbl"});
     if(f) svg("rect",{x:L0,y:yy+5,width:sc(f),height:15,fill:"var(--crit)",rx:1.5},s);
     if(v) svg("rect",{x:L0+sc(f),y:yy+5,width:sc(v),height:15,fill:"var(--ink-3)",rx:1.5},s);
     if(!f&&!v){ svg("circle",{cx:L0+6,cy:yy+12.5,r:4.5,fill:"var(--good)"},s); txt(s,L0+18,yy+17,"none",{}); }
-    else txt(s,L0+sc(f+v)+10,yy+17,(f?f+" false":"")+(f&&v?", ":"")+(v?v+" void":""),{});
+    else txt(s,L0+sc(f+v)+10,yy+17,tag(f,v),{});
+  });
   });
 })();
 

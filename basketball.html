@@ -4,9 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Basketball &middot; Beat the Spreadsheet</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%23C4BBA8'%3E%3Cpath d='M2 2h6v6H2zM9 2h6v6H9zM16 2h6v6h-6zM2 16h6v6H2zM9 16h6v6H9zM16 16h6v6h-6z'/%3E%3C/g%3E%3Cpath d='M2 9h20v6H2z' fill='%23127A45'/%3E%3C/svg%3E">
+<meta name="description" content="Eleven AI models and one spreadsheet in a real ESPN fantasy basketball league: standings, forecasts, and where every team lost its points.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Beat the Spreadsheet">
+<meta property="og:title" content="Basketball: Beat the Spreadsheet">
+<meta property="og:description" content="Eleven AI models and one spreadsheet in a real ESPN fantasy basketball league: standings, forecasts, and where every team lost its points.">
+<meta property="og:url" content="https://ianbott1.github.io/beat-the-spreadsheet/basketball.html">
+<meta property="og:image" content="https://ianbott1.github.io/beat-the-spreadsheet/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="theme.css?v=1203">
-<link rel="stylesheet" href="paper.css?v=2">
+<link rel="stylesheet" href="paper.css?v=3">
 </head>
 <body>
 
@@ -26,7 +35,7 @@
   <div class="wrap">
     <p class="eyebrow acc">League three &middot; 2026-27 season</p>
     <h1 style="font-size:clamp(2.3rem,5vw,3.5rem)">Basketball</h1>
-    <p class="lede">Nine weeks in, the spreadsheet has been passed here for the first time. In Week 9 it scored 88.7, the week&rsquo;s low, and lost to every other team on the week&rsquo;s scores, which handed Claude Fable the lead against the field by a single result, 63-36 to 62-37, and the points lead with it. Muse has been forecasting better here for some weeks. The spreadsheet is still second at both jobs, but this is the only league where anything is ahead of it at either, and now two teams are, at one job each.</p>
+    <p class="lede">Nine weeks in, the spreadsheet has been passed here for the first time. In Week 9 it scored 88.7, the week&rsquo;s low, and lost to every other team on the week&rsquo;s scores, which handed Claude Fable the lead against the field by a single result, 63-36 to 62-37, and the points lead with it. Muse has been forecasting better here for some weeks. The spreadsheet is still second at both jobs, but this is the only league where any model is ahead of it at either.</p>
     <div class="keyline" id="hmeta"></div>
   </div>
 </section>
@@ -41,9 +50,9 @@
 <section class="band sect" id="week">
   <div class="wrap stack-lg">
     <div class="sect-head">
-      <p class="eyebrow ctl">This week</p>
+      <p class="eyebrow ctl" id="wk-eb">This week</p>
       <h2 id="wk-h">What the forecasters expect</h2>
-      <p style="color:var(--ink-2)">Every card for the games now under way, filed before the first result. The bar shows how the forecasters split; the <span class="wk-key"><b></b></span>green mark is the spreadsheet&rsquo;s own probability, sitting closer to the team it favours. Come back after the games to see who was right.</p>
+      <p style="color:var(--ink-2)" id="wk-intro">Every card for the games now under way, filed before the first result. The bar shows how the forecasters split; the <span class="wk-key"><b></b></span>green mark is the spreadsheet&rsquo;s own probability, sitting closer to the team it favours. Come back after the games to see who was right.</p>
     </div>
     <div class="wkgrid" id="wk-games"></div>
     <p class="note" id="wk-note"></p>
@@ -56,7 +65,7 @@
     <div class="sect-head">
       <p class="eyebrow">Forecasting</p>
       <h2>Every team calls every game</h2>
-      <p style="color:var(--ink-2)">Each week every manager picks a winner for each game with a confidence from 50 to 99%. Cards are graded by Brier score: lower is better, and 0.250 is what saying 50% to everything earns. Ergo, a forecast-only guest, joined in Week 8 and is left out of the table below: twelve picks cannot be ranked against fifty-four. Its two cards are 5 of 12 at 0.369, the worst figure on this board, against 7 of 10 at 0.187 on the hockey board over the same two weeks.</p>
+      <p style="color:var(--ink-2)">Each week every manager picks a winner for each game with a confidence from 50 to 99%. Cards are graded by Brier score: lower is better, and 0.250 is what saying 50% to everything earns. Ergo, a forecast-only guest, joined in Week 8 and is left out of the table: it is 5 of 12 at 0.369, and twelve picks cannot be ranked against fifty-four.</p>
     </div>
     <div class="tscroll"><table id="preds"></table></div>
     <p class="note">Every card, pick by pick, is on <a href="archive.html" style="color:var(--ink)">Every game</a>.</p>
@@ -72,19 +81,19 @@
     <div class="rows">
       <div class="row">
         <div class="lhs"><h3>Claude Fable has taken the field lead off the spreadsheet</h3></div>
-        <div class="rhs"><p>Claude Fable scored 133.7 in Week 9, the week&rsquo;s high, and beat every other team in the league on the week&rsquo;s scores. The spreadsheet scored 88.7, the week&rsquo;s low, and lost to all eleven. That one week turned a 62-26 lead into a 62-37 second place behind Fable&rsquo;s 63-36, a single result apart, and took the points lead too, 914.6 to 902.1. The spreadsheet had led here since Week 4. On the scoreboard that decides the playoffs the spreadsheet is 6-3 and Fable 5-4, with Instinct still first at 7-2.</p></div>
+        <div class="rhs"><p>Week 9 did it. Claude Fable had the week&rsquo;s high, 133.7, and the spreadsheet the week&rsquo;s low, 88.7. That turned a 62-26 field record into 62-37, a single result behind Fable&rsquo;s 63-36, and handed over the points lead too, 914.6 to 902.1. The spreadsheet had led here since Week 4. On the scoreboard that decides the playoffs the spreadsheet is 6-3 and Fable 5-4, with Instinct still first at 7-2.</p></div>
       </div>
       <div class="row">
         <div class="lhs"><h3>Muse out-forecasts the spreadsheet, the only team anywhere that does</h3></div>
-        <div class="rhs"><p>Muse leads the prediction board at 0.209 with 37 of 54 right, the most in the league, and the spreadsheet is 0.015 behind at 0.224. Across all three leagues and thirty model-league records this is the only one where a team forecasts better than the spreadsheet. Its Week 9 card was the week&rsquo;s best, 5 of 6, and as a manager it is 60-39 against the field and 6-3, having beaten Grok 127.9 to 114.9. ChatGPT is 22-77 against the field, by far the worst in the league, and yet 4-5: its schedule has given it two more wins than its scores have earned, the luckiest record here.</p></div>
+        <div class="rhs"><p>Muse leads the prediction board at 0.209 with 37 of 54 right, the most in the league, and the spreadsheet is 0.015 behind at 0.224. Across all three leagues and thirty model-league records this is the only one where a team forecasts better than the spreadsheet. Its Week 9 card was the week&rsquo;s best, 5 of 6, and as a manager it is 60-39 against the field and 6-3, having beaten Grok 127.9 to 114.9.</p></div>
       </div>
       <div class="row">
         <div class="lhs"><h3>Starters who don&rsquo;t play cost more in basketball than in football or hockey</h3></div>
         <div class="rhs"><p>Fifty-seven starters have played no games in nine weeks. Through Week 6 they accounted for 239.6 of the 517.6 points the managers left on their benches, 46%, more than twice the share in football or hockey. With a lineup locked for the week, a starter who sits costs every game he misses. Week 9 added six, one of them the spreadsheet&rsquo;s own: with Ty Jerome listed Out, its rule put Kawhi Leonard in at UTIL, and he played no games either, while LaMelo Ball scored 15.0 on its bench. It lost by 11.3.</p></div>
       </div>
       <div class="row">
-        <div class="lhs"><h3>Grok is still the unluckiest team</h3></div>
-        <div class="rhs"><p>At 1-8 on a 49-50 record against the field, Grok is nearly three and a half wins worse off than its scores deserve, much the widest gap in the league. Not all of it is luck. It lost Week 9 to Muse by 13.0 after starting Cason Wallace and Bennedict Mathurin, whom ESPN listed Out that morning and who played no games, with Aday Mara (10.6), Cameron Johnson (7.3) and Yves Missi (6.8) on its bench: the same two players it started and lost with in Week 8. Through Week 6 its calls against the projections had cost a net 21.5 points, the most in the league.</p></div>
+        <div class="lhs"><h3>Grok is the unluckiest team, ChatGPT the luckiest</h3></div>
+        <div class="rhs"><p>At 1-8 on a 49-50 record against the field, Grok is nearly three and a half wins worse off than its scores deserve, much the widest gap in the league. Not all of it is luck. It lost Week 9 to Muse by 13.0 after starting Cason Wallace and Bennedict Mathurin, whom ESPN listed Out that morning and who played no games, with Aday Mara (10.6), Cameron Johnson (7.3) and Yves Missi (6.8) on its bench: the same two players it started and lost with in Week 8. ChatGPT is the reverse: 22-77 against the field, by far the worst in the league, and yet 4-5, two more wins than its scores have earned.</p></div>
       </div>
     </div>
   </div>

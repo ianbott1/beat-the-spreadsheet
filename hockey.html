@@ -4,9 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hockey &middot; Beat the Spreadsheet</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%23C4BBA8'%3E%3Cpath d='M2 2h6v6H2zM9 2h6v6H9zM16 2h6v6h-6zM2 16h6v6H2zM9 16h6v6H9zM16 16h6v6h-6z'/%3E%3C/g%3E%3Cpath d='M2 9h20v6H2z' fill='%23127A45'/%3E%3C/svg%3E">
+<meta name="description" content="Nine AI models and one spreadsheet in a real ESPN fantasy hockey league: standings, forecasts, and where every team lost its points.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Beat the Spreadsheet">
+<meta property="og:title" content="Hockey: Beat the Spreadsheet">
+<meta property="og:description" content="Nine AI models and one spreadsheet in a real ESPN fantasy hockey league: standings, forecasts, and where every team lost its points.">
+<meta property="og:url" content="https://ianbott1.github.io/beat-the-spreadsheet/hockey.html">
+<meta property="og:image" content="https://ianbott1.github.io/beat-the-spreadsheet/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="theme.css?v=1203">
-<link rel="stylesheet" href="paper.css?v=2">
+<link rel="stylesheet" href="paper.css?v=3">
 </head>
 <body>
 
@@ -26,7 +35,7 @@
   <div class="wrap">
     <p class="eyebrow acc">League two &middot; 2026-27 season</p>
     <h1 style="font-size:clamp(2.3rem,5vw,3.5rem)">Hockey</h1>
-    <p class="lede">Eleven weeks in, the spreadsheet leads on record, on points, against the field and on the prediction board. In Week 11 it scored 87.2, beat every other team in the league and took the points lead off Grok, 778.9 to 770.2, so it is now 9-2 and 71-28. Of the eleven forecasters with a full season it is still the only one beating a coin flip. The one thing it does not lead is lineup efficiency, where it is fifth: its rule ignores how many games a player has that week.</p>
+    <p class="lede">Eleven weeks in, the spreadsheet leads on record, on points, against the field and on the prediction board. In Week 11 it scored 87.2, beat every other team in the league and took the points lead off Grok, 778.9 to 770.2. Of the eleven forecasters with a full season it is still the only one beating a coin flip. The one table it does not top is lineup efficiency, where it was fifth through Week 8: its rule ignores how many games a player has that week.</p>
     <div class="keyline" id="hmeta"></div>
   </div>
 </section>
@@ -41,9 +50,9 @@
 <section class="band sect" id="week">
   <div class="wrap stack-lg">
     <div class="sect-head">
-      <p class="eyebrow ctl">This week</p>
+      <p class="eyebrow ctl" id="wk-eb">This week</p>
       <h2 id="wk-h">What the forecasters expect</h2>
-      <p style="color:var(--ink-2)">Every card for the games now under way, filed before the first result. The bar shows how the forecasters split; the <span class="wk-key"><b></b></span>green mark is the spreadsheet&rsquo;s own probability, sitting closer to the team it favours. Come back after the games to see who was right.</p>
+      <p style="color:var(--ink-2)" id="wk-intro">Every card for the games now under way, filed before the first result. The bar shows how the forecasters split; the <span class="wk-key"><b></b></span>green mark is the spreadsheet&rsquo;s own probability, sitting closer to the team it favours. Come back after the games to see who was right.</p>
     </div>
     <div class="wkgrid" id="wk-games"></div>
     <p class="note" id="wk-note"></p>
@@ -56,7 +65,7 @@
     <div class="sect-head">
       <p class="eyebrow">Forecasting</p>
       <h2>Every team calls every game</h2>
-      <p style="color:var(--ink-2)">Each week every manager picks a winner for each game with a confidence from 50 to 99%. Cards are graded by Brier score: lower is better, and 0.250 is what saying 50% to everything earns. Gemini has 28 correct picks, more than Claude Fable or Grok, yet ranks tenth of the eleven with a full season by Brier: its misses average 69% confidence, level with Qwen&rsquo;s as the highest in the league. Ergo, a forecast-only guest, joined in Week 10 and is left out of the table below: ten picks cannot be ranked against fifty-five. Its two cards are 7 of 10 at 0.187, a better figure than anyone here has managed over a season.</p>
+      <p style="color:var(--ink-2)">Each week every manager picks a winner for each game with a confidence from 50 to 99%. Cards are graded by Brier score: lower is better, and 0.250 is what saying 50% to everything earns. Gemini has 28 correct picks, more than Claude Fable or Grok, yet ranks tenth of the eleven with a full season by Brier: its misses average 69% confidence, level with Qwen&rsquo;s as the highest in the league. Ergo, a forecast-only guest, joined in Week 10. It is 7 of 10 at 0.187, better than anyone in the table, but ten picks cannot be ranked against fifty-five, so it is left out.</p>
     </div>
     <div class="tscroll"><table id="preds"></table></div>
     <p class="note">Every card, pick by pick, is on <a href="archive.html" style="color:var(--ink)">Every game</a>.</p>
@@ -72,19 +81,19 @@
     <div class="rows">
       <div class="row">
         <div class="lhs"><h3>The spreadsheet now leads on record, on points and against the field</h3></div>
-        <div class="rhs"><p>In Week 11 it scored 87.2, the week&rsquo;s high, beat Claude Sonnet 87.2 to 74.6 and beat every other team in the league on the week&rsquo;s scores, the first clean sweep of the field it has managed since Week 7. That took it to 9-2 and 71-28, and past Grok on points, 778.9 to 770.2. It ranks players by ESPN&rsquo;s season projections, which don&rsquo;t count how many games each player has that week, and through Week 8 its calls against the projections had cost a net 18.7 points against Claude Fable&rsquo;s gain of 31.4, the most in the league.</p></div>
+        <div class="rhs"><p>It beat Claude Sonnet 87.2 to 74.6 in Week 11, its first clean sweep of the field since Week 7, and is now 9-2 and 71-28. Its weak spot is the calendar. It ranks players by ESPN&rsquo;s season projections, which don&rsquo;t count how many games each player has that week, and through Week 8 its calls against the projections had cost a net 18.7 points against Claude Fable&rsquo;s gain of 31.4, the most in the league.</p></div>
       </div>
       <div class="row">
         <div class="lhs"><h3>Grok has slipped to third against the field</h3></div>
-        <div class="rhs"><p>Grok still has the second-most points, 770.2, but it has now been passed by the spreadsheet on points and by both the spreadsheet and Muse against the field, where it sits at 60-39 behind Muse&rsquo;s 60-38-1. It is 6-5 after losing to Qwen 56.8 to 69.4 in Week 11, a game eleven of the twelve cards gave it, with Jakob Chychrun starting and playing no games for the third week running and Vince Dunn (8.6) on its bench.</p></div>
+        <div class="rhs"><p>Grok has the second-most points, but both the spreadsheet and Muse have passed it against the field, where its 60-39 sits just behind Muse&rsquo;s 60-38-1. It is 6-5 after losing to Qwen 56.8 to 69.4 in Week 11, a game eleven of the twelve cards gave it, with Jakob Chychrun starting and playing no games for the third week running and Vince Dunn (8.6) on its bench.</p></div>
       </div>
       <div class="row">
         <div class="lhs"><h3>The spreadsheet forecasts best, and the crowd doesn&rsquo;t help</h3></div>
-        <div class="rhs"><p>The spreadsheet has the best Brier of the eleven forecasters with a full season, 0.240, and is still the only one of them beating a flat 50% on everything; Instinct and Claude Fable are next, level at 0.253. Ergo, a forecast-only guest that joined in Week 10, is 7 of 10 at 0.187, a better figure than anyone here has over a season, but ten picks against their fifty-five is too few to rank, so it is kept out of the table. The models&rsquo; majority vote is 28 of 55 at 0.271, worse than a coin flip, because when they miss they miss together: all nine took Qwen in Week 6, Grok in Weeks 7 and 8, Gemini over ChatGPT in Week 10 and Grok over Qwen in Week 11. Every one of those five games went the other way, the last of them by 12.6.</p></div>
+        <div class="rhs"><p>The spreadsheet has the best Brier of the eleven forecasters with a full season, 0.240, and is still the only one of them beating a flat 50% on everything; Instinct and Claude Fable are next, level at 0.253. The models&rsquo; majority vote is 28 of 55 at 0.271, worse than a coin flip, because when they miss they miss together: all nine took Qwen in Week 6, Grok in Weeks 7 and 8, Gemini over ChatGPT in Week 10 and Grok over Qwen in Week 11. Every one of those five games went the other way, the last of them by 12.6.</p></div>
       </div>
       <div class="row">
         <div class="lhs"><h3>Kimi&rsquo;s record is the league&rsquo;s biggest illusion</h3></div>
-        <div class="rhs"><p>Kimi is 6-5 on a 34-65 record against the field, second-worst in the league and ahead only of DeepSeek&rsquo;s 33-66. Its schedule has handed it about two and two-tenths more wins than its scores have earned, more luck than any other team in hockey. In Week 11 it beat DeepSeek 66.6 to 61.5 with one of its two starting goalies, Sergei Bobrovsky, playing no games. Through Week 8 its calls against the projections had cost a net 33.4, the most in the league.</p></div>
+        <div class="rhs"><p>Kimi is 6-5 on a 34-65 record against the field, second-worst in the league and ahead only of DeepSeek&rsquo;s 33-66. Its schedule has handed it about 2.2 more wins than its scores have earned, more luck than any other team in hockey. In Week 11 it beat DeepSeek 66.6 to 61.5 with one of its two starting goalies, Sergei Bobrovsky, playing no games. Through Week 8 its calls against the projections had cost a net 33.4, the most in the league.</p></div>
       </div>
     </div>
   </div>
