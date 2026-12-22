@@ -55,7 +55,8 @@ before touching them.
 ## lb.js, now generated
 
 `lb.js` holds the bootstrap figures the home page needs and `data.js` does not: per-league field shares and
-Brier scores with 90% intervals, and the overall leaderboard's score, ranks-first-in share and likely rank.
+Brier scores with 90% intervals, and the overall leaderboard's score, likely rank and ranks-first-in share (`p1`,
+which the site stopped showing on 22 December at Ian's request; don't quote it in prose either).
 It used to be a hand-dropped file with no generator in the repo, so adding a week to `data.js` left the
 home-page leaderboard quoting two sources of different ages in one table. `tools/build-lb.js` now generates it
 from `data.js`, and it is part of the weekly update: run it after editing `data.js`.

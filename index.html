@@ -91,9 +91,9 @@
   <span id="upd"></span>
 </div></footer>
 
-<script src="data.js?v=1217"></script>
-<script src="app.js?v=1217"></script>
-<script src="lb.js?v=1217"></script>
+<script src="data.js?v=1218"></script>
+<script src="app.js?v=1218"></script>
+<script src="lb.js?v=1218"></script>
 <script>
 (function(){
 "use strict";
@@ -133,13 +133,13 @@ function sheet(){
   var head = el("thead"), cr = el("tr","cols"), hr = el("tr","hdr"), body = el("tbody");
   var H, rows;
   if(mode==="overall"){
-    H = [["Team",""],["Overall standing","wcell"],["Score","n"],["Ranks first in","n"],["Managing","n"],["Forecasting","n"],["Likely rank","n"]];
+    H = [["Team",""],["Overall standing","wcell"],["Score","n"],["Managing","n"],["Forecasting","n"],["Likely rank","n"]];
     rows = keys.map(function(k){ var r = O[k]; return {k:k, cells:[
       who(k), whisker(std(r.o),std(r.o_hi),std(r.o_lo),100,color(k)), std(r.o).toFixed(0),
-      r.p1>=0.01 ? pct(r.p1) : "<1%", std(r.m).toFixed(0), std(r.f).toFixed(0), r.r_lo===r.r_hi ? String(r.r_lo) : r.r_lo+"–"+r.r_hi ]}; });
+      std(r.m).toFixed(0), std(r.f).toFixed(0), r.r_lo===r.r_hi ? String(r.r_lo) : r.r_lo+"–"+r.r_hi ]}; });
     var orank = keys.slice().sort(function(a,b){ return O[a].o-O[b].o; }).indexOf("espn")+1;
-    document.getElementById("ff").innerHTML = '<span class="fn">=RANK</span>(<span class="s">"The spreadsheet"</span>, every team) <span class="r">→ '+orank+', first in '+pct(O.espn.p1)+' of resamples</span>';
-    document.getElementById("gcap").innerHTML = "<b>Score</b>: 100 is first at both managing and forecasting in every league a team plays, 0 is last. Bars run to the score; whiskers are 90% intervals from resampling weeks. <b>Ranks first in</b> is the share of 2,000 resamples in which the team comes out on top; <b>likely rank</b> is the middle 90% of its finishes.";
+    document.getElementById("ff").innerHTML = '<span class="fn">=RANK</span>(<span class="s">"The spreadsheet"</span>, every team) <span class="r">→ '+orank+' of '+keys.length+' overall</span>';
+    document.getElementById("gcap").innerHTML = "<b>Score</b>: 100 is first at both managing and forecasting in every league a team plays, 0 is last. Bars run to the score; whiskers are 90% intervals from resampling the weeks 2,000 times. <b>Likely rank</b> is the middle 90% of a team&rsquo;s finishes across those resamples.";
     document.getElementById("tnote").textContent = "12 teams · 3 leagues";
   } else {
     var L = LG[mode], R = LB.leagues[mode], N = CG.pickCount(L);
@@ -183,7 +183,7 @@ sheet();
     else if(m===f) rest.push("In "+lg+" "+nm(m)+" is ahead at both.");
     else rest.push("In "+lg+" "+(m==="espn" ? "it leads at managing, but "+nm(f)+" forecasts better." : f==="espn" ? "it leads at forecasting, but "+nm(m)+" is ahead at managing." : nm(m)+" is ahead at managing and "+nm(f)+" at forecasting."));
   });
-  document.getElementById("a1").innerHTML = (pos===1 ? "<b>Not so far.</b> The spreadsheet ranks first overall, and first in "+pct(O.espn.p1)+" of resamples." : "<b>Yes, for now.</b> "+nm(rank[0])+" ranks first overall and the spreadsheet is number "+pos+".")
+  document.getElementById("a1").innerHTML = (pos===1 ? "<b>Not so far.</b> The spreadsheet ranks first overall." : "<b>Yes, for now.</b> "+nm(rank[0])+" ranks first overall and the spreadsheet is number "+pos+".")
     + (both.length ? (pos===1 ? " It" : " The spreadsheet")+" leads "+join(both)+" at both managing and forecasting." : "") + (rest.length ? " "+rest.join(" ") : "");
 })();
 
