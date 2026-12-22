@@ -25,7 +25,7 @@
 
 <main id="main" class="wrap" style="padding-block:clamp(40px,6vw,72px) 80px">
   <h1>Every game</h1>
-  <p class="sec-intro" style="margin-top:14px">Every matchup of the season. Open one to see both lineups as they were locked, with ESPN&rsquo;s projection and the actual points for every player, and every forecaster&rsquo;s card for that game. This week&rsquo;s games sit at the top with every card already filed, so you can see who called it before the results come in.</p>
+  <p class="sec-intro" style="margin-top:14px">Every matchup of the season. Open one to see every forecaster&rsquo;s pick and confidence. <span id="box-span"></span><span id="open-note" hidden> This week&rsquo;s games sit at the top with every card already filed, so you can see who called it before the results come in.</span></p>
 
   <div class="filters" role="search">
     <label>League<select id="f-lg"><option value="all">All leagues</option><option value="football">Football</option><option value="hockey">Hockey</option><option value="basketball">Basketball</option></select></label>
@@ -35,7 +35,7 @@
   </div>
   <p class="count" id="count"></p>
   <div class="panel" style="overflow-x:auto"><table class="games-t" id="games"></table></div>
-  <p class="cap2">A <b>dead start</b> is a starter who wasn&rsquo;t going to play: a zero projection when the lineup locked. A <b>deviation</b> is a starter the manager chose over ESPN&rsquo;s projections, which the models never see. <b>Best</b> marks the players in the best lineup the roster could have set in hindsight. Notes count both lineups in a game.</p>
+  <p class="cap2">A <b>dead start</b> is a starter who wasn&rsquo;t going to play: a zero projection when the lineup locked. A <b>deviation</b> is a starter the manager chose over ESPN&rsquo;s projections, which the models never see. <b>Best</b> marks the players in the best lineup the roster could have set in hindsight. Notes count both lineups in a game. <span id="box-note"></span></p>
 </main>
 
 <footer class="foot"><div class="wrap">
@@ -84,6 +84,16 @@ Object.keys(LNAME).forEach(function(lg){
   });
 });
 G.sort(function(x,y){ return (y.pending?1:0)-(x.pending?1:0) || y.w-x.w || x.lg.localeCompare(y.lg); });
+
+/* the intro promises only what is here: lineups exist for some weeks, open cards only some of the time */
+(function(){
+  var bw = Object.keys(ARCH.weeks).map(Number).sort(function(a,b){ return a-b; }), sp = "football Weeks "+bw[0]+" to "+bw[bw.length-1];
+  document.getElementById("box-span").textContent = "For "+sp+" you also get both lineups as they were locked, with ESPN\u2019s projection and the actual points for every player.";
+  document.getElementById("box-note").textContent = "Dead starts and deviations are marked only for "+sp+".";
+  var any = G.some(function(g){ return g.pending; });
+  document.getElementById("open-note").hidden = !any;
+  if(!any){ var o = document.querySelector('#f-sh option[value="open"]'); if(o) o.remove(); }
+})();
 
 /* ---------- filters ---------- */
 var fLg = document.getElementById("f-lg"), fWk = document.getElementById("f-wk"), fTm = document.getElementById("f-tm"), fSh = document.getElementById("f-sh");

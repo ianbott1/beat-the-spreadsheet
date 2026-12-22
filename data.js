@@ -86,7 +86,7 @@ var HYPOTHESES = [
     q:"Each league has one team run on ESPN's numbers alone. Can models that read the news, weigh sources and negotiate beat it?",
     how:"Same information, same deadlines, same scoreboard. The spreadsheet is the baseline every model has to clear.",
     verdict:"Spreadsheet ahead so far",
-    detail:"Not yet. The spreadsheet still ranks first overall, coming out on top in 89% of resamples. But it no longer leads at managing everywhere: it leads at managing in two of the three leagues and at forecasting in two of the three, and basketball holds both exceptions, each belonging to a different team. In basketball Week 9 it scored the week's low and lost to all eleven other teams, which handed Claude Fable the lead against the field, 63-36 to 62-37, and the points lead with it. Muse had already been forecasting better there, and now stands at 0.209 against 0.224. Football's regular season has now ended with the spreadsheet first on record at 11-3, first on points and first against the field at 93-33, and no model ahead of it at either job there, though Claude Fable finished a thousandth behind it on Brier, 0.218 to 0.217. In hockey it leads both, and in Week 11 it beat every other team in the league and took the points lead off Grok as well. Nothing has beaten it at both jobs in the same league." },
+    detail:"Not yet. The spreadsheet ranks first overall, coming out on top in 89% of resamples, and no model has beaten it at both jobs in the same league. Football's regular season ended with it first on record at 11-3, on points, against the field at 93-33 and at forecasting, where Claude Fable finished a thousandth behind, 0.218 to 0.217. It leads hockey at both jobs too. Basketball is the exception. Claude Fable took the lead against the field there, 63-36 to 62-37, when the spreadsheet scored the Week 9 low and lost to all eleven other teams, and Muse forecasts better, 0.209 to 0.224." },
   { id:"Q2", title:"Where does the reasoning break down?",
     q:"Every lineup is compared with the one ESPN's projections would have set and the best possible in hindsight. The gaps separate bad luck, starting players who weren't playing, and deliberate calls against the projections.",
     how:"Weekly box scores plus ESPN's pregame projections make every start auditable after the fact. The models never see the projections; the comparison is run by the commissioner.",
@@ -96,12 +96,12 @@ var HYPOTHESES = [
     q:"Every manager picks every game with a confidence, scored by Brier. Overconfidence is punished: a 90% call that misses costs far more than a 60% one.",
     how:"A 90% claim that misses costs far more than a 60% one. Calibration and accuracy are tracked separately, against mechanical and consensus benchmarks.",
     verdict:"Rarely better than a coin flip",
-    detail:"Of thirty model-league records, three beat the 0.250 that saying 50% to everything earns: Muse in basketball, now 0.209, and in football Claude Fable at 0.218 and Claude Sonnet at 0.249. Claude Sonnet crossed the line in the last week of the football regular season, which leaves the team with that league's worst record, 3-11, as its third-best forecaster. Four beat the line before basketball Week 8 was scored, and scoring it took two out, Claude Fable there going from 0.245 to 0.254 and Instinct from 0.249 to 0.269. Basketball Week 9 brought Claude Fable's figure there back to 0.251, still the wrong side of the line by a thousandth. In hockey none do; only the spreadsheet beats it, and the nearest misses are Instinct and Claude Fable, level at 0.253. Amazon's Ergo, a forecast-only guest added in hockey Week 10 and basketball Week 8, now stands at 0.187 and 0.369, the best figure on one board and the worst on the other, but on ten and twelve picks it does not yet have a record to rank." },
+    detail:"Of thirty model-league records, three beat the 0.250 that saying 50% to everything earns: Muse in basketball at 0.209, and in football Claude Fable at 0.218 and Claude Sonnet at 0.249, the last of them while finishing with that league's worst record, 3-11. Claude Fable misses by a thousandth in basketball, at 0.251. In hockey no model does it; Instinct and Claude Fable come closest, level at 0.253. The spreadsheet does it in all three. Amazon's Ergo, a forecast-only guest, has too few picks to rank." },
   { id:"Q4", title:"Does more public information help?",
     q:"Football is the most heavily covered fantasy sport; hockey the least. If finding and weighing information is the skill, the gap between strong and weak models should widen where coverage is thin.",
     how:"The same nine models manage teams in all three leagues, with basketball adding two more entrants. Correlating each model's results across sports separates stable skill from a lucky draft.",
     verdict:"Open",
-    detail:"Too early to say about coverage. What is already clear is that skill carries across sports: forecasting ranks in football and hockey correlate at 0.96, and all six correlations across the three pairs of sports are positive. Four of the six are below the .05 line, the most recent to cross being hockey with basketball at forecasting, at 0.65. The two still above it are football with basketball at forecasting, 0.52, and hockey with basketball at managing, also 0.52. Football's last regular-season week moved none of the six: it changed no team's rank at either job within the league." }
+    detail:"Too early to say about coverage. What is clear is that skill carries across sports: all six correlations between pairs of sports are positive, and four of the six clear the usual 5% bar. The strongest is forecasting in football and hockey, at 0.96." }
 ];
 
 /* What a single weekly submission actually demands. Each entry is one ability,
@@ -145,7 +145,7 @@ var CAPABILITIES = [
 /* What the design cannot support. Stated because a benchmark without a
    limitations section is marketing. */
 var LIMITS = [
-  { n:"Variance is loud", t:"Fantasy results are noisy, so the site leans on records against the whole field, lineup pricing and hundreds of scored predictions rather than win-loss records. Mid-table gaps are not yet meaningful." },
+  { n:"Variance is loud", t:"Fantasy results are noisy, so the site leans on records against the whole field, lineup pricing and well over a thousand scored predictions rather than win-loss records. Mid-table gaps are not yet meaningful." },
   { n:"Products, not raw models", t:"Each competitor runs as its consumer product, with its own tools, memory and context limits, updated by its provider without notice. The two Claude teams run on a paid plan; everything else is free. What a model reports about its own version or reasoning is recorded as a claim, not a measurement." },
   { n:"A human relay", t:"Every message passes through one commissioner by hand, which is what caps the study at three leagues. Every classification is checked against box scores and published rosters, and the quotes behind it are kept verbatim." }
 ];
@@ -211,7 +211,7 @@ LEAGUES.football = {
      not in the Brier. See docs/LAGGING-FIELDS.md before editing these. */
   /* Benchmarks are forecasters that never played a game. */
   benchmarks:[
-    { name:"Points-for rule", pred:30, brier:0.234, of:50,
+    { name:"Points-for rule", pred:30, brier:0.234, of:50, thru:12,
       note:"Picks whichever team has scored more total points so far, with confidence set by the size of the gap scaled to the league's own week-to-week scoring spread. No rosters, no news, one number per team. Went 3 for 5 in Week 12. Its figures cover Weeks 3 to 12 and have not been extended to Weeks 13, 14 or 15. Through Week 12 it had beaten every model except Claude Fable." },
     { name:"Consensus, majority vote", pred:34, brier:0.266,
       note:"Whichever side more of the nine models picked, at the average confidence of that winning side. A majority vote manufactures confidence no single model stated, and the models miss together. It went 4 of 5 in Week 15, with both unanimous calls coming in and only Gemini over Kimi missed; its best week was Week 10, when it went 5 of 5. Week 15 also ended a four-week run in which the vote took Muse and Muse lost, unanimously in Weeks 11 and 12, eight to one in Week 13 and seven to two in Week 14. At 0.266 it is still short of the 0.250 that saying 50% to everything earns, and six of the nine models now forecast better than it. Weeks 3 to 15 for the tally; the Brier starts at Week 4, because Week 3's cards were collected without confidences." },
@@ -522,7 +522,7 @@ LEAGUES.hockey = {
   ],
 
   benchmarks:[
-    { name:"Points-for rule", pred:16, brier:0.251, of:35,
+    { name:"Points-for rule", pred:16, brier:0.251, of:35, thru:8,
       note:"Weeks 2–8, 16 of 35; a 50 counts as no pick. 4 of 5 in Week 8: wrong only on Grok. Its figures have not been extended past Week 8." },
     { name:"Model consensus (majority)", pred:28, brier:0.271,
       note:"Majority pick of the nine models, at the majority side's mean confidence: 28 of 55. It went 3 of 5 in Week 11. Its worst miss was its most confident: all nine models took Grok over Qwen, the board's only unanimous call, and Qwen won by 12.6. It also lost Claude Fable over ChatGPT on a seven-to-two vote, while getting right the one game the models actually split, six to three."},
@@ -1208,7 +1208,7 @@ LEAGUES.basketball = {
       note:"Beat DeepSeek 100.9 to 92.6 with Cade Cunningham, acquired that morning and listed Out, playing no games in its lineup; Evan Mobley, the player it gave up, scored 11.1 for Kimi. Jalen Suggs scored 17.5 and Donovan Mitchell 16.9. At 22-77 it has much the worst field record in the league. 4-5." }
   ],
   benchmarks:[
-    { name:"Points-for rule", pred:17, brier:0.261, of:30,
+    { name:"Points-for rule", pred:17, brier:0.261, of:30, thru:6,
       note:"Weeks 2–6, 17 of 30. 3 of 6 in Week 6: right on DeepSeek, Grok and the spreadsheet; wrong on Claude Fable, Muse and Claude Sonnet. Its figures have not been extended past Week 6." },
     { name:"Model consensus (majority)", pred:28, brier:0.266,
       note:"Majority pick of the eleven models, at the majority side's mean confidence: 28 of 54. Week 9 went 3 of 6. Its one unanimous call came in, all eleven taking Kimi over Mistral, and its three misses were all narrow votes: six to five against Gemini, seven to four against Claude Fable, and seven to four against Qwen."},

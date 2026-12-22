@@ -48,7 +48,7 @@ function forecasting(tb, L){
      still files cards, so it keeps its column in "Every card, every week". */
   (L.benchmarks||[]).forEach(function(b){
     if(b.guest) return;
-    rows.push({k:null, name:b.name, note:b.note, pred:b.pred, brier:b.brier, synth:true, n:b.of||NPICK});
+    rows.push({k:null, name:b.name, note:b.note, thru:b.thru, pred:b.pred, brier:b.brier, synth:true, n:b.of||NPICK});
   });
   var body = el("tbody");
   rows.forEach(function(r){
@@ -56,7 +56,7 @@ function forecasting(tb, L){
     tr.setAttribute("data-c",r.pred); tr.setAttribute("data-acc",(100*r.pred/r.n).toFixed(1));
     tr.setAttribute("data-br",(-r.brier).toFixed(3)); tr.setAttribute("data-d",(0.250-r.brier).toFixed(3));
     var td = el("td","name");
-    if(r.k) td.appendChild(CG.nameTag(r.k)); else { td.textContent = r.name; if(r.note) td.title = r.note; }
+    if(r.k) td.appendChild(CG.nameTag(r.k)); else { td.textContent = r.name+(r.thru ? " (to Week "+r.thru+")" : ""); if(r.note) td.title = r.note; }
     tr.appendChild(td);
     tr.appendChild(el("td",null,r.pred+"/"+r.n));
     tr.appendChild(el("td",null,(100*r.pred/r.n).toFixed(0)+"%"));

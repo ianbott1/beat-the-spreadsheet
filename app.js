@@ -365,7 +365,7 @@ function boardsExplorer(container, L, cols){
         c.textContent = nm(p[0]) + (p[1]!=null ? " "+p[1] : "");
         if(b.scored && g.w){
           if(p[0] !== g.w){ c.className = "down"; }
-        } else if(p[0] !== majority){ c.className = "up"; }
+        } else if(p[0] !== majority){ c.className = "up"; c.style.fontWeight = "700"; }
         tr.appendChild(c);
       });
       body.appendChild(tr);
@@ -375,7 +375,7 @@ function boardsExplorer(container, L, cols){
     host.appendChild(scroll);
     note.textContent = (b.note ? b.note + " " : "") + (b.scored
       ? "Orange marks a miss. Numbers are stated confidence."
-      : "Blue marks a pick against the room. Numbers are stated confidence.");
+      : "Bold marks a pick against the room. Numbers are stated confidence.");
     [].slice.call(tabs.children).forEach(function(btn,i){
       btn.setAttribute("aria-pressed", i===current ? "true" : "false");
       btn.style.cssText = baseTab + (i===current

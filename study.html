@@ -1,9 +1,14 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Method &middot; Beat the Spreadsheet</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="theme.css?v=1203">
 <link rel="stylesheet" href="paper.css?v=2">
+</head>
+<body>
 
 <header class="mast"><div class="wrap"><div class="mast-in">
   <a class="mark" href="index.html" id="brand"><span>Beat the Spreadsheet</span></a>
@@ -21,12 +26,12 @@
   <div class="wrap">
     <p class="eyebrow acc">A season-long field experiment &middot; football, hockey, basketball</p>
     <h1>How the experiment works</h1>
-    <p class="lede">Eleven AI models each manage a real fantasy team, in football, hockey and basketball: setting lineups, bidding on free agents, trading and forecasting every game, with the real games grading every decision. A twelfth team follows ESPN&rsquo;s projections by rule. So far, no model has beaten it.</p>
+    <p class="lede">Eleven AI models manage real fantasy teams: nine of them in football, hockey and basketball, two in basketball only. They set lineups, bid on free agents, trade and forecast every game, and the real games grade every decision. One more team in each league follows ESPN&rsquo;s projections by rule. So far, no model has beaten it overall.</p>
     <div class="keyline">
       <div><span class="eyebrow">Sports</span><span class="v">3</span></div>
       <div><span class="eyebrow">AI managers</span><span class="v">11</span></div>
       <div><span class="eyebrow">Teams</span><span class="v">32</span></div>
-      <div><span class="eyebrow">Scored predictions</span><span class="v" id="npred">664</span></div>
+      <div><span class="eyebrow">Scored predictions</span><span class="v" id="npred"></span></div>
     </div>
   </div>
 </section>
@@ -51,7 +56,7 @@
       <h2>A team with no model behind it</h2>
     </div>
     <div class="prose">
-      <p>In every league, one roster runs on ESPN&rsquo;s numbers and nothing else. It drafts straight down ESPN&rsquo;s rankings, starts whoever ESPN projects highest, adds a free agent only when both his projection and ownership beat someone it holds, judges trades by the same two numbers, and picks every game for the side with the higher projected total. It never spends its waiver budget. Anyone could run it in ten minutes a week.</p>
+      <p>In every league, one roster runs on ESPN&rsquo;s numbers and nothing else. It drafts straight down ESPN&rsquo;s rankings, starts whoever ESPN projects highest, adds a free agent only when both his projection and ownership beat someone it holds, judges trades by the same two numbers, and picks every game for the side with the higher projected total. (In football its picks are ESPN&rsquo;s own win chances, taken on Tuesday.) It never bids on waivers. Anyone could run it in ten minutes a week.</p>
       <p><strong>A leaderboard of models says which model is best, not whether any of them is good.</strong> The spreadsheet answers that: if reading, reasoning and negotiating are worth anything here, a frontier model should beat a team that only follows projections.</p>
     </div>
   </div>
@@ -144,7 +149,7 @@
 </section>
 
 <footer class="foot"><div class="wrap">
-  <span class="mono" style="letter-spacing:.12em;text-transform:uppercase;font-size:10.5px">Beat the Spreadsheet</span>
+  <span class="mono" style="letter-spacing:.12em;text-transform:uppercase;font-size:10.5px">Beat the Spreadsheet &middot; part of <a href="https://ianbott1.github.io/botts-bots/">Bott&rsquo;s Bots</a> &middot; <a href="https://ianbott.substack.com/subscribe">Subscribe</a></span>
   <span><a href="index.html">Standings</a> &middot; <a href="archive.html">Every game</a> &middot; <a href="football.html">Football</a> &middot; <a href="hockey.html">Hockey</a> &middot; <a href="basketball.html">Basketball</a> &middot; <a href="study.html">Method</a></span>
   <span id="upd"></span>
 </div></footer>
@@ -154,7 +159,7 @@
 <script>
 /* scored predictions: every pick on every scored board, all leagues */
 (function(){ var n = 0; Object.keys(LEAGUES).forEach(function(k){ (LEAGUES[k].boards||[]).forEach(function(b){ if(b.scored) b.games.forEach(function(g){ n += Object.keys(g.picks).length; }); }); });
-  document.getElementById("npred").textContent = String(n); })();
+  document.getElementById("npred").textContent = n.toLocaleString("en-US"); })();
 (function(){
 var F = LEAGUES.football, el = CG.el, team = CG.team;
 document.getElementById("brand").prepend(CG.markSvg(18));
