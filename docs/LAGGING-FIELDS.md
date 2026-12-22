@@ -439,3 +439,139 @@ table is what a reader sees, and the stored data is what it sorts on.
 **Rule:** write "level at 0.253" whenever the stored values are equal, whatever a
 recomputation from the boards says. The site renders the stored figure; prose
 that depends on precision the file does not hold will contradict the table.
+
+## Team notes and the weekly log render nowhere
+
+`LEAGUES.<sport>.log` and every team's `note` are dead data on the published site.
+`league.js:253` guards each optional section with `if($("<id>"))`, and the two ids
+those renderers need are on no page:
+
+| renderer | needs | status |
+|---|---|---|
+| `teamNotes` (league.js:73) | `id="tnotes"` | on no page |
+| `weekLog` (league.js:160) | `id="log-list"` | on no page |
+| `managerCards` (app.js:708) | never called | exported only |
+
+Commit `002bbed` (2 December 2026, "Revise site from review ... week-by-week chart
+...") deleted both containers from all three league pages, and the chart that
+replaced them reads `scores[]`, not `log` or `note`.
+
+Measured on 22 December 2026, with football Week 15 in:
+
+| league | log entries | oldest | newest |
+|---|---|---|---|
+| football | 24 | Week 3 | Week 15 |
+| hockey | 26 | Week 1 | Week 11 |
+| basketball | 31 | Draft | Week 9 |
+
+81 log entries (about 26,500 characters) and 32 team notes (about 9,900), so
+roughly 36,900 characters of prose that nothing renders. Every weekly update
+since 2 December has added three log entries and rewritten ten team notes per
+league, which is most of the writing each week.
+
+Probing every prose field in `data.js` against a static render of all six pages:
+
+| field | renders on |
+|---|---|
+| benchmark `note` | football |
+| `decisions.ledgerNote` | football |
+| `QUESTIONS[].detail` | study |
+| team `note` | nowhere |
+| `log[]` | nowhere |
+| board `note` | nowhere |
+| `decisions.attentionNote` | nowhere |
+| `meta.statusNote` | nowhere |
+| `CAPABILITIES[].ev` | nowhere |
+
+The first two "nowhere" rows are confirmed structurally dead, as above. The rest
+were only shown absent from a static dump: they may be lazy or conditional rather
+than dead, and are worth a separate look. The board notes in particular sit inside
+`thisWeek` (league.js:101), which returns early when no board is unscored, so the
+"Every card, every week" explorer is unreachable once a week is fully scored.
+
+To see it for yourself:
+
+```
+grep -l 'log-list' *.html                 # no output: no page has the container
+node -e 'const fs=require("fs"),vm=require("vm");const S={window:{}};vm.createContext(S);
+ vm.runInContext(fs.readFileSync("data.js","utf8"),S);
+ console.log(S.LEAGUES.football.log.length+" football entries, newest "+S.LEAGUES.football.log[0].wk)'
+```
+
+Or render a league page and count the blocks `weekLog` would create:
+
+```
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --disable-gpu \
+  --virtual-time-budget=5000 --dump-dom "file://$PWD/football.html" | grep -c 'class="lg"'
+```
+
+That prints 0. It printed 0 before Week 15 was added, so this is not new breakage.
+
+**Not decided.** Either restore the two containers to the three league pages, or
+stop maintaining the fields. Until Ian says which, keep writing both: they are
+correct, and they are what restored sections would need. `check-data.js` looks at
+neither `log` nor `note`, so nothing else will catch this.
+
+The rule in CLAUDE.md that commissioner process errors stay out of the site's log
+still applies to what gets written, whether or not it renders.
+
+## meta.statusLabel, and why football has one
+
+`app.js` renders `meta.current` in two places: the status pill (`statusPill`,
+app.js:101) and the hero status tile (`keyline`, app.js:651). Both now read
+`meta.statusLabel` first and fall back to the old `"Week "+current`. A league
+without `statusLabel` renders exactly as before, so hockey and basketball were
+untouched by the change.
+
+Football has `status:"playoffs"`, `statusLabel:"Regular season over"` and
+`current:16`. The round file gives no playoff schedule, so nothing on the page
+claims a Week 16 exists. `current` stays at `through + 1` to keep the
+convention. Check with:
+
+```
+grep -c 'Week 16' *.html && "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+  --headless --disable-gpu --virtual-time-budget=5000 --dump-dom "file://$PWD/football.html" | grep -c 'Week 16'
+```
+
+`check-data.js` validates neither `current` nor `status`, so nothing else will.
+`statusPill` is currently dead code: no page calls it, and the only `.pill`
+elements rendered are the Q1-Q4 verdicts on study.html.
+
+## How the cross-sport correlations are computed
+
+Q4 and the "Does skill carry from one sport to another?" table use Spearman
+rank correlation **over every team in both leagues of the pair, the ESPN
+control included (n = 10), ranking within that pair, not across all twelve.**
+Getting any of those three wrong changes the answer: nine models without the
+control gives 0.60 where the site says 0.71, and ranking across all twelve
+teams gives 0.76 where it says 0.71.
+
+The "Are the best managers also the best forecasters?" figure uses the same
+method on the overall `lb.js` ranks: 0.71 for the ten teams in all three
+sports, 0.76 counting the two basketball-only entrants.
+
+Measured 22 December 2026, unchanged by football Week 15 (it moved no team's
+rank at either job):
+
+| pair | managing | p | forecasting | p |
+|---|---|---|---|---|
+| football / hockey | +0.70 | 0.025 | +0.96 | <0.001 |
+| football / basketball | +0.82 | 0.004 | +0.52 | 0.128 |
+| hockey / basketball | +0.52 | 0.128 | +0.65 | 0.043 |
+
+## The consensus Brier denominator is confBoards, and the tally is not
+
+`check-data.js:334` counts the tally over every scored board but the Brier only
+over `confBoards`, the boards where every card carries a confidence. Football's
+Week 3 cards have none, so the tally runs over 13 boards and the Brier over 12.
+A history script that ignores this reports a pooled Brier of 0.2558 where the
+site stores 0.248, and invents a crossing of the 0.250 line that never happened.
+
+The majority row has a second trap: a tied vote states no pick, so it is skipped
+from the majority denominator but still counted in the pooled one. That is why
+the two rows can show different tallies.
+
+Football's pooled row has been under 0.250 after Weeks 4, 9, 10, 11 and 15. It
+is not a first, and prose must not call it one. Regenerate the history with the
+script in this repo's history, or recompute it over `confBoards` before writing
+any claim of the form "the first time".

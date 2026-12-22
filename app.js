@@ -99,7 +99,7 @@ function markSvg(size){
 }
 function statusPill(meta){
   var map = {live:["live","Week "+meta.current+" open"],opening:["open","Opening week"],awaiting:["soon","Not started"]};
-  var m = map[meta.status] || ["soon",meta.status];
+  var m = map[meta.status] || ["soon",meta.statusLabel||meta.status];
   return el("span","pill "+m[0],m[1]);
 }
 
@@ -648,7 +648,7 @@ function mean(a){ a = (a||[]).filter(function(x){return x!=null;}); return a.len
 
 /* Hero keyline: teams, weeks scored, prediction cards, status */
 function keyline(container, L){
-  [["Teams",L.meta.teams],["Weeks scored",L.meta.weeks.length],["Prediction cards",cardCount(L)],["Status","Week "+L.meta.current]]
+  [["Teams",L.meta.teams],["Weeks scored",L.meta.weeks.length],["Prediction cards",cardCount(L)],["Status",L.meta.statusLabel||("Week "+L.meta.current)]]
     .forEach(function(p){ var d = el("div"); d.appendChild(el("span","eyebrow",p[0])); d.appendChild(el("span","v",String(p[1]))); container.appendChild(d); });
 }
 
