@@ -97,6 +97,27 @@ function checkLeague(sport, L, TEAMS) {
     return t && t.scores && t.scores[i] != null ? t.scores[i] : null;
   };
 
+  /* ---- playoffs: the bracket draws winners from scores[], so it needs four seeded
+     teams, 1 v 4 and 2 v 3, and a named winner if a playoff game ends level ---- */
+  if (L.playoffs) {
+    const P = L.playoffs, sd = P.seeds.map(s => s[0]);
+    const want = [[sd[0], sd[3]], [sd[1], sd[2]]].map(g => g.join(' v ')).join(', ');
+    const have = P.semis.map(g => g.slice(0, 2).join(' v ')).join(', ');
+    if (sd.length !== 4 || new Set(sd).size !== 4 || !sd.every(k => byKey[k])) bad(sport, 'playoff seeds', sd.join(', '), 'four different teams in this league', 'playoffs.seeds');
+    if (have !== want) bad(sport, 'semifinal pairings', have, want, '1 v 4 and 2 v 3 from playoffs.seeds');
+    if (weeks[weeks.length - 1] < P.semiWeek) P.seeds.forEach(([k, rec]) => {
+      if (byKey[k] && byKey[k].rec !== rec) bad(sport, `${k} seed record`, rec, byKey[k].rec, 'the team\'s regular-season rec');
+    });
+    const won = (a, b, wk, named) => {
+      const i = weeks.indexOf(wk), x = i < 0 ? null : score(a, i), y = i < 0 ? null : score(b, i);
+      if (x == null || y == null) return null;
+      if (x === y && named !== a && named !== b) bad(sport, `Week ${wk} ${a} v ${b}`, 'no winner named', 'a named winner', `level at ${x}`);
+      return x > y ? a : y > x ? b : named;
+    };
+    const f = P.semis.map(g => won(g[0], g[1], P.semiWeek, g[2]));
+    if (f[0] && f[1]) won(f[0], f[1], P.finalWeek, P.finalWinner);
+  }
+
   /* ---- structure ---- */
   if (L.meta.teams !== teams.length)
     bad(sport, 'meta.teams', L.meta.teams, teams.length, 'teams[] length');

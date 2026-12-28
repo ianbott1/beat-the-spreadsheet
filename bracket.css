@@ -1,0 +1,77 @@
+/* Playoff bracket (league pages). Two semifinals face each other across the final;
+   on a phone they sit side by side and run down into it. The lines are drawn by
+   league.js from where the boxes actually land, so nothing here fixes a height. */
+.po{position:relative;border:1px solid var(--ink);background-color:var(--glass);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:100% 34px,136px 100%;background-position:0 39px,-1px 0}
+.po-f{display:flex;align-items:stretch;border-bottom:1px solid var(--rule-2);background:var(--card);font-family:var(--mono);font-size:13px;position:relative;z-index:2}
+.po-f span{padding:9px 14px}
+.po-f .ref{width:64px;padding-inline:0;text-align:center;border-right:1px solid var(--rule-2);color:var(--ink-2)}
+.po-f .fx{padding:9px 10px;font-family:var(--serif);font-style:italic;color:var(--ink-3);border-right:1px solid var(--rule-2)}
+.po-f .f{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.po-f .f b{font-weight:400;color:var(--control)}.po-f .f i{font-style:normal;color:var(--ink-3)}
+.po-g{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:56px;align-items:center;padding:40px 24px 46px}
+.po-l{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.po-l path{fill:none;stroke:var(--rule-2);stroke-width:2}
+.po-l path.won{stroke-width:5;stroke-linejoin:miter}
+.po-c{position:relative;display:flex;flex-direction:column;gap:18px;min-width:0}
+.po-h{display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.po-h b{font-weight:500;color:var(--ink)}
+.po-h span,.po-h b{background:var(--glass);padding:0 4px;margin:0 -4px}
+
+.po-t{--c:var(--ink-3);position:relative;display:flex;align-items:center;gap:12px;min-height:84px;padding:14px 14px 14px 18px;background:var(--paper);border:1px solid var(--rule-2);border-left:6px solid var(--c);min-width:0}
+.po-t img{box-shadow:0 0 0 1px var(--rule-2)}
+.po-n{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.po-n b{font-family:var(--display);font-size:25px;font-weight:700;line-height:1;color:var(--ink);white-space:nowrap}
+.po-n small{font-family:var(--body);font-size:13px;color:var(--ink-3);line-height:1.35;white-space:nowrap}
+.po-s{font-family:var(--mono);font-size:20px;font-weight:500;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.po-t.win{border-color:var(--c);background:color-mix(in srgb,var(--c) 13%,var(--glass))}
+.po-t.win .po-s{color:var(--ink)}
+.po-t.out{background:var(--glass);border-left-color:var(--rule-2)}
+.po-t.out img{filter:grayscale(1);opacity:.5}
+.po-t.out b,.po-t.out .po-s{color:var(--ink-3)}
+.po-t.out b{text-decoration:line-through;text-decoration-thickness:2px}
+/* a place in the final nobody has won yet: the two teams who could take it */
+.po-t.tbd{border-style:dashed;border-left-width:1px;border-color:var(--ink-4);padding-left:20px}
+.po-pair{display:flex;flex:none}
+.po-pair img+img{margin-left:-9px}
+.po-t.tbd .po-n small{font-size:13.5px;color:var(--ink-2);white-space:normal}
+.po-c.mid{gap:14px}
+
+/* the champion's cell: the spreadsheet's own selection box */
+.po-w{align-self:center;display:flex;flex-direction:column;align-items:center;gap:12px;margin-bottom:10px;text-align:center}
+.po-cell{position:relative;display:grid;place-items:center;width:136px;height:136px;background:var(--glass);border:3px solid var(--control)}
+.po-cell::after{content:"";position:absolute;right:-7px;bottom:-7px;width:9px;height:9px;background:var(--control);border:2px solid var(--glass)}
+.po-cell svg{width:76px;height:76px;color:var(--ink-4)}
+.po-w.done .po-cell{background:color-mix(in srgb,var(--c) 16%,var(--glass))}
+.po-w>b{font-family:var(--display);font-size:32px;font-weight:700;line-height:1;color:var(--ink);background:var(--glass);padding:0 8px}
+.po-w>span{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);background:var(--glass);padding:0 6px}
+
+@media (prefers-reduced-motion:no-preference){
+  .po-l path.won{stroke-dasharray:1;animation:po-draw .9s cubic-bezier(.3,.7,.2,1) both}
+  @keyframes po-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+}
+/* below the width three columns need, the semifinals sit side by side above the final */
+@media (max-width:1080px){
+  .po-g{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;row-gap:50px;padding:24px 24px 30px;align-items:start}
+  .po-c.mid{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px}
+  .po-c.mid .po-h{grid-column:1/-1;grid-row:1}
+  .po-c.mid .po-w{grid-column:1/-1;grid-row:3;margin:20px auto 0}
+  .po-c{gap:12px}
+}
+@media (max-width:620px){
+  .po-g{column-gap:12px;padding:20px 14px 26px}
+  .po-c.mid{column-gap:12px}
+  .po-h{font-size:10.5px;letter-spacing:.02em}
+  .po-t{flex-wrap:wrap;gap:8px;padding:11px 8px 11px 9px;min-height:0;border-left-width:5px}
+  .po-t.tbd{padding-left:9px;flex-wrap:nowrap}
+  .po-t .po-n{flex:1 1 60px}
+  .po-n b{font-size:18.5px}
+  .po-n small,.po-t.tbd .po-n small{font-size:12px}
+  .po-n .sd{display:none}
+  .po-s{flex:1 0 100%;font-size:19px}
+  .po-s.none{display:none}
+  .po-t img{width:32px!important;height:32px!important}
+  .po-t.tbd img{width:28px!important;height:28px!important}
+  .po-f{font-size:12px}.po-f .ref{width:38px}.po-f .fx{padding-inline:8px}.po-f .f{padding-inline:10px}
+}

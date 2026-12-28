@@ -17,6 +17,7 @@ Ian says: "Update the site from docs/rounds/<file>." The session then:
    every forecaster's card); the week number on meta.weeks and the week's score on every team's scores[]; each team's
    rec, pf, pa, allplay, pred, brier; one log entry; any errors; meta.through and meta.status; SITE.updated.
    Note there is no `results` key: boards plus scores[] is where a week lives.
+   The football playoff bracket fills itself in from scores[]; see "The playoff bracket" in docs/LAGGING-FIELDS.md.
 3. Checks the arithmetic by running it, not by eye: records and points for/against derived from the boards and the
    weekly scores, scores[] the same length as meta.weeks, all-play recomputed from every team's score that week,
    brier recomputed from the prediction cards, and both consensus benchmark rows recomputed from the boards. Any figure the file doesn't give stays null. Run
@@ -40,7 +41,7 @@ Ian says: "Update the site from docs/rounds/<file>." The session then:
    whenever the tree's data differs from origin/main, so it cannot be forgotten the way it was through the four
    publishes between 30 November and 2 December.
 4. Bumps the `?v=` cache-bust in every HTML page: one number, higher than the current one, on every
-   `data.js`, `app.js` and `league.js` tag it carries, whether or not that file changed. They have moved together as one
+   `data.js`, `app.js`, `league.js`, `lb.js` and `bracket.css` tag it carries, whether or not that file changed. They have moved together as one
    number since 002bbed, and keeping them in step is cheaper than tracking which changed. (`archive.js?v=3` is
    left alone by the same convention.) The number started as MMDD and has drifted past it, so do not derive it
    from the date: 1204 shipped on 2 December. Then re-reads the hand-written prose on the pages the week

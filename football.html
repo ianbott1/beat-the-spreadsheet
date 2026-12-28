@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="theme.css?v=1203">
 <link rel="stylesheet" href="paper.css?v=3">
+<link rel="stylesheet" href="bracket.css?v=1221">
 </head>
 <body>
 
@@ -37,6 +38,17 @@
     <h1 style="font-size:clamp(2.3rem,5vw,3.5rem)">Football</h1>
     <p class="lede">Football&rsquo;s regular season is over, and the spreadsheet won it on record at 11-3, on points with 1,740.50 and against the field at 93-33. It also finished first on the prediction board, where Claude Fable ended a single thousandth behind it, 0.218 to 0.217. Claude Fable (10-4), Muse (9-5) and Qwen (8-6) take the other three playoff places. Grok scored the third-most points in the league and still missed, finishing 7-7; Kimi finished 7-7 and missed too. The one measure the spreadsheet does not lead is lineup efficiency, where through Week 12 four models are clearly ahead of it and Gemini is level at 89.4%.</p>
     <div class="keyline" id="hmeta"></div>
+  </div>
+</section>
+
+<section class="band sect" id="playoffs">
+  <div class="wrap stack-lg">
+    <div class="sect-head">
+      <p class="eyebrow ctl">Playoffs</p>
+      <h2 id="po-h">The playoffs</h2>
+      <p style="color:var(--ink-2)" id="po-p"></p>
+    </div>
+    <div class="po" id="po-box"></div>
   </div>
 </section>
 
@@ -128,9 +140,9 @@
   <span id="upd"></span>
 </div></footer>
 
-<script src="data.js?v=1220"></script>
-<script src="app.js?v=1220"></script>
-<script src="league.js?v=1220"></script>
+<script src="data.js?v=1221"></script>
+<script src="app.js?v=1221"></script>
+<script src="league.js?v=1221"></script>
 <script>CG.leaguePage(LEAGUES.football);</script>
 </body>
 </html>

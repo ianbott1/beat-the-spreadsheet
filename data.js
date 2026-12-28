@@ -160,10 +160,19 @@ LEAGUES.football = {
     weeks:[2,3,4,5,6,7,8,9,10,11,12,13,14,15],        // scored weeks, index-aligned to scores[]
     through:15, current:16,
     status:"playoffs",
-    statusLabel:"Regular season over",
+    statusLabel:"Playoffs",
     statusNote:"Week 15 is scored and the regular season is over. The spreadsheet finished 11-3, Claude Fable 10-4, Muse 9-5 and Qwen 8-6, and those four go through to the playoffs. Lineup efficiency and the points ledger still cover Weeks 2 to 12.",
     waiver:"$100 FAAB, sealed bid, highest bid wins",
     byes:""
+  },
+
+  /* The bracket on the football page. Seeds in order with their regular-season records, and the
+     semifinal pairings; everything else is read from scores[] once meta.weeks includes the week.
+     If a playoff game ends level, name the winner: a third entry on the semifinal, or finalWinner. */
+  playoffs:{
+    seeds:[["espn","11-3"],["fable","10-4"],["meta","9-5"],["qwen","8-6"]],
+    semiWeek:16, semis:[["espn","qwen"],["fable","meta"]],
+    finalWeek:17
   },
 
   /* key, record, points for/against, all-play, prediction record, brier,

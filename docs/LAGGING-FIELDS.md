@@ -541,15 +541,24 @@ app.js:101) and the hero status tile (`keyline`, app.js:651). Both now read
 without `statusLabel` renders exactly as before, so hockey and basketball were
 untouched by the change.
 
-Football has `status:"playoffs"`, `statusLabel:"Regular season over"` and
-`current:16`. The round file gives no playoff schedule, so nothing on the page
-claims a Week 16 exists. `current` stays at `through + 1` to keep the
-convention. Check with:
+Football has `status:"playoffs"`, `statusLabel:"Playoffs"` and `current:16`.
+`current` stays at `through + 1` to keep the convention.
 
-```
-grep -c 'Week 16' *.html && "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
-  --headless --disable-gpu --virtual-time-budget=5000 --dump-dom "file://$PWD/football.html" | grep -c 'Week 16'
-```
+## The playoff bracket
+
+Added 28 December 2026. Football's `playoffs` block holds the four seeds, their
+regular-season records and the semifinal pairings. Ian confirmed 1 v 4 and 2 v 3
+on 22 December: semifinals in Week 16, final in Week 17. `league.js` works out
+everything else, headline and intro included, from `scores[]`: add Week 16 to
+`meta.weeks` and to every team's `scores[]` as usual and the semifinals fill in,
+and Week 17 fills in the champion. Nothing in the bracket is typed by hand.
+
+If a playoff game ends level, name the winner ESPN gives: a third entry on that
+semifinal, or `finalWinner`. `check-data.js` fails until it is there.
+
+The styles are in `bracket.css`, which only `football.html` loads. Hockey and
+basketball can use the same thing with a `playoffs` block, the page section and
+that stylesheet. When the final is scored, `statusLabel` needs changing by hand.
 
 `check-data.js` validates neither `current` nor `status`, so nothing else will.
 `statusPill` is currently dead code: no page calls it, and the only `.pill`

@@ -271,12 +271,82 @@ function trend(box, L){
   window.addEventListener("resize",function(){ var w = wrap.getBoundingClientRect().width || 900; if((w<640 ? Math.round(w) : 900)!==drawn) draw(); });
 }
 
+/* ---------- the playoff bracket ----------
+   L.playoffs holds only the seeds and the semifinal pairings. Scores come from scores[]
+   once that week is on meta.weeks, winners from the scores, and the finalists and the
+   champion from the winners, so scoring a playoff week the usual way fills this in.
+   A level score needs the winner named: a third entry on the game, or finalWinner. */
+function playoffState(L){
+  var P = L.playoffs, pts = function(k,w){ var i = L.meta.weeks.indexOf(w), t = L.teams.filter(function(x){ return x.k===k; })[0]; return i<0 || !t || t.scores[i]==null ? null : t.scores[i]; };
+  var play = function(a,b,w,named){ var x = a ? pts(a,w) : null, y = b ? pts(b,w) : null, win = x==null || y==null ? null : x>y ? a : y>x ? b : (named||null);
+    return {a:a, b:b, x:x, y:y, win:win, lose:win ? (win===a ? b : a) : null}; };
+  var semis = P.semis.map(function(g){ return play(g[0], g[1], P.semiWeek, g[2]); });
+  return {semis:semis, final:play(semis[0].win, semis[1].win, P.finalWeek, P.finalWinner)};
+}
+function bracket(box, L){
+  var P = L.playoffs, S = playoffState(L), F = S.final, NS = "http://www.w3.org/2000/svg", dp = L.meta.slug==="football" ? 2 : 1;
+  var nm = function(k){ return CG.teamName(k,L); }, say = function(k){ return k==="espn" ? "the spreadsheet" : nm(k); }, cap = function(t){ return t.charAt(0).toUpperCase()+t.slice(1); };
+  var seed = {}; P.seeds.forEach(function(s,i){ seed[s[0]] = {n:i+1, rec:s[1]}; });
+  var both = S.semis.every(function(g){ return g.win; });
+  var line = function(g){ var hi = Math.max(g.x,g.y), lo = Math.min(g.x,g.y); return say(g.win)+" beat "+say(g.lose)+" "+hi.toFixed(dp)+" to "+lo.toFixed(dp); };
+  document.getElementById("po-h").textContent = F.win ? cap(say(F.win))+" wins the title" : both ? cap(say(F.a))+" plays "+say(F.b)+" for the title" : "Four teams, two weeks, one title";
+  document.getElementById("po-p").textContent = F.win ? "In the Week "+P.finalWeek+" final, "+line(F)+"."
+    : both ? "In the semifinals, "+line(S.semis[0])+" and "+line(S.semis[1])+". The final is Week "+P.finalWeek+"."
+    : cap(say(P.semis[0][0]))+" plays "+say(P.semis[0][1])+" and "+say(P.semis[1][0])+" plays "+say(P.semis[1][1])+" in Week "+P.semiWeek+". The winners meet in Week "+P.finalWeek+".";
+
+  function tile(k, g, side){
+    var pt = side ? g.y : g.x, d = el("div","po-t"+(g.win ? (g.win===k ? " win" : " out") : "")); d.style.setProperty("--c","var(--t-"+k+")");
+    d.appendChild(CG.sigil(k,48));
+    var n = el("span","po-n"), sm = el("small",null,"No. "+seed[k].n);
+    n.appendChild(el("b",null,nm(k)));
+    sm.appendChild(el("span","sd"," seed")); sm.appendChild(document.createTextNode(" · "+seed[k].rec));
+    n.appendChild(sm); d.appendChild(n);
+    d.appendChild(el("span","po-s"+(pt==null ? " none" : ""), pt==null ? "" : pt.toFixed(dp)));
+    return d;
+  }
+  function waiting(g){
+    var d = el("div","po-t tbd"), p = el("span","po-pair"); p.appendChild(CG.sigil(g.a,38)); p.appendChild(CG.sigil(g.b,38)); d.appendChild(p);
+    var n = el("span","po-n"); n.appendChild(el("small",null,nm(g.a)+" or "+nm(g.b))); d.appendChild(n); return d;
+  }
+  function head(a,b){ var h = el("div","po-h"); h.appendChild(el("b",null,a)); h.appendChild(el("span",null,b)); return h; }
+
+  var fb = el("div","po-f"); fb.setAttribute("aria-hidden","true");
+  fb.appendChild(el("span","ref","B1")); fb.appendChild(el("span","fx","fx"));
+  var f = el("span","f"); f.appendChild(document.createTextNode("=")); f.appendChild(el("b",null,"CHAMPION")); f.appendChild(document.createTextNode("("+L.meta.sport+") ")); f.appendChild(el("i",null,"→ "+(F.win ? nm(F.win) : "#N/A")));
+  fb.appendChild(f); box.appendChild(fb);
+
+  var grid = el("div","po-g"), svg = document.createElementNS(NS,"svg"); svg.setAttribute("class","po-l"); svg.setAttribute("aria-hidden","true"); grid.appendChild(svg);
+  var ties = S.semis.map(function(g){ var c = el("div","po-c"), a = tile(g.a,g,0), b = tile(g.b,g,1); c.appendChild(head("Semifinal","Week "+P.semiWeek)); c.appendChild(a); c.appendChild(b); return {col:c, a:a, b:b, g:g}; });
+  var mid = el("div","po-c mid"), w = el("div","po-w"+(F.win ? " done" : "")), cell = el("div","po-cell");
+  if(F.win){ w.style.setProperty("--c","var(--t-"+F.win+")"); cell.appendChild(CG.sigil(F.win,92)); w.appendChild(cell); w.appendChild(el("b",null,nm(F.win))); w.appendChild(el("span",null,"Champion")); }
+  else { cell.innerHTML = '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><path d="M14 7h20v12c0 7-4 12-10 12s-10-5-10-12z"/><path d="M14 11H6c0 8 3 12 9 13M34 11h8c0 8-3 12-9 13M24 31v7M16 42h16M19 42c0-3 2-4 5-4s5 1 5 4"/></svg>'; w.appendChild(cell); w.appendChild(el("span",null,"Champion")); }
+  var slots = S.semis.map(function(g,i){ return g.win ? tile(g.win,F,i) : waiting(g); });
+  mid.appendChild(w); mid.appendChild(head("Final","Week "+P.finalWeek)); slots.forEach(function(s){ mid.appendChild(s); });
+  grid.appendChild(ties[0].col); grid.appendChild(mid); grid.appendChild(ties[1].col); box.appendChild(grid);
+
+  function draw(){
+    var o = grid.getBoundingClientRect(), R = function(n){ var r = n.getBoundingClientRect(); return {l:r.left-o.left, r:r.right-o.left, t:r.top-o.top, b:r.bottom-o.top, x:(r.left+r.right)/2-o.left, y:(r.top+r.bottom)/2-o.top}; };
+    svg.setAttribute("viewBox","0 0 "+o.width+" "+o.height); while(svg.firstChild) svg.removeChild(svg.firstChild);
+    var down = R(mid).t > R(ties[0].b).b, plain = [], lit = [];
+    ties.forEach(function(t,i){ var s = R(slots[i]);
+      [[t.a,t.g.a],[t.b,t.g.b]].forEach(function(p){ var r = R(p[0]), d;
+        if(down){ var gx = i ? r.r+7 : r.l-7, my = R(t.b).b+20; d = p[0]===t.b ? "M"+r.x+" "+r.b+"V"+s.t : "M"+(i ? r.r : r.l)+" "+r.y+"H"+gx+"V"+my+"H"+s.x+"V"+s.t; }
+        else { var x0 = i ? r.l : r.r, x1 = i ? s.r : s.l, m = (x0+x1)/2; d = "M"+x0+" "+r.y+"H"+m+"V"+s.y+"H"+x1; }
+        (t.g.win===p[1] ? lit : plain).push([d,p[1]]); }); });
+    plain.concat(lit).forEach(function(q,i){ var e = document.createElementNS(NS,"path"); e.setAttribute("d",q[0]); if(i>=plain.length){ e.setAttribute("class","won"); e.setAttribute("pathLength","1"); e.style.stroke = "var(--t-"+q[1]+")"; } svg.appendChild(e); });
+  }
+  draw();
+  if(window.ResizeObserver){ var last = ""; new ResizeObserver(function(){ var r = grid.getBoundingClientRect(), k = Math.round(r.width)+"x"+Math.round(r.height); if(k!==last){ last = k; draw(); } }).observe(grid); }
+  else window.addEventListener("resize",draw);
+}
+
 CG.leaguePage = function(L){
   var $ = function(id){ return document.getElementById(id); };
   $("brand").prepend(CG.markSvg(18));
   CG.keyline($("hmeta"), L);
   $("st-cap").textContent = "Standings through Week "+L.meta.through+" · click a column to sort";
   standings($("standings"), L);
+  if($("po-box") && L.playoffs) bracket($("po-box"), L);
   if($("tnotes")) teamNotes($("tnotes"), L);
   if($("wk-games")) thisWeek($("wk-games"), L);
   if($("log-list")) weekLog($("log-list"), L);
