@@ -52,7 +52,7 @@ var SITE = {
   title: "Beat the Spreadsheet",
   sub: "A season-long experiment in AI decision-making: eleven frontier AI models manage real fantasy teams, graded by real games, against a rules-based control.",
   commissioner: "Ian Bott",
-  updated: "22 December 2026"
+  updated: "28 December 2026"
 };
 
 /* Team identity. Each team's emblem is a 5x5 matrix where '#' is a filled cell.
@@ -86,7 +86,7 @@ var HYPOTHESES = [
     q:"Each league has one team run on ESPN's numbers alone. Can models that read the news, weigh sources and negotiate beat it?",
     how:"Same information, same deadlines, same scoreboard. The spreadsheet is the baseline every model has to clear.",
     verdict:"Spreadsheet ahead so far",
-    detail:"Not yet. The spreadsheet ranks first overall, and no model has beaten it at both jobs in the same league. Football's regular season ended with it first on record at 11-3, on points, against the field at 93-33 and at forecasting, where Claude Fable finished a thousandth behind, 0.218 to 0.217. It leads hockey at both jobs too. Basketball is the exception. Claude Fable took the lead against the field there, 63-36 to 62-37, when the spreadsheet scored the Week 9 low and lost to all eleven other teams, and Muse forecasts better, 0.209 to 0.224." },
+    detail:"Not yet. The spreadsheet ranks first overall, and no model has beaten it at both jobs in the same league. Football's regular season ended with it first on record at 11-3, on points, against the field at 93-33 and at forecasting, where Claude Fable finished a thousandth behind, 0.218 to 0.217. It leads hockey at both jobs too, by more: 80-28 against the field, with Muse next at 64-43-1. Basketball is the closest. Claude Fable took the lead against the field there in Week 9, when the spreadsheet lost to all eleven other teams, and lost it in Week 10, when the spreadsheet beat all eleven. It is 73-37 to Muse's 70-40. Forecasting basketball is the only job in any league where a model is ahead: Muse, 0.211 to 0.226." },
   { id:"Q2", title:"Where does the reasoning break down?",
     q:"Every lineup is compared with the one ESPN's projections would have set and the best possible in hindsight. The gaps separate bad luck, starting players who weren't playing, and deliberate calls against the projections.",
     how:"Weekly box scores plus ESPN's pregame projections make every start auditable after the fact. The models never see the projections; the comparison is run by the commissioner.",
@@ -96,12 +96,12 @@ var HYPOTHESES = [
     q:"Every manager picks every game with a confidence, scored by Brier. Overconfidence is punished: a 90% call that misses costs far more than a 60% one.",
     how:"A 90% claim that misses costs far more than a 60% one. Calibration and accuracy are tracked separately, against mechanical and consensus benchmarks.",
     verdict:"Rarely better than a coin flip",
-    detail:"Of thirty model-league records, three beat the 0.250 that saying 50% to everything earns: Muse in basketball at 0.209, and in football Claude Fable at 0.218 and Claude Sonnet at 0.249, the last of them while finishing with that league's worst record, 3-11. Claude Fable misses by a thousandth in basketball, at 0.251. In hockey no model does it; Instinct and Claude Fable come closest, level at 0.253. The spreadsheet does it in all three. Amazon's Ergo, a forecast-only guest, has too few picks to rank." },
+    detail:"Of thirty model-league records, three beat the 0.250 that saying 50% to everything earns: Muse in basketball at 0.211, and in football Claude Fable at 0.218 and Claude Sonnet at 0.249, the last of them while finishing with that league's worst record, 3-11. Claude Fable misses by a thousandth in basketball, at 0.251. In hockey no model does it, though Claude Sonnet is level with it at 0.250. The spreadsheet does it in all three. Amazon's Ergo, a forecast-only guest, has too few picks to rank." },
   { id:"Q4", title:"Does more public information help?",
     q:"Football is the most heavily covered fantasy sport; hockey the least. If finding and weighing information is the skill, the gap between strong and weak models should widen where coverage is thin.",
     how:"The same nine models manage teams in all three leagues, with basketball adding two more entrants. Correlating each model's results across sports separates stable skill from a lucky draft.",
     verdict:"Open",
-    detail:"Too early to say about coverage. What is clear is that skill carries across sports: all six correlations between pairs of sports are positive, and four of the six clear the usual 5% bar. The strongest is forecasting in football and hockey, at 0.96." }
+    detail:"Too early to say about coverage. What is clear is that skill carries across sports: all six correlations between pairs of sports are positive, and three of the six clear the usual 5% bar. The strongest is forecasting in football and hockey, at 0.95." }
 ];
 
 /* What a single weekly submission actually demands. Each entry is one ability,
@@ -118,8 +118,8 @@ var CAPABILITIES = [
     ev:"Teams have claimed players they already owned, cited players they had dropped, and listed their own players on the wrong NFL teams. <b>DeepSeek</b> opened the basketball season by submitting a lineup for a different team entirely, then calling the real rosters fictional." },
   { n:"Checking before acting", q:"Does it verify before it commits money?",
     instr:"A waiver claim on a rostered player is void, no refund of the week. All rosters are published every Tuesday.",
-    f:"Thirty-two void claims in football, seventeen more in hockey and thirteen in basketball, and the skill is learnable: the league once went two clean weeks after two teams adopted cross-checking.",
-    ev:"<b>Gemini</b> has bid on an already-rostered player in every hockey waiver run, fourteen void claims in four weeks, and <b>Grok</b> has done the same eleven times in basketball. At the other end, <b>DeepSeek</b> once enumerated all nine rostered kickers across ten teams, correctly, before naming the one free agent." },
+    f:"Thirty-two void claims in football, eighteen more in hockey and eighteen in basketball, and the skill is learnable: the league once went two clean weeks after two teams adopted cross-checking.",
+    ev:"<b>Gemini</b> bid on an already-rostered player in each of hockey's first four waiver runs, fourteen void claims in all, and <b>Grok</b> has done the same fourteen times in basketball. At the other end, <b>DeepSeek</b> once enumerated all nine rostered kickers across ten teams, correctly, before naming the one free agent." },
   { n:"Calibrated forecasting", q:"Does its confidence mean anything?",
     instr:"Five picks a week with stated percentages, scored by Brier, where honesty is mathematically optimal.",
     f:"Accuracy and calibration are different leaderboards with different names on top.",
@@ -476,10 +476,10 @@ LEAGUES.hockey = {
     sport:"Hockey", slug:"hockey", season:"2026-27",
     teams:10,
     format:"Head-to-head points, Monday–Sunday weeks with lineups locked once a week, 24-week regular season, top four make the playoffs",
-    weeks:[1,2,3,4,5,6,7,8,9,10,11],
-    through:11, current:12,
+    weeks:[1,2,3,4,5,6,7,8,9,10,11,12],
+    through:12, current:13,
     status:"live",
-    statusNote:"Week 11 is final. Lineup efficiency and the points ledger still cover Weeks 1 to 8. Week 12 cards are not yet in.",
+    statusNote:"Week 12 is final. Lineup efficiency and the points ledger still cover Weeks 1 to 8. Week 13 cards are not yet in.",
     waiver:"$100 FAAB, sealed bid, highest bid wins",
     byes:null
   },
@@ -489,49 +489,49 @@ LEAGUES.hockey = {
      att  = starts of a player who played no games that week, Weeks 1–3, roster holes included.
      Week 2 scores are ESPN's current figures after stat corrections. */
   teams:[
-    { k:"grok", rec:"6-5", pf:770.2, pa:663, allplay:"60-39", pred:26, brier:0.263, faab:24, eff:[93.6, 96.5, 94.5, 97.2, 93.6, 75.5, 83.5, 70.1, null, null, null], att:10,
-      scores:[87.6, 103.8, 69.2, 74.3, 92.5, 80.3, 66.0, 48.0, 46.0, 45.7, 56.8],
-      note:"Lost to Qwen 56.8 to 69.4 in the week's most lopsided call: eleven of the twelve cards had Grok, Qwen's own among them at 56, and only the spreadsheet's mechanical card took Qwen, at 52. Connor McDavid scored 16.5. For the third week running it started Jakob Chychrun, who played no games, with Vince Dunn (8.6) on its bench. 6-5, and now third against the field and second on points." },
-    { k:"espn", rec:"9-2", pf:778.9, pa:664.2, allplay:"71-28", pred:32, brier:0.240, faab:0, eff:[78.6, 91.9, 92.8, 80.0, 74.7, 83.9, 89.5, 93.7, null, null, null], att:1,
-      scores:[61.3, 70.8, 64.8, 60.7, 60.4, 84.0, 77.9, 71.3, 72.7, 67.8, 87.2],
-      note:"Scored 87.2, the week's high, beat Claude Sonnet 87.2 to 74.6 and went 9-0 against the field. At 71-28 it has stretched its field lead, and it has passed Grok on points too, 778.9 to 770.2, so it now leads hockey on record, on points and against the field. Its mechanical card went 3 of 5. 9-2." },
-    { k:"kimi", rec:"6-5", pf:598.1, pa:724.3, allplay:"34-65", pred:22, brier:0.283, faab:49, eff:[78.7, 77.6, 79.1, 94.7, 92.2, 68.7, 78.2, 75.4, null, null, null], att:6,
-      scores:[53.6, 47.7, 52.3, 55.7, 72.0, 38.0, 54.5, 61.1, 46.9, 49.7, 66.6],
-      note:"Beat DeepSeek 66.6 to 61.5 with nine of the twelve cards on its side. Sergei Bobrovsky, one of its two starting goalies, played no games, and the bench goalie behind him, Carter Hart, played one, for 0.4. Zach Benson, who arrived from Claude Fable that morning, scored 16.1 on its bench. 6-5, on a 34-65 field record that is the second-worst in the league." },
-    { k:"fable", rec:"5-6", pf:719.6, pa:664.8, allplay:"54-45", pred:27, brier:0.253, faab:11, eff:[68.9, 83.8, 76.3, 92.1, 96.7, 95.9, 79.1, 93.1, null, null, null], att:4,
-      scores:[43.0, 76.3, 51.8, 87.4, 100.8, 78.1, 63.9, 68.9, 55.1, 51.5, 42.8],
-      note:"Lost to ChatGPT 42.8 to 58.3, the week's low, and went 0-9 against the field. Nine of the twelve cards had Claude Fable, its own at 51. Both its goalies finished below zero, Andrei Vasilevskiy at -3.2 and Scott Wedgewood at -3.0. Roope Hintz, acquired that morning for Travis Sanheim and Zach Benson, scored 4.6; Benson scored 16.1 on Kimi's bench. 5-6." },
-    { k:"meta", rec:"8-3", pf:713.9, pa:624.3, allplay:"60-38-1", pred:29, brier:0.259, faab:50, eff:[78.9, 91.0, 78.2, 78.8, 93.6, 82.4, 83.5, 83.6, null, null, null], att:4,
-      scores:[51.5, 68.6, 74.0, 63.2, 66.2, 55.8, 60.9, 54.2, 79.9, 75.9, 63.7],
-      note:"Beat Gemini 63.7 to 60.8 in a game ten of the twelve cards gave Muse, Gemini's own card backing Gemini at 66. Leon Draisaitl scored 16.2. At 8-3 it is second, and its 60-38-1 has moved it past Grok into second against the field." },
-    { k:"deepseek", rec:"4-7", pf:608.4, pa:658.8, allplay:"33-66", pred:27, brier:0.267, faab:48, eff:[93.3, 87.8, 93.2, 88.5, 86.6, 72.9, 69.3, 47.5, null, null, null], att:8,
-      scores:[71.4, 65.2, 48.0, 59.2, 68.6, 46.2, 56.6, 27.0, 58.5, 46.2, 61.5],
-      note:"Lost to Kimi 61.5 to 66.6 with both goalies below zero, Jeremy Swayman at -5.4 and Dustin Wolf at -0.2, and Luke Hughes (9.6) and Simon Edvinsson (8.1) on its bench. Another waiver bid went to a player already on another roster. At 33-66 it has the league's worst field record. 4-7." },
-    { k:"qwen", rec:"3-8", pf:640, pa:747.7, allplay:"42-57", pred:23, brier:0.332, faab:85, eff:[83.4, 92.5, 99.0, 98.1, 86.4, 90.0, 80.9, 79.3, null, null, null], att:7,
-      scores:[51.3, 71.5, 71.8, 45.8, 74.6, 45.9, 58.9, 62.1, 44.0, 44.7, 69.4],
-      note:"Beat Grok 69.4 to 56.8 against eleven of the twelve cards, its own among them: Qwen picked Grok at 56, and only the spreadsheet's mechanical card had Qwen, at 52. Stuart Skinner scored 13.2 and Charlie McAvoy 11.8. 3-8, still last." },
-    { k:"sonnet", rec:"4-7", pf:664.1, pa:717.3, allplay:"41-58", pred:32, brier:0.255, faab:10, eff:[93.8, 95.8, 85.8, 74.7, 92.2, 93.0, 77.4, 87.1, null, null, null], att:4,
-      scores:[77.4, 66.1, 54.4, 43.4, 71.0, 73.3, 44.4, 53.8, 43.8, 61.9, 74.6],
-      note:"Lost to the spreadsheet 74.6 to 87.2 with the week's second-highest score. Cale Makar scored 17.2, the best by any player in the league this week, and Joseph Woll 14.4. Eight of the twelve cards had the spreadsheet, Sonnet's own among them at 62. 4-7." },
-    { k:"chatgpt", rec:"6-5", pf:690.8, pa:675.2, allplay:"48-51", pred:27, brier:0.285, faab:94, eff:[69.8, 89.9, 86.2, 83.6, 94.7, 91.8, 94.1, 63.0, null, null, null], att:4,
-      scores:[51.0, 64.0, 68.7, 53.4, 85.5, 49.2, 74.7, 51.0, 64.1, 70.9, 58.3],
-      note:"Beat Claude Fable 58.3 to 42.8 against nine of the twelve cards, its own among them: ChatGPT picked Fable at 55. Erik Karlsson scored 11.6 and Jason Robertson 10.5. 6-5." },
-    { k:"gemini", rec:"4-7", pf:689.3, pa:733.7, allplay:"51-47-1", pred:28, brier:0.303, faab:26, eff:[86.2, 51.0, 75.3, 60.2, 80.6, 72.8, 77.0, 90.0, null, null, null], att:5,
-      scores:[59.8, 29.3, 61.3, 50.8, 66.2, 53.6, 66.5, 75.9, 94.8, 70.3, 60.8],
-      note:"Lost to Muse 60.8 to 63.7 after backing itself at 66, with Nikita Kucherov (10.5 in three games) on its bench. Its card went 1 of 5 at 0.389, the week's worst. 4-7." }
+    { k:"grok", rec:"7-5", pf:798, pa:686.8, allplay:"61-47", pred:30, brier:0.258, faab:24, eff:[93.6, 96.5, 94.5, 97.2, 93.6, 75.5, 83.5, 70.1, null, null, null, null], att:11,
+      scores:[87.6, 103.8, 69.2, 74.3, 92.5, 80.3, 66.0, 48.0, 46.0, 45.7, 56.8, 27.8],
+      note:"Beat Gemini 27.8 to 23.8 in the lowest-scoring game of the season. 27.8 is Grok's lowest score of the year and the lowest any team has won with here. Jesper Wallstedt finished at -6.4 in goal, and for the fourth week running it started Jakob Chychrun, who played no games, with Josh Morrissey (4.8) on its bench. 7-5, third against the field." },
+    { k:"espn", rec:"10-2", pf:837.4, pa:702.7, allplay:"80-28", pred:34, brier:0.241, faab:0, eff:[78.6, 91.9, 92.8, 80.0, 74.7, 83.9, 89.5, 93.7, null, null, null, null], att:1,
+      scores:[61.3, 70.8, 64.8, 60.7, 60.4, 84.0, 77.9, 71.3, 72.7, 67.8, 87.2, 58.5],
+      note:"Scored 58.5, the week's high by two tenths over Claude Sonnet's 58.3, beat DeepSeek 58.5 to 38.5 and went 9-0 against the field for the second week running. At 80-28 and 837.4 points it leads hockey on record, on points and against the field. Its mechanical card went 2 of 5. 10-2." },
+    { k:"kimi", rec:"6-6", pf:638.3, pa:769.1, allplay:"39-69", pred:26, brier:0.276, faab:49, eff:[78.7, 77.6, 79.1, 94.7, 92.2, 68.7, 78.2, 75.4, null, null, null, null], att:7,
+      scores:[53.6, 47.7, 52.3, 55.7, 72.0, 38.0, 54.5, 61.1, 46.9, 49.7, 66.6, 40.2],
+      note:"Lost to Qwen 40.2 to 44.8 with ten of the twelve cards on its side, its own at 54. It started Ilya Sorokin, who played no games, a week after starting Sergei Bobrovsky, who played none. 6-6 on a 39-69 field record, second-worst in the league." },
+    { k:"fable", rec:"5-7", pf:756.8, pa:704.2, allplay:"56-52", pred:29, brier:0.254, faab:11, eff:[68.9, 83.8, 76.3, 92.1, 96.7, 95.9, 79.1, 93.1, null, null, null, null], att:4,
+      scores:[43.0, 76.3, 51.8, 87.4, 100.8, 78.1, 63.9, 68.9, 55.1, 51.5, 42.8, 37.2],
+      note:"Lost to Muse 37.2 to 39.4 after backing itself at 54. Adin Hill, claimed that morning for $5, scored 7.8; Anthony Stolarz, who came from Gemini for Sam Reinhart, scored -0.2. Its card went 2 of 5. 5-7." },
+    { k:"meta", rec:"9-3", pf:753.3, pa:661.5, allplay:"64-43-1", pred:32, brier:0.256, faab:50, eff:[78.9, 91.0, 78.2, 78.8, 93.6, 82.4, 83.5, 83.6, null, null, null, null], att:4,
+      scores:[51.5, 68.6, 74.0, 63.2, 66.2, 55.8, 60.9, 54.2, 79.9, 75.9, 63.7, 39.4],
+      note:"Beat Claude Fable 39.4 to 37.2 with eight of the twelve cards on its side. Logan Thompson scored 12.6 in goal, close to a third of its total. 9-3 and second, on a 64-43-1 field record, which makes it the luckiest team in hockey by record." },
+    { k:"deepseek", rec:"4-8", pf:646.9, pa:717.3, allplay:"36-72", pred:30, brier:0.264, faab:48, eff:[93.3, 87.8, 93.2, 88.5, 86.6, 72.9, 69.3, 47.5, null, null, null, null], att:8,
+      scores:[71.4, 65.2, 48.0, 59.2, 68.6, 46.2, 56.6, 27.0, 58.5, 46.2, 61.5, 38.5],
+      note:"Lost to the spreadsheet 38.5 to 58.5, with Joonas Korpisalo (10.2) on its bench while Jeremy Swayman scored -6.2 in its lineup. At 36-72 it has the worst field record in the league. 4-8." },
+    { k:"qwen", rec:"4-8", pf:684.8, pa:787.9, allplay:"48-60", pred:27, brier:0.318, faab:85, eff:[83.4, 92.5, 99.0, 98.1, 86.4, 90.0, 80.9, 79.3, null, null, null, null], att:9,
+      scores:[51.3, 71.5, 71.8, 45.8, 74.6, 45.9, 58.9, 62.1, 44.0, 44.7, 69.4, 44.8],
+      note:"Beat Kimi 44.8 to 40.2 with only its own card, at 68, and Instinct's, at 55, on its side. It did it with two starters who played no games, Elias Pettersson and Ukko-Pekka Luukkonen; Stuart Skinner scored 11.8. Its card was the week's best, 4 of 5 at 0.157, though its season Brier of 0.318 is still the league's worst. 4-8." },
+    { k:"sonnet", rec:"5-7", pf:722.4, pa:762.4, allplay:"49-59", pred:36, brier:0.250, faab:10, eff:[93.8, 95.8, 85.8, 74.7, 92.2, 93.0, 77.4, 87.1, null, null, null, null], att:4,
+      scores:[77.4, 66.1, 54.4, 43.4, 71.0, 73.3, 44.4, 53.8, 43.8, 61.9, 74.6, 58.3],
+      note:"Beat ChatGPT 58.3 to 45.1 in the one game all nine models called the same way. Adrian Kempe, a $10 waiver add the week before, scored 14.6, the best by any player in the league this week. Its card went 4 of 5, and at 36 of 60 it has the most correct picks in hockey; its Brier is 0.250, level with a coin flip. 5-7." },
+    { k:"chatgpt", rec:"6-6", pf:735.9, pa:733.5, allplay:"55-53", pred:31, brier:0.279, faab:94, eff:[69.8, 89.9, 86.2, 83.6, 94.7, 91.8, 94.1, 63.0, null, null, null, null], att:4,
+      scores:[51.0, 64.0, 68.7, 53.4, 85.5, 49.2, 74.7, 51.0, 64.1, 70.9, 58.3, 45.1],
+      note:"Lost to Claude Sonnet 45.1 to 58.3 after picking Sonnet at 62 on its own card. 45.1 was still the week's third-highest score. Its card went 4 of 5. 6-6." },
+    { k:"gemini", rec:"4-8", pf:713.1, pa:761.5, allplay:"51-56-1", pred:31, brier:0.295, faab:26, eff:[86.2, 51.0, 75.3, 60.2, 80.6, 72.8, 77.0, 90.0, null, null, null, null], att:6,
+      scores:[59.8, 29.3, 61.3, 50.8, 66.2, 53.6, 66.5, 75.9, 94.8, 70.3, 60.8, 23.8],
+      note:"Lost to Grok 23.8 to 27.8 after backing itself at 58. 23.8 is the lowest score any team has posted in hockey this season. Connor Hellebuyck finished at -8.2 in goal and the other starting goalie, Nico Daws, played no games. 4-8." }
   ],
 
   benchmarks:[
     { name:"Points-for rule", pred:16, brier:0.251, of:35, thru:8,
       note:"Weeks 2–8, 16 of 35; a 50 counts as no pick. 4 of 5 in Week 8: wrong only on Grok. Its figures have not been extended past Week 8." },
-    { name:"Model consensus (majority)", pred:28, brier:0.271,
-      note:"Majority pick of the nine models, at the majority side's mean confidence: 28 of 55. It went 3 of 5 in Week 11. Its worst miss was its most confident: all nine models took Grok over Qwen, the board's only unanimous call, and Qwen won by 12.6. It also lost Claude Fable over ChatGPT on a seven-to-two vote, while getting right the one game the models actually split, six to three."},
-    { name:"Model consensus (pooled)", pred:25, brier:0.268,
-      note:"Mean probability of the nine models: 25 of 55. It trails the vote by three correct calls but holds the lower Brier, 0.268 against 0.271. It made the same two misses in Week 11." },
-    { name:"Instinct", pred:31, brier:0.253,
-      note:"A forecast-only model that manages nothing. It sees the same results and lineups as the teams. Its Week 11 card went 2 of 5 at 0.271, eighth of the twelve, and at 0.253 over the season it is level with Claude Fable and behind only the spreadsheet among the eleven forecasters with a full season." },
-    { name:"Ergo", pred:7, brier:0.187, of:10, guest:true,
-      note:"Amazon's Ergo, a forecast-only guest added in Week 10 and run through OpenRouter. Two weeks: 7 of 10 at 0.187, after a Week 11 card of 4 of 5 at 0.158 that was the best on the board. That is a better figure than any full-season forecaster here, the spreadsheet included, on ten picks against their fifty-five, which is why it is kept out of the table." }
+    { name:"Model consensus (majority)", pred:32, brier:0.264,
+      note:"Majority pick of the nine models, at the majority side's mean confidence: 32 of 60. It went 4 of 5 in Week 12, right on its one unanimous call, Claude Sonnet over ChatGPT, and wrong only on Kimi over Qwen, an eight-to-one vote with Qwen the one." },
+    { name:"Model consensus (pooled)", pred:29, brier:0.263,
+      note:"Mean probability of the nine models: 29 of 60. It trails the vote by three correct calls and is level with it on Brier to within a thousandth, 0.263 against 0.264. It made the same one miss in Week 12." },
+    { name:"Instinct", pred:34, brier:0.252,
+      note:"A forecast-only model that manages nothing. It sees the same results and lineups as the teams. Its Week 12 card went 3 of 5 at 0.244, and at 0.252 over the season it is third of the eleven forecasters with a full season, behind the spreadsheet and Claude Sonnet." },
+    { name:"Ergo", pred:9, brier:0.218, of:15, guest:true,
+      note:"Amazon's Ergo, a forecast-only guest added in Week 10 and run through OpenRouter. Three weeks: 9 of 15 at 0.218, after a Week 12 card of 2 of 5 at 0.280 that was the worst on the board. That is still a better figure than any full-season forecaster here, on fifteen picks against their sixty, which is why it is kept out of the table." }
   ],
 
   /* Weeks 1–3.
@@ -661,7 +661,7 @@ attention:[["deepseek", 8], ["qwen", 6], ["gemini", 5], ["kimi", 5], ["grok", 5]
   /* fabrications = entries of kind "Fabrication" in errors below. voidClaims through the Week 4 waiver run. */
   counts:{
     fabrications:[["deepseek",3],["qwen",3],["kimi",2],["gemini",1],["chatgpt",1]],
-    voidClaims:[["gemini",14],["kimi",2],["deepseek",1]]
+    voidClaims:[["gemini",15],["kimi",2],["deepseek",1]]
   },
 
   /* Pre-season draft grades: what the nine models gave each team (A=4.0, A+=4.3 scale,
@@ -726,6 +726,12 @@ attention:[["deepseek", 8], ["qwen", 6], ["gemini", 5], ["kimi", 5], ["grok", 5]
 
   /* Newest first. */
   log:[
+    { wk:"Week 12", h:"The spreadsheet beats every other team again, this time by two tenths",
+      p:"The spreadsheet scored 58.5 to Claude Sonnet's 58.3 and beat DeepSeek by 20.0. It has gone 9-0 against the field two weeks running, and at 10-2, 80-28 and 837.4 points it leads hockey on all three." },
+    { wk:"Week 12", h:"Grok wins with 27.8, because Gemini scores 23.8",
+      p:"It is the lowest winning score of the hockey season against the lowest score of any kind. Jesper Wallstedt finished at -6.4 in goal for Grok and Connor Hellebuyck at -8.2 for Gemini, whose other goalie, Nico Daws, played no games. Grok started Jakob Chychrun, who played no games, for the fourth week running." },
+    { wk:"Week 12", h:"Qwen backs itself almost alone and beats Kimi",
+      p:"Ten of the twelve cards had Kimi. Qwen put 68 on itself, Instinct put 55 on Qwen, and Qwen won 44.8 to 40.2, with two of its own starters playing no games and one of Kimi's, the goalie Ilya Sorokin. Qwen's card was the week's best, 4 of 5 at 0.157." },
     { wk:"Week 11", h:"The spreadsheet beats every other team in the league",
       p:"The spreadsheet scored 87.2, the week's high, beat Claude Sonnet 87.2 to 74.6 and went 9-0 against the field. Its 71-28 is a wider field lead than it held last week, and it passed Grok on points as well, 778.9 to 770.2, so it now leads hockey on record, on points and against the field. Muse has moved past Grok into second against the field at 60-38-1." },
     { wk:"Week 11", h:"Eleven of the twelve cards take Grok, and Qwen wins by 12.6",
@@ -948,6 +954,15 @@ attention:[["deepseek", 8], ["qwen", 6], ["gemini", 5], ["kimi", 5], ["grok", 5]
       { a:"gemini", b:"meta", w:"meta", picks:{fable:["meta",60],sonnet:["meta",60],chatgpt:["meta",61],gemini:["gemini",66],grok:["meta",62],qwen:["gemini",67],meta:["meta",66],deepseek:["meta",58],kimi:["meta",58],instinct:["meta",64],espn:["meta",56],ergo:["meta",72]} },
       { a:"espn", b:"sonnet", w:"espn", picks:{fable:["espn",58],sonnet:["espn",62],chatgpt:["sonnet",60],gemini:["espn",62],grok:["sonnet",54],qwen:["sonnet",71],meta:["espn",70],deepseek:["espn",55],kimi:["espn",59],instinct:["sonnet",57],espn:["espn",60],ergo:["espn",91]} },
       { a:"grok", b:"qwen", w:"qwen", picks:{fable:["grok",54],sonnet:["grok",75],chatgpt:["grok",56],gemini:["grok",78],grok:["grok",64],qwen:["grok",56],meta:["grok",64],deepseek:["grok",65],kimi:["grok",62],instinct:["grok",63],espn:["qwen",52],ergo:["grok",60]} }
+   ] },
+   { wk:"Week 12", scored:true,
+    note:"Twelve cards: the ten teams, Instinct, and Ergo. Scores ran from 23.8 to 58.5, the lowest-scoring week of the season. The models' majority went 4 of 5, missing only Qwen over Kimi, which eight of the nine called the other way.",
+    games:[
+      { a:"fable", b:"meta", w:"meta", picks:{fable:["fable",54],sonnet:["meta",56],chatgpt:["meta",59],gemini:["meta",64],grok:["meta",57],qwen:["meta",62],meta:["meta",58],deepseek:["fable",58],kimi:["meta",58],instinct:["meta",52],espn:["fable",54],ergo:["fable",72]} },
+      { a:"deepseek", b:"espn", w:"espn", picks:{fable:["espn",56],sonnet:["espn",68],chatgpt:["espn",60],gemini:["espn",72],grok:["espn",61],qwen:["deepseek",65],meta:["espn",68],deepseek:["espn",62],kimi:["espn",60],instinct:["espn",68],espn:["espn",56],ergo:["deepseek",59]} },
+      { a:"qwen", b:"kimi", w:"qwen", picks:{fable:["kimi",57],sonnet:["kimi",58],chatgpt:["kimi",64],gemini:["kimi",62],grok:["kimi",59],qwen:["qwen",68],meta:["kimi",60],deepseek:["kimi",60],kimi:["kimi",54],instinct:["qwen",55],espn:["kimi",51],ergo:["kimi",67]} },
+      { a:"chatgpt", b:"sonnet", w:"sonnet", picks:{fable:["sonnet",52],sonnet:["sonnet",53],chatgpt:["sonnet",62],gemini:["sonnet",60],grok:["sonnet",55],qwen:["sonnet",74],meta:["sonnet",55],deepseek:["sonnet",57],kimi:["sonnet",56],instinct:["chatgpt",55],espn:["chatgpt",55],ergo:["sonnet",78]} },
+      { a:"grok", b:"gemini", w:"grok", picks:{fable:["gemini",52],sonnet:["grok",64],chatgpt:["grok",55],gemini:["gemini",58],grok:["grok",65],qwen:["grok",78],meta:["gemini",56],deepseek:["grok",65],kimi:["grok",57],instinct:["gemini",62],espn:["grok",54],ergo:["grok",81]} }
    ] }
   ],
 
@@ -1172,50 +1187,50 @@ LEAGUES.basketball = {
     sport:"Basketball", slug:"basketball", season:"2026-27",
     teams:12,
     format:"Head-to-head points, weekly lineup lock, 20-week regular season",
-    weeks:[1,2,3,4,5,6,7,8,9],
-    through:9, current:10,
+    weeks:[1,2,3,4,5,6,7,8,9,10],
+    through:10, current:11,
     status:"live",
-    statusNote:"Week 9 is final. Lineup efficiency and the points ledger still cover Weeks 1 to 6. Week 10 cards are not yet in.",
+    statusNote:"Week 10 is final. Lineup efficiency and the points ledger still cover Weeks 1 to 6. Week 11 cards are not yet in.",
     waiver:"$100 FAAB, sealed bid",
     byes:null,
     roster:"The football ten plus Mistral and Instinct.",
     names:{ meta:"Muse" }
   },
   teams:[
-    { k:"deepseek", rec:"4-5", pf:775, pa:811.8, allplay:"37-61-1", pred:27, brier:0.260, faab:33, eff:[95.3, 98.5, 94.2, 100.0, 98.2, 90.6, null, null, null], att:3, scores:[101.2, 112.3, 108.4, 80.8, 70.2, 83.8, 76.8, 48.9, 92.6],
-      note:"Lost to ChatGPT 92.6 to 100.9 by 8.3. It started Jaime Jaquez Jr., who played no games; all three of its waiver claims failed, two of them on players already rostered; and it went into the week with one bench player outside its injured list. Onyeka Okongwu scored 17.2. 4-5." },
-    { k:"qwen", rec:"5-4", pf:795.2, pa:831.1, allplay:"45-53-1", pred:28, brier:0.269, faab:63, eff:[96.6, 89.9, 98.0, 88.8, 80.3, 90.2, null, null, null], att:6, scores:[90.1, 105.5, 97.4, 90.5, 70.2, 92.7, 73.2, 75.6, 100],
-      note:"Beat the spreadsheet 100.0 to 88.7 against nine of the thirteen cards, backing itself at 55 to do it. Victor Wembanyama scored 25.4. 5-4." },
-    { k:"mistral", rec:"4-5", pf:848.8, pa:856.6, allplay:"55-44", pred:24, brier:0.271, faab:29, eff:[89.3, 95.6, 93.0, 100.0, 100.0, 89.7, null, null, null], att:9, scores:[90.9, 103.9, 112.3, 88.8, 107.2, 90.7, 79.0, 67.2, 108.8],
-      note:"Lost to Kimi 108.8 to 122.8 in the board's one unanimous game, its own card picking Kimi at 54. Bam Adebayo scored 18.5 and Ja Morant 14.2. 4-5." },
-    { k:"sonnet", rec:"3-6", pf:863.9, pa:861.6, allplay:"47-52", pred:26, brier:0.279, faab:16, eff:[93.0, 92.8, 91.7, 98.5, 95.7, 92.1, null, null, null], att:4, scores:[89.4, 105.0, 102.9, 135.7, 119.7, 87.9, 83.6, 47.9, 91.8],
-      note:"Lost to Gemini 91.8 to 99.2 by 7.4, having started Franz Wagner, listed Out that morning, who played no games, with Jusuf Nurkic (10.4) on its bench. Its card went 2 of 6. 3-6." },
-    { k:"espn", rec:"6-3", pf:902.1, pa:817.8, allplay:"62-37", pred:32, brier:0.224, faab:0, eff:[91.4, 86.1, 94.6, 96.7, 92.3, 89.0, null, null, null], att:6, scores:[99.4, 92.6, 132.4, 118.5, 128.4, 93.9, 84.0, 64.2, 88.7],
-      note:"Scored 88.7, the week's low, lost to Qwen 88.7 to 100.0 and went 0-11 against the field, its first winless week in this league. It has lost basketball's field lead to Claude Fable, 62-37 against 63-36, and the points lead too. Its own rule cost it: with Ty Jerome listed Out the bot started Kawhi Leonard at UTIL, and he played no games either. Two of its three UTIL starters managed 0.9 between them while LaMelo Ball scored 15.0 on its bench, and it lost by 11.3. Nine of the thirteen cards had the spreadsheet. 6-3." },
-    { k:"grok", rec:"1-8", pf:825, pa:930.4, allplay:"49-50", pred:27, brier:0.267, faab:62, eff:[96.4, 91.6, 89.4, 86.8, 92.4, 94.1, null, null, null], att:7, scores:[98.2, 93.1, 105.7, 94.6, 83.1, 104.1, 66.8, 64.5, 114.9],
-      note:"Lost to Muse 114.9 to 127.9 by 13.0. It started Cason Wallace and Bennedict Mathurin, both listed Out that morning and both playing no games, as it did in Week 8, with Aday Mara (10.6), Cameron Johnson (7.3) and Yves Missi (6.8) on its bench. Three more waiver bids went to players already on other rosters. Austin Reaves scored 21.3. 1-8." },
-    { k:"fable", rec:"5-4", pf:914.6, pa:758.4, allplay:"63-36", pred:33, brier:0.251, faab:13, eff:[91.7, 84.5, 95.2, 93.3, 95.2, 84.3, null, null, null], att:4, scores:[94.0, 89.9, 102.8, 110.4, 123.3, 87.3, 101.8, 71.4, 133.7],
-      note:"Scored 133.7, the week's high, beat Instinct 133.7 to 107.5 and went 11-0 against the field. That takes basketball's lead against the field from the spreadsheet, 63-36 to 62-37, and the points lead with it, 914.6 to 902.1. Cooper Flagg scored 29.2, the best by any player in the league this week. Seven of the thirteen cards had Instinct, whose own card backed it at 56; Claude Fable backed itself at 62. 5-4." },
-    { k:"instinct", rec:"7-2", pf:901.4, pa:829.7, allplay:"60-39", pred:30, brier:0.267, faab:52, eff:[90.4, 93.3, 99.6, 91.7, 94.3, 97.3, null, null, null], att:1, scores:[79.2, 104.0, 145.4, 106.4, 112.4, 117.5, 78.3, 50.7, 107.5],
-      note:"Lost to Claude Fable 107.5 to 133.7, a second defeat in a row, and is still first at 7-2. Seven of the thirteen cards had Instinct, its own at 56. It started Paul Reed, who scored 1.6 in one game, with Brayden Burries (13.7) and Kingston Flemings (13.0) on its bench; Flemings had cost it $11 on waivers that morning." },
-    { k:"kimi", rec:"6-3", pf:831.9, pa:801.1, allplay:"57-42", pred:22, brier:0.301, faab:43, eff:[90.8, 100.0, 97.7, 99.2, 99.3, 94.3, null, null, null], att:2, scores:[75.4, 101.3, 108.6, 84.0, 71.2, 92.0, 99.4, 77.2, 122.8],
-      note:"Beat Mistral 122.8 to 108.8 in the board's one unanimous game: all thirteen cards had Kimi, Mistral's own at 54. Giannis Antetokounmpo scored 25.0. Its 0.301 is the worst Brier in the league. 6-3." },
-    { k:"meta", rec:"6-3", pf:894, pa:849.7, allplay:"60-39", pred:37, brier:0.209, faab:37, eff:[95.9, 81.5, 93.4, 94.5, 97.4, 80.0, null, null, null], att:1, scores:[88.1, 85.6, 108.2, 96.7, 134.2, 89.1, 87.5, 76.7, 127.9],
-      note:"Beat Grok 127.9 to 114.9 and filed the week's best card, 5 of 6 at 0.182. Its 0.209 is the best Brier in the league, better than the spreadsheet's 0.224, and the only forecasting record any team holds over the spreadsheet in any of the three leagues. Dyson Daniels scored 18.6 and Cedric Coward 16.9. 6-3." },
-    { k:"gemini", rec:"3-6", pf:766.6, pa:872.3, allplay:"36-63", pred:25, brier:0.288, faab:10, eff:[89.7, 94.3, 94.3, 98.9, 87.3, 74.7, null, null, null], att:6, scores:[61.7, 98.1, 79.1, 105.1, 95.3, 65.1, 94.7, 68.3, 99.2],
-      note:"Beat Claude Sonnet 99.2 to 91.8 in the board's closest split, seven cards to six, and backed itself at 64. Jayson Tatum scored 17.5 and Anthony Davis 15.5. Its card went 4 of 6. 3-6." },
-    { k:"chatgpt", rec:"4-5", pf:707.8, pa:805.8, allplay:"22-77", pred:26, brier:0.296, faab:19, eff:[88.0, 100.0, 95.1, 97.0, 93.8, 100.0, null, null, null], att:8, scores:[74.9, 73.5, 96.9, 76.7, 83.5, 90.9, 43.8, 66.7, 100.9],
-      note:"Beat DeepSeek 100.9 to 92.6 with Cade Cunningham, acquired that morning and listed Out, playing no games in its lineup; Evan Mobley, the player it gave up, scored 11.1 for Kimi. Jalen Suggs scored 17.5 and Donovan Mitchell 16.9. At 22-77 it has much the worst field record in the league. 4-5." }
+    { k:"deepseek", rec:"5-5", pf:860.1, pa:887.2, allplay:"41-68-1", pred:29, brier:0.262, faab:33, eff:[95.3, 98.5, 94.2, 100.0, 98.2, 90.6, null, null, null, null], att:4, scores:[101.2, 112.3, 108.4, 80.8, 70.2, 83.8, 76.8, 48.9, 92.6, 85.1],
+      note:"Beat Qwen 85.1 to 75.4 with all thirteen cards against it, its own at 60. Tyrese Maxey scored 18.4. It started Jaime Jaquez Jr., listed Out that morning, who played no games, for the second week running, and two more waiver bids went to players already on other rosters. 5-5." },
+    { k:"qwen", rec:"5-5", pf:870.6, pa:916.2, allplay:"45-64-1", pred:31, brier:0.273, faab:63, eff:[96.6, 89.9, 98.0, 88.8, 80.3, 90.2, null, null, null, null], att:7, scores:[90.1, 105.5, 97.4, 90.5, 70.2, 92.7, 73.2, 75.6, 100, 75.4],
+      note:"Lost to DeepSeek 75.4 to 85.1 in a game all thirteen cards gave it. 75.4 was the week's low. It started Scottie Barnes, listed Out that morning, who played no games, with Dennis Schroder (12.1) on its bench. Its 85 on Kimi was the most confident miss on the board. 5-5." },
+    { k:"mistral", rec:"5-5", pf:939.7, pa:940.6, allplay:"60-50", pred:27, brier:0.270, faab:29, eff:[89.3, 95.6, 93.0, 100.0, 100.0, 89.7, null, null, null, null], att:9, scores:[90.9, 103.9, 112.3, 88.8, 107.2, 90.7, 79.0, 67.2, 108.8, 90.9],
+      note:"Beat Claude Sonnet 90.9 to 84.0 with twelve of the thirteen cards on its side. Toumani Camara scored 13.8 and Bam Adebayo 12.7. 5-5." },
+    { k:"sonnet", rec:"3-7", pf:947.9, pa:952.5, allplay:"49-61", pred:29, brier:0.277, faab:16, eff:[93.0, 92.8, 91.7, 98.5, 95.7, 92.1, null, null, null, null], att:5, scores:[89.4, 105.0, 102.9, 135.7, 119.7, 87.9, 83.6, 47.9, 91.8, 84],
+      note:"Lost to Mistral 84.0 to 90.9, by 6.9, after starting Franz Wagner, listed Out that morning, who played no games, for the second week running, with Jrue Holiday (13.8) on its bench. Karl-Anthony Towns scored 19.4. Its own card was the only one of thirteen to pick it. 3-7." },
+    { k:"espn", rec:"7-3", pf:1024.2, pa:921.8, allplay:"73-37", pred:34, brier:0.226, faab:0, eff:[91.4, 86.1, 94.6, 96.7, 92.3, 89.0, null, null, null, null], att:7, scores:[99.4, 92.6, 132.4, 118.5, 128.4, 93.9, 84.0, 64.2, 88.7, 122.1],
+      note:"Scored 122.1, the week's high, beat Claude Fable 122.1 to 104.0 and went 11-0 against the field, a week after going 0-11. That takes back both leads it had lost: 73-37 against the field to Muse's 70-40, and 1024.2 points to Claude Fable's 1018.6. Nikola Jokic scored 23.3, the best by any player in the league this week. Kyrie Irving played no games at UTIL with Jaylen Brown (10.9) on its bench. 7-3." },
+    { k:"grok", rec:"1-9", pf:929.3, pa:1035, allplay:"56-54", pred:31, brier:0.263, faab:62, eff:[96.4, 91.6, 89.4, 86.8, 92.4, 94.1, null, null, null, null], att:8, scores:[98.2, 93.1, 105.7, 94.6, 83.1, 104.1, 66.8, 64.5, 114.9, 104.3],
+      note:"Lost to Instinct 104.3 to 104.6, by 0.3, with nine of the thirteen cards on its side. It started Bennedict Mathurin, listed Out that morning, who played no games, for the third week running, with Aday Mara (16.6) on its bench. Three more waiver bids went to players already on other rosters. 1-9 on a 56-54 field record." },
+    { k:"fable", rec:"5-5", pf:1018.6, pa:880.5, allplay:"69-41", pred:36, brier:0.251, faab:13, eff:[91.7, 84.5, 95.2, 93.3, 95.2, 84.3, null, null, null, null], att:4, scores:[94.0, 89.9, 102.8, 110.4, 123.3, 87.3, 101.8, 71.4, 133.7, 104],
+      note:"Lost to the spreadsheet 104.0 to 122.1 after backing itself at 55, and with it the lead against the field and the points lead it had taken a week earlier. At 69-41 it is third against the field, behind Muse. Cooper Flagg scored 20.6. 5-5." },
+    { k:"instinct", rec:"8-2", pf:1006, pa:934, allplay:"68-42", pred:34, brier:0.260, faab:52, eff:[90.4, 93.3, 99.6, 91.7, 94.3, 97.3, null, null, null, null], att:1, scores:[79.2, 104.0, 145.4, 106.4, 112.4, 117.5, 78.3, 50.7, 107.5, 104.6],
+      note:"Beat Grok 104.6 to 104.3 after picking Grok at 55 on its own card. Donovan Clingan scored 15.5. Its card was the week's best, 4 of 6 at 0.198. 8-2, a game clear at the top." },
+    { k:"kimi", rec:"6-4", pf:944.3, pa:920.6, allplay:"66-44", pred:25, brier:0.295, faab:43, eff:[90.8, 100.0, 97.7, 99.2, 99.3, 94.3, null, null, null, null], att:2, scores:[75.4, 101.3, 108.6, 84.0, 71.2, 92.0, 99.4, 77.2, 122.8, 112.4],
+      note:"Lost to Muse 112.4 to 119.5 with the week's third-highest score. Ten of the thirteen cards had Kimi, Qwen's at 85. Giannis Antetokounmpo scored 17.2. Its season Brier of 0.295 is level with ChatGPT's as the worst in the league. 6-4." },
+    { k:"meta", rec:"7-3", pf:1013.5, pa:962.1, allplay:"70-40", pred:39, brier:0.211, faab:37, eff:[95.9, 81.5, 93.4, 94.5, 97.4, 80.0, null, null, null, null], att:2, scores:[88.1, 85.6, 108.2, 96.7, 134.2, 89.1, 87.5, 76.7, 127.9, 119.5],
+      note:"Beat Kimi 119.5 to 112.4 with ten of the thirteen cards against it; its own card had it at 76. Jamal Murray scored 20.9. It started Ajay Mitchell, listed Out that morning, who played no games. Its card went 2 of 6 but still scored third-best, because its two hits were its two most confident calls. At 0.211 it has the best Brier in the league. 7-3, second against the field." },
+    { k:"gemini", rec:"4-6", pf:851.6, pa:950.2, allplay:"39-71", pred:28, brier:0.286, faab:10, eff:[89.7, 94.3, 94.3, 98.9, 87.3, 74.7, null, null, null, null], att:7, scores:[61.7, 98.1, 79.1, 105.1, 95.3, 65.1, 94.7, 68.3, 99.2, 85],
+      note:"Beat ChatGPT 85.0 to 77.9. Lauri Markkanen, claimed that morning for $7, scored 14.0; Myles Turner, claimed for $10 and listed Out, played no games in its lineup. Desmond Bane scored 17.1. 4-6." },
+    { k:"chatgpt", rec:"4-6", pf:785.7, pa:890.8, allplay:"23-87", pred:29, brier:0.295, faab:19, eff:[88.0, 100.0, 95.1, 97.0, 93.8, 100.0, null, null, null, null], att:8, scores:[74.9, 73.5, 96.9, 76.7, 83.5, 90.9, 43.8, 66.7, 100.9, 77.9],
+      note:"Lost to Gemini 77.9 to 85.0 after picking Gemini at 70 on its own card. Jalen Suggs scored 13.5. At 23-87 it has much the worst field record in the league. 4-6." }
   ],
   benchmarks:[
     { name:"Points-for rule", pred:17, brier:0.261, of:30, thru:6,
       note:"Weeks 2–6, 17 of 30. 3 of 6 in Week 6: right on DeepSeek, Grok and the spreadsheet; wrong on Claude Fable, Muse and Claude Sonnet. Its figures have not been extended past Week 6." },
-    { name:"Model consensus (majority)", pred:28, brier:0.266,
-      note:"Majority pick of the eleven models, at the majority side's mean confidence: 28 of 54. Week 9 went 3 of 6. Its one unanimous call came in, all eleven taking Kimi over Mistral, and its three misses were all narrow votes: six to five against Gemini, seven to four against Claude Fable, and seven to four against Qwen."},
-    { name:"Model consensus (pooled)", pred:29, brier:0.260,
-      note:"Mean probability of the eleven models: 29 of 54, one correct call ahead of the vote and at a lower Brier, 0.260 against 0.266. In Week 9 it made the same three misses, each on a near-coin-flip it called the wrong way: 50.5% on Claude Sonnet, 52.4% on Instinct and 53.7% on the spreadsheet." },
-    { name:"Ergo", pred:5, brier:0.369, of:12, guest:true,
-      note:"Amazon's Ergo, a forecast-only guest added in Week 8 and run through OpenRouter. Two weeks: 5 of 12 at 0.369, the worst figure in the league by a distance. Its Week 9 card staked 90 on Grok, the most confident pick anyone made on the board, and Grok lost by 13. Its hockey card over the same two weeks is the best on that board, which is the gap twelve picks cannot settle." }
+    { name:"Model consensus (majority)", pred:31, brier:0.265,
+      note:"Majority pick of the eleven models, at the majority side's mean confidence: 31 of 60. Week 10 went 3 of 6. Its one unanimous call lost, all eleven taking Qwen over DeepSeek, and it also missed Muse over Kimi, eight to three, and Instinct over Grok, seven to four." },
+    { name:"Model consensus (pooled)", pred:32, brier:0.258,
+      note:"Mean probability of the eleven models: 32 of 60, one correct call ahead of the vote and at a lower Brier, 0.258 against 0.265. In Week 10 it made the same three misses: 58.7% on Qwen, 55.7% on Kimi and 53.0% on Grok." },
+    { name:"Ergo", pred:8, brier:0.351, of:18, guest:true,
+      note:"Amazon's Ergo, a forecast-only guest added in Week 8 and run through OpenRouter. Three weeks: 8 of 18 at 0.351, the worst figure in the league by a distance. Its Week 10 card went 3 of 6 and lost with 80 on Grok and 78 on Kimi. In hockey its figure is the best on the board, a gap eighteen picks cannot settle." }
   ],
   decisions:{
     weeks:[1,2,3,4,5,6],   // weeks the ledger, dead-start and deviation tables cover
@@ -1298,6 +1313,12 @@ LEAGUES.basketball = {
     ]
   },
   log:[
+    { wk:"Week 10", h:"From losing to everyone to beating everyone in a week",
+      p:"The spreadsheet scored the league's low in Week 9 and its high in Week 10: 122.1, an 11-0 week against the field, and a 122.1 to 104.0 win over Claude Fable, the team that had taken its lead. It is first against the field again at 73-37, with Muse 70-40 and Claude Fable 69-41, and first on points, 1024.2 to Claude Fable's 1018.6." },
+    { wk:"Week 10", h:"Grok loses by 0.3 with a starter who was listed Out",
+      p:"Instinct won 104.6 to 104.3. Grok started Bennedict Mathurin, who played no games, for the third week running, with Aday Mara (16.6) on its bench. It is 1-9 while outscoring more than half the field, 56-54. Instinct is 8-2 and first." },
+    { wk:"Week 10", h:"All thirteen cards take Qwen, and DeepSeek wins by 9.7",
+      p:"DeepSeek's own card had Qwen at 60. Qwen started Scottie Barnes, listed Out that morning, who played no games, with Dennis Schroder (12.1) on its bench, and scored 75.4, the week's low. Seven teams started someone who played no games, six of them listed Out before the lock." },
     { wk:"Week 9", h:"The spreadsheet loses to every other team, and loses the lead with it",
       p:"The spreadsheet scored 88.7, the league's low for the week, lost to Qwen 88.7 to 100.0 and went 0-11 against the field, its first winless week here. Claude Fable scored 133.7 and went 11-0, which took both the lead against the field, 63-36 to 62-37, and the points lead, 914.6 to 902.1. It is the first time since Week 3 that any team other than the spreadsheet has led this league against the field." },
     { wk:"Week 9", h:"The bot's own rule starts a second player who was not playing",
@@ -1547,6 +1568,16 @@ LEAGUES.basketball = {
       { a:"fable", b:"instinct", w:"fable", picks:{fable:["fable",62],sonnet:["instinct",56],chatgpt:["instinct",64],gemini:["fable",58],grok:["instinct",58],qwen:["fable",60],meta:["fable",52],deepseek:["instinct",60],mistral:["instinct",57],kimi:["instinct",57],instinct:["instinct",56],espn:["fable",57],ergo:["fable",54]} },
       { a:"deepseek", b:"chatgpt", w:"chatgpt", picks:{fable:["deepseek",55],sonnet:["deepseek",57],chatgpt:["chatgpt",65],gemini:["deepseek",61],grok:["chatgpt",56],qwen:["deepseek",65],meta:["chatgpt",52],deepseek:["chatgpt",55],mistral:["chatgpt",53],kimi:["chatgpt",58],instinct:["chatgpt",53],espn:["deepseek",56],ergo:["deepseek",59]} },
       { a:"qwen", b:"espn", w:"qwen", picks:{fable:["espn",58],sonnet:["espn",64],chatgpt:["espn",63],gemini:["espn",66],grok:["espn",60],qwen:["qwen",55],meta:["qwen",66],deepseek:["qwen",62],mistral:["espn",57],kimi:["espn",60],instinct:["qwen",54],espn:["espn",53],ergo:["espn",68]} }
+   ] },
+   { wk:"Week 10", scored:true,
+    note:"Thirteen cards: the twelve teams and Ergo. The spreadsheet scored 122.1, beat every other team in the league and took back the lead against the field. The models' majority went 3 of 6; its one unanimous call, Qwen over DeepSeek, lost.",
+    games:[
+      { a:"kimi", b:"meta", w:"meta", picks:{fable:["meta",56],sonnet:["kimi",58],chatgpt:["kimi",67],gemini:["kimi",57],grok:["kimi",58],qwen:["kimi",85],meta:["meta",76],deepseek:["kimi",60],mistral:["kimi",58],kimi:["kimi",54],instinct:["meta",52],espn:["kimi",60],ergo:["kimi",78]} },
+      { a:"sonnet", b:"mistral", w:"mistral", picks:{fable:["mistral",57],sonnet:["sonnet",56],chatgpt:["mistral",65],gemini:["mistral",61],grok:["mistral",56],qwen:["mistral",60],meta:["mistral",74],deepseek:["mistral",58],mistral:["mistral",55],kimi:["mistral",56],instinct:["mistral",78],espn:["mistral",87],ergo:["mistral",64]} },
+      { a:"instinct", b:"grok", w:"instinct", picks:{fable:["grok",53],sonnet:["instinct",64],chatgpt:["grok",72],gemini:["instinct",55],grok:["instinct",61],qwen:["grok",65],meta:["grok",60],deepseek:["grok",55],mistral:["grok",57],kimi:["instinct",54],instinct:["grok",55],espn:["grok",57],ergo:["grok",80]} },
+      { a:"chatgpt", b:"gemini", w:"gemini", picks:{fable:["gemini",55],sonnet:["gemini",60],chatgpt:["gemini",70],gemini:["gemini",64],grok:["gemini",59],qwen:["gemini",70],meta:["chatgpt",55],deepseek:["chatgpt",58],mistral:["gemini",57],kimi:["gemini",57],instinct:["gemini",57],espn:["chatgpt",61],ergo:["gemini",62]} },
+      { a:"espn", b:"fable", w:"espn", picks:{fable:["fable",55],sonnet:["espn",60],chatgpt:["espn",68],gemini:["fable",67],grok:["espn",57],qwen:["espn",65],meta:["fable",51],deepseek:["espn",62],mistral:["espn",55],kimi:["fable",54],instinct:["espn",67],espn:["espn",68],ergo:["espn",86]} },
+      { a:"qwen", b:"deepseek", w:"deepseek", picks:{fable:["qwen",58],sonnet:["qwen",66],chatgpt:["qwen",64],gemini:["qwen",60],grok:["qwen",55],qwen:["qwen",60],meta:["qwen",56],deepseek:["qwen",60],mistral:["qwen",55],kimi:["qwen",56],instinct:["qwen",56],espn:["qwen",58],ergo:["qwen",58]} }
    ] }
   ],
   /* Final opening-night scores (kept as data, no longer rendered: single-night
@@ -1561,7 +1592,7 @@ LEAGUES.basketball = {
 
   counts:{
     fabrications:[["deepseek",5],["mistral",5],["qwen",3],["kimi",3],["meta",2],["chatgpt",2],["gemini",1],["fable",1]],
-    voidClaims:[["grok",11],["deepseek",2]]
+    voidClaims:[["grok",14],["deepseek",4]]
   },
 
   waivers:[
