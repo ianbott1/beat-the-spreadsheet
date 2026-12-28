@@ -283,8 +283,10 @@ function playoffState(L){
   var semis = P.semis.map(function(g){ return play(g[0], g[1], P.semiWeek, g[2]); });
   return {semis:semis, final:play(semis[0].win, semis[1].win, P.finalWeek, P.finalWinner)};
 }
+/* Colours are each logo's own, lifted enough to glow on the dark band. */
+var POC = {espn:"#CDFB1F",fable:"#F08A63",sonnet:"#F08A63",meta:"#3D97FF",qwen:"#8E70FF",grok:"#E9E5DB",kimi:"#E9E5DB",chatgpt:"#E9E5DB",deepseek:"#6C86FF",gemini:"#6FA3FF",mistral:"#FF8A2A",instinct:"#E9E5DB"};
 function bracket(box, L){
-  var P = L.playoffs, S = playoffState(L), F = S.final, NS = "http://www.w3.org/2000/svg", dp = L.meta.slug==="football" ? 2 : 1;
+  var P = L.playoffs, S = playoffState(L), F = S.final, dp = L.meta.slug==="football" ? 2 : 1, GOLD = "#F2C14E", IDLE = "#5A5448";
   var nm = function(k){ return CG.teamName(k,L); }, say = function(k){ return k==="espn" ? "the spreadsheet" : nm(k); }, cap = function(t){ return t.charAt(0).toUpperCase()+t.slice(1); };
   var seed = {}; P.seeds.forEach(function(s,i){ seed[s[0]] = {n:i+1, rec:s[1]}; });
   var both = S.semis.every(function(g){ return g.win; });
@@ -292,52 +294,96 @@ function bracket(box, L){
   document.getElementById("po-h").textContent = F.win ? cap(say(F.win))+" wins the title" : both ? cap(say(F.a))+" plays "+say(F.b)+" for the title" : "Four teams, two weeks, one title";
   document.getElementById("po-p").textContent = F.win ? "In the Week "+P.finalWeek+" final, "+line(F)+"."
     : both ? "In the semifinals, "+line(S.semis[0])+" and "+line(S.semis[1])+". The final is Week "+P.finalWeek+"."
-    : cap(say(P.semis[0][0]))+" plays "+say(P.semis[0][1])+" and "+say(P.semis[1][0])+" plays "+say(P.semis[1][1])+" in Week "+P.semiWeek+". The winners meet in Week "+P.finalWeek+".";
+    : cap(say(P.semis[0][0]))+" plays "+say(P.semis[0][1])+" and "+say(P.semis[1][0])+" plays "+say(P.semis[1][1])+" in Week\u00a0"+P.semiWeek+". The winners meet in Week\u00a0"+P.finalWeek+".";
 
-  function tile(k, g, side){
-    var pt = side ? g.y : g.x, d = el("div","po-t"+(g.win ? (g.win===k ? " win" : " out") : "")); d.style.setProperty("--c","var(--t-"+k+")");
-    d.appendChild(CG.sigil(k,48));
-    var n = el("span","po-n"), sm = el("small",null,"No. "+seed[k].n);
-    n.appendChild(el("b",null,nm(k)));
-    sm.appendChild(el("span","sd"," seed")); sm.appendChild(document.createTextNode(" · "+seed[k].rec));
-    n.appendChild(sm); d.appendChild(n);
-    d.appendChild(el("span","po-s"+(pt==null ? " none" : ""), pt==null ? "" : pt.toFixed(dp)));
-    return d;
+  function sheet(id, W, H, cls){
+    var defs = [], back = [], mid = [], top = [];
+    defs.push('<filter id="'+id+'gl" x="-40%" y="-40%" width="180%" height="180%" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="9"/></filter>',
+      '<filter id="'+id+'gr"><feColorMatrix type="saturate" values="0"/></filter>',
+      '<linearGradient id="'+id+'au" x1="0" x2="1"><stop offset="0" stop-color="#8F5E12"/><stop offset=".22" stop-color="#F0BE4A"/><stop offset=".38" stop-color="#FFF0B8"/><stop offset=".56" stop-color="#E9AF35"/><stop offset=".82" stop-color="#A66E17"/><stop offset="1" stop-color="#D79B2C"/></linearGradient>',
+      '<radialGradient id="'+id+'halo"><stop offset="0" stop-color="'+(F.win ? POC[F.win] : GOLD)+'" stop-opacity=".34"/><stop offset="1" stop-color="'+(F.win ? POC[F.win] : GOLD)+'" stop-opacity="0"/></radialGradient>');
+    var o = {
+      text:function(x,y,t,c,size,anchor,fill){ top.push('<text x="'+x+'" y="'+y+'" class="'+c+'" font-size="'+size+'" text-anchor="'+(anchor||"start")+'"'+(fill ? ' style="fill:'+fill+'"' : "")+'>'+t+'</text>'); },
+      node:function(k,x,y,s,out){
+        var c = id+"c"+defs.length, r = s*.24;
+        defs.push('<clipPath id="'+c+'"><rect x="'+(x-s/2)+'" y="'+(y-s/2)+'" width="'+s+'" height="'+s+'" rx="'+r+'"/></clipPath>');
+        if(!out) back.push('<rect x="'+(x-s/2)+'" y="'+(y-s/2)+'" width="'+s+'" height="'+s+'" rx="'+r+'" fill="'+POC[k]+'" opacity=".55" filter="url(#'+id+'gl)"/>');
+        top.push('<rect x="'+(x-s/2-4)+'" y="'+(y-s/2-4)+'" width="'+(s+8)+'" height="'+(s+8)+'" rx="'+(r+4)+'" fill="#100F0D"/><g'+(out ? ' class="dim"' : "")+'><image href="'+CG.sigil(k,20).getAttribute("src")+'" x="'+(x-s/2)+'" y="'+(y-s/2)+'" width="'+s+'" height="'+s+'" clip-path="url(#'+c+')"'+(out ? ' filter="url(#'+id+'gr)"' : "")+'/></g>');
+      },
+      slot:function(x,y,s){ top.push('<rect x="'+(x-s/2)+'" y="'+(y-s/2)+'" width="'+s+'" height="'+s+'" rx="'+s*.24+'" fill="#1A1815" stroke="'+IDLE+'" stroke-width="2" stroke-dasharray="6 6"/><text x="'+x+'" y="'+(y+s*.17)+'" class="nm" font-size="'+s*.48+'" text-anchor="middle" style="fill:#7C7466">?</text>'); },
+      /* state: "won" (bright, glowing), "lost" (faint), "open" (team colour, no result yet), "idle" (nobody yet) */
+      path:function(d,k,state,w){
+        var c = k ? POC[k] : IDLE;
+        if(state==="won") back.push('<path class="ln" d="'+d+'" stroke="'+c+'" stroke-width="'+w*1.7+'" opacity=".5" filter="url(#'+id+'gl)"/>');
+        (state==="won" ? mid : back).push('<path class="ln" d="'+d+'" stroke="'+(state==="lost" ? "#48433A" : c)+'" stroke-width="'+(state==="won" ? w : w*.62)+'"'+(state==="idle" ? ' stroke-dasharray="5 7"' : "")+'/>');
+        if(state==="won" || state==="open") mid.push('<path class="run" d="'+d+'" pathLength="1" stroke-width="'+w*.55+'"/>');
+      },
+      trophy:function(x,y,h){
+        var s = h/200, rays = ""; for(var i=0;i<18;i++){ var a = i*20*Math.PI/180, b = a+.13, R = h*1.55; rays += "M0 0L"+(Math.cos(a)*R).toFixed(1)+" "+(Math.sin(a)*R).toFixed(1)+"L"+(Math.cos(b)*R).toFixed(1)+" "+(Math.sin(b)*R).toFixed(1)+"Z"; }
+        back.unshift('<circle cx="'+x+'" cy="'+(y+h*.42)+'" r="'+h*1.35+'" fill="url(#'+id+'halo)"/><path transform="translate('+x+' '+(y+h*.42)+')" d="'+rays+'" fill="url(#'+id+'halo)" opacity=".5"/>');
+        top.push('<g transform="translate('+(x-80*s)+' '+y+') scale('+s+')"><g fill="none" stroke="url(#'+id+'au)" stroke-width="9"><path d="M37 30C2 22 4 80 52 90"/><path d="M123 30C158 22 156 80 108 90"/></g>'
+          +'<path d="M32 14H128C128 72 114 108 80 114C46 108 32 72 32 14Z" fill="url(#'+id+'au)"/><path d="M46 22C48 62 56 90 72 102C62 80 58 52 58 22Z" fill="#fff" opacity=".42"/><ellipse cx="80" cy="14" rx="48" ry="7.5" fill="#6E470C"/><ellipse cx="80" cy="14" rx="48" ry="7.5" fill="none" stroke="#FFE39A" stroke-width="2.5"/>'
+          +'<path d="M72 112H88L93 146H67Z" fill="url(#'+id+'au)"/><ellipse cx="80" cy="121" rx="15" ry="6" fill="url(#'+id+'au)"/><path d="M54 146H106L112 160H48Z" fill="url(#'+id+'au)"/><rect x="40" y="160" width="80" height="30" rx="3" fill="#2A2620" stroke="#4B4438"/><rect x="58" y="168" width="44" height="14" rx="1.5" fill="url(#'+id+'au)"/></g>');
+      },
+      out:function(){ return '<svg class="'+cls+'" viewBox="0 0 '+W+" "+H+'" aria-hidden="true"><defs>'+defs.join("")+'</defs>'+back.join("")+mid.join("")+top.join("")+'</svg>'; }
+    };
+    return o;
   }
-  function waiting(g){
-    var d = el("div","po-t tbd"), p = el("span","po-pair"); p.appendChild(CG.sigil(g.a,38)); p.appendChild(CG.sigil(g.b,38)); d.appendChild(p);
-    var n = el("span","po-n"); n.appendChild(el("small",null,nm(g.a)+" or "+nm(g.b))); d.appendChild(n); return d;
+  var st = function(g,k){ return g.win ? (g.win===k ? "won" : "lost") : "open"; };
+  var pt = function(g,k){ var v = g.a===k ? g.x : g.y; return v==null ? null : v.toFixed(dp); };
+
+  /* wide: a semifinal down each side, the final and the trophy between them */
+  function wide(){
+    var s = sheet("w",1200,500,"wide"), Y = [130,430], M = 280, N = 96, fx = [470,730];
+    S.semis.forEach(function(g,i){
+      var f = i ? -1 : 1, X = function(x){ return i ? 1200-x : x; }, end = i ? "end" : "start", opp = i ? "start" : "end";
+      [g.a,g.b].forEach(function(k,j){
+        var y = Y[j], d = j ? -1 : 1, state = st(g,k), out = state==="lost", c = out ? "#7C7466" : null;
+        s.path("M"+X(100)+" "+y+"H"+X(352)+"Q"+X(372)+" "+y+" "+X(372)+" "+(y+20*d)+"V"+(g.win ? (M-20*d)+"Q"+X(372)+" "+M+" "+X(392)+" "+M+"H"+(fx[i]-f*N/2) : M), k, state, 7);
+        s.node(k,X(56),y,N,out);
+        s.text(X(124),y-16,nm(k),"nm",42,end,c);
+        s.text(X(124),y+30,"No. "+seed[k].n+" · "+seed[k].rec,"sm",13.5,end,out ? "#7C7466" : null);
+        if(pt(g,k)) s.text(X(346),y+42,pt(g,k),"sc",36,opp,out ? "#7C7466" : POC[k]);
+      });
+      if(!g.win) s.path("M"+X(372)+" "+M+"H"+(fx[i]-f*N/2), null, "idle", 7);
+      s.text(X(350),M-5,"Semifinal","sm",13,opp,"#F2C14E"); s.text(X(350),M+15,"Week "+P.semiWeek,"sm",13,opp);
+      var k = g.win, state = k ? (F.win ? (F.win===k ? "won" : "lost") : "open") : "idle";
+      s.path("M"+(fx[i]+f*N/2)+" "+M+"H"+(600-f*20)+"Q600 "+M+" 600 "+(M-20)+"V214", k, state, 7);
+      if(k){ s.node(k,fx[i],M,N,state==="lost"); s.text(fx[i],M+84,nm(k),"nm",30,"middle",state==="lost" ? "#7C7466" : null); if(pt(F,k)) s.text(fx[i],M+122,pt(F,k),"sc",38,"middle",state==="lost" ? "#7C7466" : POC[k]); if(state==="won") s.text(fx[i],M+148,"Champion","sm",15,"middle","#F2C14E"); }
+      else s.slot(fx[i],M,N);
+    });
+    s.trophy(600,18,200);
+    s.text(600,M+36,"The final","sm",13,"middle","#F2C14E"); s.text(600,M+56,"Week "+P.finalWeek,"sm",13,"middle");
+    return s.out();
   }
-  function head(a,b){ var h = el("div","po-h"); h.appendChild(el("b",null,a)); h.appendChild(el("span",null,b)); return h; }
-
-  var fb = el("div","po-f"); fb.setAttribute("aria-hidden","true");
-  fb.appendChild(el("span","ref","B1")); fb.appendChild(el("span","fx","fx"));
-  var f = el("span","f"); f.appendChild(document.createTextNode("=")); f.appendChild(el("b",null,"CHAMPION")); f.appendChild(document.createTextNode("("+L.meta.sport+") ")); f.appendChild(el("i",null,"→ "+(F.win ? nm(F.win) : "#N/A")));
-  fb.appendChild(f); box.appendChild(fb);
-
-  var grid = el("div","po-g"), svg = document.createElementNS(NS,"svg"); svg.setAttribute("class","po-l"); svg.setAttribute("aria-hidden","true"); grid.appendChild(svg);
-  var ties = S.semis.map(function(g){ var c = el("div","po-c"), a = tile(g.a,g,0), b = tile(g.b,g,1); c.appendChild(head("Semifinal","Week "+P.semiWeek)); c.appendChild(a); c.appendChild(b); return {col:c, a:a, b:b, g:g}; });
-  var mid = el("div","po-c mid"), w = el("div","po-w"+(F.win ? " done" : "")), cell = el("div","po-cell");
-  if(F.win){ w.style.setProperty("--c","var(--t-"+F.win+")"); cell.appendChild(CG.sigil(F.win,92)); w.appendChild(cell); w.appendChild(el("b",null,nm(F.win))); w.appendChild(el("span",null,"Champion")); }
-  else { cell.innerHTML = '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><path d="M14 7h20v12c0 7-4 12-10 12s-10-5-10-12z"/><path d="M14 11H6c0 8 3 12 9 13M34 11h8c0 8-3 12-9 13M24 31v7M16 42h16M19 42c0-3 2-4 5-4s5 1 5 4"/></svg>'; w.appendChild(cell); w.appendChild(el("span",null,"Champion")); }
-  var slots = S.semis.map(function(g,i){ return g.win ? tile(g.win,F,i) : waiting(g); });
-  mid.appendChild(w); mid.appendChild(head("Final","Week "+P.finalWeek)); slots.forEach(function(s){ mid.appendChild(s); });
-  grid.appendChild(ties[0].col); grid.appendChild(mid); grid.appendChild(ties[1].col); box.appendChild(grid);
-
-  function draw(){
-    var o = grid.getBoundingClientRect(), R = function(n){ var r = n.getBoundingClientRect(); return {l:r.left-o.left, r:r.right-o.left, t:r.top-o.top, b:r.bottom-o.top, x:(r.left+r.right)/2-o.left, y:(r.top+r.bottom)/2-o.top}; };
-    svg.setAttribute("viewBox","0 0 "+o.width+" "+o.height); while(svg.firstChild) svg.removeChild(svg.firstChild);
-    var down = R(mid).t > R(ties[0].b).b, plain = [], lit = [];
-    ties.forEach(function(t,i){ var s = R(slots[i]);
-      [[t.a,t.g.a],[t.b,t.g.b]].forEach(function(p){ var r = R(p[0]), d;
-        if(down){ var gx = i ? r.r+7 : r.l-7, my = R(t.b).b+20; d = p[0]===t.b ? "M"+r.x+" "+r.b+"V"+s.t : "M"+(i ? r.r : r.l)+" "+r.y+"H"+gx+"V"+my+"H"+s.x+"V"+s.t; }
-        else { var x0 = i ? r.l : r.r, x1 = i ? s.r : s.l, m = (x0+x1)/2; d = "M"+x0+" "+r.y+"H"+m+"V"+s.y+"H"+x1; }
-        (t.g.win===p[1] ? lit : plain).push([d,p[1]]); }); });
-    plain.concat(lit).forEach(function(q,i){ var e = document.createElementNS(NS,"path"); e.setAttribute("d",q[0]); if(i>=plain.length){ e.setAttribute("class","won"); e.setAttribute("pathLength","1"); e.style.stroke = "var(--t-"+q[1]+")"; } svg.appendChild(e); });
+  /* tall: the same bracket reading left to right */
+  function tall(){
+    var s = sheet("t",390,530,"tall"), Y = [[56,176],[366,486]], N = 54, fx = 264, tx = 343, C = 271;
+    S.semis.forEach(function(g,i){
+      var M = (Y[i][0]+Y[i][1])/2;
+      [g.a,g.b].forEach(function(k,j){
+        var y = Y[i][j], d = j ? -1 : 1, state = st(g,k), out = state==="lost", c = out ? "#7C7466" : null;
+        s.path("M54 "+y+"H200Q214 "+y+" 214 "+(y+14*d)+"V"+(g.win ? (M-14*d)+"Q214 "+M+" 228 "+M+"H"+(fx-N/2) : M), k, state, 5.5);
+        s.node(k,29,y,N,out);
+        s.text(68,y-10,nm(k),"nm",24,"start",c);
+        s.text(68,y+20,"#"+seed[k].n+" · "+seed[k].rec,"sm",11,"start",out ? "#7C7466" : null);
+        if(pt(g,k)) s.text(203,y+25,pt(g,k),"sc",21,"end",out ? "#7C7466" : POC[k]);
+      });
+      if(!g.win) s.path("M214 "+M+"H"+(fx-N/2), null, "idle", 5.5);
+      s.text(68,M+6,"Semi · Week "+P.semiWeek,"sm",11,"start","#F2C14E");
+      var k = g.win, state = k ? (F.win ? (F.win===k ? "won" : "lost") : "open") : "idle", v = i ? -1 : 1;
+      s.path("M"+(fx+N/2)+" "+M+"H"+(tx-14)+"Q"+tx+" "+M+" "+tx+" "+(M+14*v)+"V"+(C-v*62), k, state, 5.5);
+      if(k){ s.node(k,fx,M,N,state==="lost"); if(pt(F,k)) s.text(fx,M+51,pt(F,k),"sc",24,"middle",state==="lost" ? "#7C7466" : POC[k]); if(state==="won") s.text(fx,M+68,"Champion","sm",11.5,"middle","#F2C14E"); }
+      else s.slot(fx,M,N);
+    });
+    s.trophy(tx,C-56,112);
+    s.text(272,C-2,"Final","sm",11,"end","#F2C14E"); s.text(272,C+14,"Week "+P.finalWeek,"sm",11,"end");
+    return s.out();
   }
-  draw();
-  if(window.ResizeObserver){ var last = ""; new ResizeObserver(function(){ var r = grid.getBoundingClientRect(), k = Math.round(r.width)+"x"+Math.round(r.height); if(k!==last){ last = k; draw(); } }).observe(grid); }
-  else window.addEventListener("resize",draw);
+  box.innerHTML = wide()+tall();
+  /* the drawing is hidden from screen readers; this says the same thing in words */
+  var sr = "Semifinals, Week "+P.semiWeek+": "+S.semis.map(function(g){ return [g.a,g.b].map(function(k){ return nm(k)+" (No. "+seed[k].n+" seed, "+seed[k].rec+")"+(pt(g,k) ? " "+pt(g,k) : ""); }).join(" against "); }).join("; ")+". Final, Week "+P.finalWeek+(both ? ": "+nm(F.a)+" against "+nm(F.b) : "")+(F.win ? ". Champion: "+nm(F.win) : "")+".";
+  box.setAttribute("role","img"); box.setAttribute("aria-label",sr);
 }
 
 CG.leaguePage = function(L){

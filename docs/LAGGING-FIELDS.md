@@ -556,7 +556,9 @@ and Week 17 fills in the champion. Nothing in the bracket is typed by hand.
 If a playoff game ends level, name the winner ESPN gives: a third entry on that
 semifinal, or `finalWinner`. `check-data.js` fails until it is there.
 
-The styles are in `bracket.css`, which only `football.html` loads. Hockey and
+The bracket is an SVG graph on a dark band, drawn twice (wide, and tall for phones
+and tablets) by `bracket()` in `league.js`; `bracket.css` shows whichever fits. The
+styles are in `bracket.css`, which only `football.html` loads. Hockey and
 basketball can use the same thing with a `playoffs` block, the page section and
 that stylesheet. When the final is scored, `statusLabel` needs changing by hand.
 
