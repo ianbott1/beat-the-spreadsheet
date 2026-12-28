@@ -352,6 +352,21 @@ starts, and the count is seven, not eight. Smith's 0 belongs in the variance col
 The same test decides every later week: check whether the player's team had a game before counting a 0
 against the manager.
 
+## Kyrie Irving, basketball Week 10: not counted
+
+**Ian's ruling, 28 December 2026: a spreadsheet starter its own rule would have benched is not counted as a
+starter who played no games.** The count describes a team's decisions, and the spreadsheet's only decision is
+its rule, which leaves out anyone ESPN lists Out.
+
+The round file has Irving listed Day-to-Day on Monday 21 December, and says the pre-lock recheck did not run.
+Dallas's coach said that morning Irving was not expected to play on Tuesday or Wednesday (Dallas Sports
+Journal, 11:36 AM CT), and the league's injury report had Irving Out by that evening (Athlon Sports, 7:10 PM CT).
+What ESPN's own page showed at 5:30 PM CT is not recorded, so the ruling rests on those two reports.
+
+What changed: the season count is 63, not 64; Week 10 added six, not seven; the spreadsheet's `att` is 6, not 7.
+The score stands at 122.1 as played. Weeks 7 to 9 are unchanged. The round file still lists Irving, as a record
+of what happened. **When Week 10's lineups are costed, leave Irving out of the dead-start column.**
+
 ## The home page's 5% sentence contradicted the table under it
 
 `index.html` builds the answer to "Does skill carry from one sport to another?" from the six correlations, and
