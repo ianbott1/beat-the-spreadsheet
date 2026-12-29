@@ -562,6 +562,18 @@ styles are in `bracket.css`, which only `football.html` loads. Hockey and
 basketball can use the same thing with a `playoffs` block, the page section and
 that stylesheet. When the final is scored, `statusLabel` needs changing by hand.
 
+**Playoff weeks count in every column.** From Week 16, `rec`, `pf`, `pa`, `allplay`, `pred` and `brier` include the
+playoff week, consolation games and all, which is what `check-data.js` recomputes and what keeps luck (wins against
+field record) on the same games. So `rec` no longer equals ESPN's regular-season standings: the spreadsheet is 12-3
+here and 11-3 there. The bracket's `seeds` keep the regular-season records, and the football page says so under the table.
+
+**Void claims in the free-agent round count too.** In Week 16 Muse tried to add Sean Tucker and Emanuel Wilson after
+other teams had won them on waivers. The chart counts bids on players another team owns, so `counts.voidClaims` has 2
+for Muse. Grok's claim that named no player is not such a bid and is not counted.
+
+**`HYPOTHESES` in `data.js` holds typed figures the Method page prints.** Q1 and Q3 quote football records and Brier
+scores. Re-read them every week; they are easy to miss because they are not in any HTML file.
+
 `check-data.js` validates neither `current` nor `status`, so nothing else will.
 `statusPill` is currently dead code: no page calls it, and the only `.pill`
 elements rendered are the Q1-Q4 verdicts on study.html.

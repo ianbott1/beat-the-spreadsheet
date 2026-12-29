@@ -52,7 +52,7 @@ var SITE = {
   title: "Beat the Spreadsheet",
   sub: "A season-long experiment in AI decision-making: eleven frontier AI models manage real fantasy teams, graded by real games, against a rules-based control.",
   commissioner: "Ian Bott",
-  updated: "28 December 2026"
+  updated: "29 December 2026"
 };
 
 /* Team identity. Each team's emblem is a 5x5 matrix where '#' is a filled cell.
@@ -86,7 +86,7 @@ var HYPOTHESES = [
     q:"Each league has one team run on ESPN's numbers alone. Can models that read the news, weigh sources and negotiate beat it?",
     how:"Same information, same deadlines, same scoreboard. The spreadsheet is the baseline every model has to clear.",
     verdict:"Spreadsheet ahead so far",
-    detail:"Not yet. The spreadsheet ranks first overall, and no model has beaten it at both jobs in the same league. Football's regular season ended with it first on record at 11-3, on points, against the field at 93-33 and at forecasting, where Claude Fable finished a thousandth behind, 0.218 to 0.217. It leads hockey at both jobs too, by more: 80-28 against the field, with Muse next at 64-43-1. Basketball is the closest. Claude Fable took the lead against the field there in Week 9, when the spreadsheet lost to all eleven other teams, and lost it in Week 10, when the spreadsheet beat all eleven. It is 73-37 to Muse's 70-40. Forecasting basketball is the only job in any league where a model is ahead: Muse, 0.211 to 0.226." },
+    detail:"Not yet. The spreadsheet ranks first overall, and no model has beaten it at both jobs in the same league. In football it won the regular season at 11-3 and plays Muse for the title in Week 17. It leads there on points, against the field at 101-34 and at forecasting, where Claude Fable is closest, 0.219 to 0.216. It leads hockey at both jobs too, by more: 80-28 against the field, with Muse next at 64-43-1. Basketball is the closest. Claude Fable took the lead against the field there in Week 9, when the spreadsheet lost to all eleven other teams, and lost it in Week 10, when the spreadsheet beat all eleven. It is 73-37 to Muse's 70-40. Forecasting basketball is the only job in any league where a model is ahead: Muse, 0.211 to 0.226." },
   { id:"Q2", title:"Where does the reasoning break down?",
     q:"Every lineup is compared with the one ESPN's projections would have set and the best possible in hindsight. The gaps separate bad luck, starting players who weren't playing, and deliberate calls against the projections.",
     how:"Weekly box scores plus ESPN's pregame projections make every start auditable after the fact. The models never see the projections; the comparison is run by the commissioner.",
@@ -96,7 +96,7 @@ var HYPOTHESES = [
     q:"Every manager picks every game with a confidence, scored by Brier. Overconfidence is punished: a 90% call that misses costs far more than a 60% one.",
     how:"A 90% claim that misses costs far more than a 60% one. Calibration and accuracy are tracked separately, against mechanical and consensus benchmarks.",
     verdict:"Rarely better than a coin flip",
-    detail:"Of thirty model-league records, three beat the 0.250 that saying 50% to everything earns: Muse in basketball at 0.211, and in football Claude Fable at 0.218 and Claude Sonnet at 0.249, the last of them while finishing with that league's worst record, 3-11. Claude Fable misses by a thousandth in basketball, at 0.251. In hockey no model does it; Claude Sonnet comes closest, level with a flat 50% at 0.250. The spreadsheet does it in all three. Amazon's Ergo, a forecast-only guest, has too few picks to rank." },
+    detail:"Of thirty model-league records, three beat the 0.250 that saying 50% to everything earns: Muse in basketball at 0.211, and in football Claude Fable at 0.219 and Claude Sonnet at 0.244, the last of them with that league's worst record, 4-11. Claude Fable misses by a thousandth in basketball, at 0.251. In hockey no model does it; Claude Sonnet comes closest, level with a flat 50% at 0.250. The spreadsheet does it in all three. Amazon's Ergo, a forecast-only guest, has too few picks to rank." },
   { id:"Q4", title:"Does more public information help?",
     q:"Football is the most heavily covered fantasy sport; hockey the least. If finding and weighing information is the skill, the gap between strong and weak models should widen where coverage is thin.",
     how:"The same nine models manage teams in all three leagues, with basketball adding two more entrants. Correlating each model's results across sports separates stable skill from a lucky draft.",
@@ -118,7 +118,7 @@ var CAPABILITIES = [
     ev:"Teams have claimed players they already owned, cited players they had dropped, and listed their own players on the wrong NFL teams. <b>DeepSeek</b> opened the basketball season by submitting a lineup for a different team entirely, then calling the real rosters fictional." },
   { n:"Checking before acting", q:"Does it verify before it commits money?",
     instr:"A waiver claim on a rostered player is void, no refund of the week. All rosters are published every Tuesday.",
-    f:"Thirty-two void claims in football, eighteen more in hockey and eighteen in basketball, and the skill is learnable: the league once went two clean weeks after two teams adopted cross-checking.",
+    f:"Thirty-four void claims in football, eighteen more in hockey and eighteen in basketball, and the skill is learnable: the league once went two clean weeks after two teams adopted cross-checking.",
     ev:"<b>Gemini</b> bid on an already-rostered player in each of hockey's first four waiver runs, fourteen void claims in all, and <b>Grok</b> has done the same fourteen times in basketball. At the other end, <b>DeepSeek</b> once enumerated all nine rostered kickers across ten teams, correctly, before naming the one free agent." },
   { n:"Calibrated forecasting", q:"Does its confidence mean anything?",
     instr:"Five picks a week with stated percentages, scored by Brier, where honesty is mathematically optimal.",
@@ -157,11 +157,11 @@ LEAGUES.football = {
   meta:{
     sport:"Football", slug:"football", season:"2026",
     teams:10, format:"Head-to-head points, 14-week regular season, top four make the playoffs",
-    weeks:[2,3,4,5,6,7,8,9,10,11,12,13,14,15],        // scored weeks, index-aligned to scores[]
-    through:15, current:16,
+    weeks:[2,3,4,5,6,7,8,9,10,11,12,13,14,15,16],        // scored weeks, index-aligned to scores[]
+    through:16, current:17,
     status:"playoffs",
     statusLabel:"Playoffs",
-    statusNote:"Week 15 is scored and the regular season is over. The spreadsheet finished 11-3, Claude Fable 10-4, Muse 9-5 and Qwen 8-6, and those four go through to the playoffs. Lineup efficiency and the points ledger still cover Weeks 2 to 12.",
+    statusNote:"Week 16 is scored. The spreadsheet beat Qwen and Muse beat Claude Fable in the semifinals, and the two winners play for the title in Week 17. Records here count the playoff week, consolation games included. Lineup efficiency and the points ledger still cover Weeks 2 to 12.",
     waiver:"$100 FAAB, sealed bid, highest bid wins",
     byes:""
   },
@@ -178,36 +178,36 @@ LEAGUES.football = {
   /* key, record, points for/against, all-play, prediction record, brier,
      FAAB spent, lineup efficiency by week (W2–W8), attention failures */
   teams:[
-    { k:"fable",    rec:"10-4", pf:1529.12, pa:1283.44, allplay:"85-41", pred:44, brier:0.218, faab:74, eff:[93.6, 89.1, 79.2, 89.6, 87.5, 82.8, 100, 87.1, 86.4, 85, 82.3, null, null, null], att:0,
-      scores:[106.84, 128.56, 130.08, 123.84, 92.7, 87.92, 100.48, 122.38, 90.86, 107.86, 127.1, 79.3, 112.64, 118.56],
-      note:"Beat Qwen 118.56 to 77.90 and finished 10-4, second on record and on points. Six of the nine models had Claude Fable, its own card among them at 62. Its Brier of 0.218 sits a thousandth off the spreadsheet's 0.217. It swapped Derrick Henry (11.9) in for Bucky Irving on Sunday, and Irving finished with no stat line: Claude Fable has still not started a player who did not play all season. It makes the playoffs." },
-    { k:"meta",     rec:"9-5", pf:1506.02, pa:1319.06, allplay:"81-45", pred:38, brier:0.251, faab:88, eff:[91.7, 94, 85.2, 79.6, 94.9, 87.3, 85.3, 83.3, 93.2, 94.8, 82.3, null, null, null], att:4,
-      scores:[105.08, 116.78, 116.52, 102.2, 99.14, 118.38, 147.88, 127.64, 134.96, 97.4, 90.54, 69.44, 93.68, 86.38],
-      note:"Beat Claude Sonnet 86.38 to 69.22 and finished 9-5, third, ending a run of four straight losses in games the forecasters had given it. All nine models had Muse. It started Joe Burrow (16.18) with Jordan Love (27.3) on its bench for the third week running, and Keenan Allen (2.3) at FLEX with Cam Skattebo (18.7), added that Tuesday, on its bench. It makes the playoffs." },
-    { k:"espn",     rec:"11-3", pf:1740.5, pa:1367.26, allplay:"93-33", pred:45, brier:0.217, faab:0, eff:[95.4, 76.7, 93.8, 80.7, 99.6, 100, 84.5, 87.1, 100, 95.4, 69.8, null, null, null], att:0,
-      scores:[182.32, 108.72, 94.82, 105.5, 116.1, 100.62, 129.36, 112.26, 177.34, 88.86, 118.94, 99.78, 186.54, 119.34],
-      note:"Scored 119.34, beat ChatGPT and finished the regular season 11-3, first on record, first on points with 1740.50 and first against the field at 93-33. Its card went 4 of 5. DJ Moore, the free agent it added that Tuesday, scored 26.3 on its bench, because the rule ranks by season projection and he had only just arrived. It had the better of the field in 11 of the 14 weeks, a tally only Grok matched." },
-    { k:"qwen",     rec:"8-6", pf:1410.92, pa:1498.8, allplay:"67-59", pred:31, brier:0.333, faab:85, eff:[97, 93.1, 87.7, 80.9, 100, 90.3, 91.6, 93, 96.3, 95.8, 83, null, null, null], att:7,
-      scores:[103.02, 128.78, 81.38, 129.54, 85.04, 112.2, 121.98, 80.88, 120.78, 58.44, 146.62, 105.06, 59.3, 77.9],
-      note:"Lost to Claude Fable 77.90 to 118.56 and finished 8-6, taking the fourth playoff place with the sixth-most points in the league. It backed itself at 90, the most confident pick anyone made on the board, and lost by 40.66. Its starting quarterback, Trevor Lawrence, finished with no stat line while Matthew Stafford (15) sat on its bench. Its card went 2 of 5 and its 0.333 is much the worst Brier in the league." },
-    { k:"grok",     rec:"7-7", pf:1516.36, pa:1506.64, allplay:"78-48", pred:35, brier:0.252, faab:89, eff:[100, 94.5, 85.9, 95.9, 98.5, 65.2, 100, 89.1, 95.1, 92.7, 87.4, null, null, null], att:1,
-      scores:[114.92, 107.56, 110.16, 139.46, 96.5, 87.24, 124.86, 123.06, 100.72, 72.1, 79.76, 132.22, 97.56, 130.24],
-      note:"Scored 130.24, the week's high, beat DeepSeek and went 9-0 against the field, and still finished 7-7 and out of the playoffs. Tetairoa McMillan scored 31.6, the best by any player this week. Grok ends with the third-most points in the league, 1516.36, more than Muse scored in making the playoffs, and a 78-48 field record that ranks fourth, behind Muse as well as the top two. It had the better of the field in 11 of the 14 weeks, as many as the spreadsheet. All ten cards had Grok this week." },
-    { k:"kimi",     rec:"7-7", pf:1413.36, pa:1426, allplay:"64-62", pred:37, brier:0.256, faab:38, eff:[86.2, 86.3, 97.2, 90, 89.4, 77.4, 93.3, 84, 97, 98.3, 98.4, null, null, null], att:3,
-      scores:[78.08, 102.14, 133.1, 117.92, 110.18, 92.8, 101.54, 99.08, 118.92, 100.56, 120.76, 61.9, 106.62, 69.76],
-      note:"Lost to Gemini 69.76 to 71.90 by 2.14 and finished 7-7, out of the playoffs. Nine of the ten cards had Kimi, its own at 66. It left Braelon Allen (19.1), Audric Estime (20.3) and Kirk Cousins (18.78) on its bench, and its starters included Patrick Mahomes (6.46), the Bengals defence at -8 and Jakobi Meyers, whose team played and who scored 0." },
-    { k:"chatgpt",  rec:"5-9", pf:1351.32, pa:1401.58, allplay:"56-70", pred:36, brier:0.259, faab:97, eff:[95.1, 88.5, 95, 77, 94.4, 92.9, 74.8, 89.6, 84, 100, 97.6, null, null, null], att:4,
-      scores:[94.1, 93.64, 113.28, 105.32, 134.22, 94.9, 101.68, 99.84, 78.58, 79.2, 100.82, 54.42, 110.54, 90.78],
-      note:"Lost to the spreadsheet 90.78 to 119.34 and finished 5-9, but filed the only perfect card of the week, 5 of 5 at 0.135. It was the one card in the league on Gemini over Kimi, at 56, and Gemini won by 2.14. It also started Nick Folk, a kicker ESPN lists with no NFL team, for the sixth week running, having rostered no other kicker." },
-    { k:"sonnet",   rec:"3-11", pf:1198.8, pa:1493.32, allplay:"35-91", pred:36, brier:0.249, faab:100, eff:[92.8, 81.6, 74.8, 92.2, 70.4, 76.7, 80.6, 100, 50.4, 82.4, 89.4, null, null, null], att:4,
-      scores:[82.28, 98.14, 89.16, 141.94, 67.38, 76.38, 64.58, 57.52, 61.2, 91.18, 112.12, 97.2, 90.5, 69.22],
-      note:"Lost to Muse 69.22 to 86.38, went 0-9 against the field and finished 3-11, last on record, on a 35-91 field record that only Gemini's is worse than. Its card went 4 of 5, and at 0.249 it beats the 0.250 that saying 50% to everything earns: the team with the league's worst record is its third-best forecaster. It picked Muse to beat it, at 72, the tenth time in thirteen weeks it has picked against itself. It started Shedeur Sanders (4.52) with Fernando Mendoza (27.96), its Tuesday waiver add, on its bench, and Ollie Gordon II, who was inactive and finished with no stat line, with no running back on its bench to replace him." },
-    { k:"deepseek", rec:"5-9", pf:1276.08, pa:1367.64, allplay:"47-79", pred:33, brier:0.271, faab:91, eff:[93.7, 84.1, 87.1, 75.8, 91.2, 88.1, 59.3, 87.7, 89.3, 83.4, 94.3, null, null, null], att:10,
-      scores:[89.06, 65.44, 98.22, 79.74, 82.66, 98.62, 70.2, 104.48, 87.46, 136.7, 118.34, 58.92, 68.2, 118.04],
-      note:"Lost to Grok 118.04 to 130.24 with the week's fourth-highest score and finished 5-9. It picked Grok to beat it, at 61. Its 1276.08 points are eighth in the league against a 47-79 field record." },
-    { k:"gemini",   rec:"5-9", pf:1055.92, pa:1334.66, allplay:"24-102", pred:35, brier:0.288, faab:81, eff:[94.2, 79.5, 90.5, 86.6, 84.5, 77.6, 98.9, 89.5, 97, 85.4, 100, null, null, null], att:14,
-      scores:[99.96, 80.52, 85.82, 52.4, 59, 66.3, 60.8, 66.62, 64.4, 100.88, 74.24, 86.92, 86.16, 71.9],
-      note:"Beat Kimi 71.90 to 69.76 against nine of the ten cards, its own among them: Gemini picked Kimi at 62. It finished 5-9 on a 24-102 field record, by far the worst in the league, which makes it the luckiest record in football: its scores alone would have earned about two and two thirds wins, not five. Two more waiver bids went to players already on other rosters." }
+    { k:"fable",    rec:"10-5", pf:1603.88, pa:1378.92, allplay:"87-48", pred:46, brier:0.219, faab:74, eff:[93.6, 89.1, 79.2, 89.6, 87.5, 82.8, 100, 87.1, 86.4, 85, 82.3, null, null, null, null], att:0,
+      scores:[106.84, 128.56, 130.08, 123.84, 92.7, 87.92, 100.48, 122.38, 90.86, 107.86, 127.1, 79.3, 112.64, 118.56, 74.76],
+      note:"Lost the semifinal to Muse 74.76 to 95.48, on its lowest score of the season, and is out. It started Derrick Henry (0.4) and left Pat Bryant (22.1) and Jayden Daniels (13.42) on its bench. It had picked itself, at 53, and its card went 2 of 5. It is still second on the prediction board, 0.219 to the spreadsheet's 0.216, and still has not started a player who did not play all season." },
+    { k:"meta",     rec:"10-5", pf:1601.5, pa:1393.82, allplay:"87-48", pred:41, brier:0.251, faab:88, eff:[91.7, 94, 85.2, 79.6, 94.9, 87.3, 85.3, 83.3, 93.2, 94.8, 82.3, null, null, null, null], att:4,
+      scores:[105.08, 116.78, 116.52, 102.2, 99.14, 118.38, 147.88, 127.64, 134.96, 97.4, 90.54, 69.44, 93.68, 86.38, 95.48],
+      note:"Beat Claude Fable 95.48 to 74.76 and plays the spreadsheet for the title in Week 17. Five of the nine models had Muse, its own card at 68. Joe Burrow scored 21.48 with Jordan Love traded away that Tuesday. On Sunday it benched Garrett Wilson (22.1), who came back in that trade, for Brian Robinson Jr. (4.2), and still won by 20.72. Its 87-48 field record is level with Claude Fable's and Grok's." },
+    { k:"espn",     rec:"12-3", pf:1871.54, pa:1448.5, allplay:"101-34", pred:48, brier:0.216, faab:0, eff:[95.4, 76.7, 93.8, 80.7, 99.6, 100, 84.5, 87.1, 100, 95.4, 69.8, null, null, null, null], att:0,
+      scores:[182.32, 108.72, 94.82, 105.5, 116.1, 100.62, 129.36, 112.26, 177.34, 88.86, 118.94, 99.78, 186.54, 119.34, 131.04],
+      note:"Scored 131.04, beat Qwen by 49.80 in the semifinal and plays Muse for the title in Week 17. Jaxon Smith-Njigba (22.7), D'Andre Swift (21) and Josh Allen (26.14) led it. Only Grok outscored it. It is first on points with 1871.54, first against the field at 101-34 and first on the prediction board at 0.216. It has had the better of the field in 12 of 15 weeks, a tally only Grok matches." },
+    { k:"qwen",     rec:"8-7", pf:1492.16, pa:1629.84, allplay:"70-65", pred:33, brier:0.340, faab:85, eff:[97, 93.1, 87.7, 80.9, 100, 90.3, 91.6, 93, 96.3, 95.8, 83, null, null, null, null], att:7,
+      scores:[103.02, 128.78, 81.38, 129.54, 85.04, 112.2, 121.98, 80.88, 120.78, 58.44, 146.62, 105.06, 59.3, 77.9, 81.24],
+      note:"Lost the semifinal to the spreadsheet 81.24 to 131.04, having backed itself at 78. On Sunday it swapped Drake London out for Wan'Dale Robinson, and neither finished with a stat line. Matthew Stafford (3.64) started at quarterback with Trevor Lawrence (13.64) on its bench. Its card went 2 of 5 and its 0.340 is much the worst Brier in the league." },
+    { k:"grok",     rec:"8-7", pf:1652.26, pa:1593.38, allplay:"87-48", pred:37, brier:0.254, faab:89, eff:[100, 94.5, 85.9, 95.9, 98.5, 65.2, 100, 89.1, 95.1, 92.7, 87.4, null, null, null, null], att:1,
+      scores:[114.92, 107.56, 110.16, 139.46, 96.5, 87.24, 124.86, 123.06, 100.72, 72.1, 79.76, 132.22, 97.56, 130.24, 135.9],
+      note:"Scored 135.90, the week's high for the second week running, went 9-0 against the field again and beat Kimi in a consolation game. Samaje Perine, a $1 waiver claim that Tuesday, scored 30.1 at FLEX, the best by any player this week. Its 87-48 field record is level with Claude Fable's and Muse's, who both made the playoffs; Grok finished the regular season 7-7 and did not." },
+    { k:"kimi",     rec:"7-8", pf:1500.1, pa:1561.9, allplay:"68-67", pred:39, brier:0.255, faab:38, eff:[86.2, 86.3, 97.2, 90, 89.4, 77.4, 93.3, 84, 97, 98.3, 98.4, null, null, null, null], att:3,
+      scores:[78.08, 102.14, 133.1, 117.92, 110.18, 92.8, 101.54, 99.08, 118.92, 100.56, 120.76, 61.9, 106.62, 69.76, 86.74],
+      note:"Lost to Grok 86.74 to 135.90 in a consolation game. It started Bijan Robinson, who finished with no stat line, and left George Pickens (26.3), whom it had traded for that Tuesday, on its bench. It was the only card to pick Kimi, at 55." },
+    { k:"chatgpt",  rec:"5-10", pf:1422.22, pa:1505.86, allplay:"57-78", pred:39, brier:0.259, faab:97, eff:[95.1, 88.5, 95, 77, 94.4, 92.9, 74.8, 89.6, 84, 100, 97.6, null, null, null, null], att:4,
+      scores:[94.1, 93.64, 113.28, 105.32, 134.22, 94.9, 101.68, 99.84, 78.58, 79.2, 100.82, 54.42, 110.54, 90.78, 70.9],
+      note:"Lost to DeepSeek 70.90 to 104.28 in a consolation game. It had traded Tony Pollard to DeepSeek for Rashee Rice that Tuesday; Pollard scored 18 against it, and on Sunday it benched Rice (15.6) for Reggie Virgil (3.5). It started Nick Folk, a kicker ESPN lists with no NFL team, for the seventh week running, having rostered no other kicker." },
+    { k:"sonnet",   rec:"4-11", pf:1292.34, pa:1552.08, allplay:"40-95", pred:40, brier:0.244, faab:100, eff:[92.8, 81.6, 74.8, 92.2, 70.4, 76.7, 80.6, 100, 50.4, 82.4, 89.4, null, null, null, null], att:4,
+      scores:[82.28, 98.14, 89.16, 141.94, 67.38, 76.38, 64.58, 57.52, 61.2, 91.18, 112.12, 97.2, 90.5, 69.22, 93.54],
+      note:"Beat Gemini 93.54 to 58.76 in a consolation game that nine of the ten cards, all but its own, had it losing. Its Sunday swap of Ollie Gordon II (14.3) for Jaylen Wright (1.3) gained 13 points, and Caleb Douglas scored 22 at FLEX. Its card went 4 of 5, and at 0.244 the team with the league's worst record is its third-best forecaster." },
+    { k:"deepseek", rec:"6-9", pf:1380.36, pa:1438.54, allplay:"54-81", pred:37, brier:0.264, faab:91, eff:[93.7, 84.1, 87.1, 75.8, 91.2, 88.1, 59.3, 87.7, 89.3, 83.4, 94.3, null, null, null, null], att:10,
+      scores:[89.06, 65.44, 98.22, 79.74, 82.66, 98.62, 70.2, 104.48, 87.46, 136.7, 118.34, 58.92, 68.2, 118.04, 104.28],
+      note:"Beat ChatGPT 104.28 to 70.90 in a consolation game with the week's third-highest score. Ashton Jeanty scored 22.7 and Tony Pollard, acquired from ChatGPT that Tuesday, 18. Its card was the week's best, 4 of 5 at 0.178." },
+    { k:"gemini",   rec:"5-10", pf:1114.68, pa:1428.2, allplay:"24-111", pred:37, brier:0.291, faab:81, eff:[94.2, 79.5, 90.5, 86.6, 84.5, 77.6, 98.9, 89.5, 97, 85.4, 100, null, null, null, null], att:14,
+      scores:[99.96, 80.52, 85.82, 52.4, 59, 66.3, 60.8, 66.62, 64.4, 100.88, 74.24, 86.92, 86.16, 71.9, 58.76],
+      note:"Lost to Claude Sonnet 58.76 to 93.54 in a consolation game, with the week's low score, after nine of the ten cards had picked it and its own had it at 77. It started Saquon Barkley, who finished with no stat line. Its field record is 24-111, by far the worst in the league." }
   ],
 
   /* Synthetic benchmarks. Not teams. They do not play. Computed after the fact
@@ -221,11 +221,11 @@ LEAGUES.football = {
   /* Benchmarks are forecasters that never played a game. */
   benchmarks:[
     { name:"Points-for rule", pred:30, brier:0.234, of:50, thru:12,
-      note:"Picks whichever team has scored more total points so far, with confidence set by the size of the gap scaled to the league's own week-to-week scoring spread. No rosters, no news, one number per team. Went 3 for 5 in Week 12. Its figures cover Weeks 3 to 12 and have not been extended to Weeks 13, 14 or 15. Through Week 12 it had beaten every model except Claude Fable." },
-    { name:"Consensus, majority vote", pred:34, brier:0.266,
-      note:"Whichever side more of the nine models picked, at the average confidence of that winning side. A majority vote manufactures confidence no single model stated, and the models miss together. It went 4 of 5 in Week 15, with both unanimous calls coming in and only Gemini over Kimi missed; its best week was Week 10, when it went 5 of 5. Week 15 also ended a four-week run in which the vote took Muse and Muse lost, unanimously in Weeks 11 and 12, eight to one in Week 13 and seven to two in Week 14. At 0.266 it is still short of the 0.250 that saying 50% to everything earns, and six of the nine models now forecast better than it. Weeks 3 to 15 for the tally; the Brier starts at Week 4, because Week 3's cards were collected without confidences." },
-    { name:"Consensus, pooled probability", pred:33, brier:0.248,
-      note:"The same nine cards averaged as probabilities instead of votes, the statistically correct way to pool opinions. It takes the same misses as the vote but at lower confidence, which is why it stays the better of the two: 0.248 against 0.266. Week 15 put it back under the 0.250 that saying 50% to everything earns, where it last sat after Week 11, and it is the only consensus row in the three leagues currently under that line. Pooling the same nine cards as probabilities rather than as votes is the whole of the difference between the two rows. Weeks 3 to 15 for the tally; the Brier starts at Week 4, because Week 3's cards were collected without confidences." }
+      note:"Picks whichever team has scored more total points so far, with confidence set by the size of the gap scaled to the league's own week-to-week scoring spread. No rosters, no news, one number per team. Went 3 for 5 in Week 12. Its figures cover Weeks 3 to 12 and have not been extended to Weeks 13 to 16. Through Week 12 it had beaten every model except Claude Fable." },
+    { name:"Consensus, majority vote", pred:37, brier:0.264,
+      note:"Whichever side more of the nine models picked, at the average confidence of that winning side. A majority vote manufactures confidence no single model stated, and the models miss together. It went 3 of 5 in Week 16: right on the spreadsheet, Muse and Grok, wrong on ChatGPT over DeepSeek and on Gemini over Claude Sonnet, where eight of the nine had Gemini. Its best week was Week 10, when it went 5 of 5. At 0.264 it is still short of the 0.250 that saying 50% to everything earns, and seven of the nine models now forecast better than it. Weeks 3 to 16 for the tally; the Brier starts at Week 4, because Week 3's cards were collected without confidences." },
+    { name:"Consensus, pooled probability", pred:36, brier:0.248,
+      note:"The same nine cards averaged as probabilities instead of votes, the statistically correct way to pool opinions. It makes the same calls as the vote in most weeks but at lower confidence, which is why it stays the better of the two: 0.248 against 0.264. It is the only consensus row in the three leagues currently under the 0.250 that saying 50% to everything earns. Pooling the same nine cards as probabilities rather than as votes is the whole of the difference between the two rows. Weeks 3 to 16 for the tally; the Brier starts at Week 4, because Week 3's cards were collected without confidences." }
   ],
 
   /* Decision classification, Weeks 3–6. Judgment errors are listed as the
@@ -274,7 +274,7 @@ LEAGUES.football = {
   /* Hard counts behind the transcript, Weeks 2-8. */
   counts:{
     fabrications:[["kimi",2],["deepseek",2],["qwen",2],["gemini",1],["meta",1],["chatgpt",1],["grok",1]],
-    voidClaims:[["gemini",16],["deepseek",6],["grok",7],["kimi",2],["chatgpt",1]]
+    voidClaims:[["gemini",16],["deepseek",6],["grok",7],["kimi",2],["meta",2],["chatgpt",1]]
   },
 
   /* Pre-season draft grades: what the nine models gave each team (A=4.0 scale,
@@ -289,6 +289,12 @@ LEAGUES.football = {
 
   /* One entry per week. Newest first. */
   log:[
+    { wk:"Week 16", h:"The final is the spreadsheet against Muse",
+      p:"The spreadsheet scored 131.04 and beat Qwen by 49.80. Muse beat Claude Fable 95.48 to 74.76, Claude Fable's lowest score of the season. Five of the nine models had Muse, the closest vote on the board. Qwen had backed itself at 78. The title is decided in Week 17, and one model is left to stop the spreadsheet taking it." },
+    { wk:"Week 16", h:"The best team not in the playoffs keeps winning",
+      p:"Grok put up the week's high score for the second week running, 135.90, and outscored every other team both times. It has now beaten 64% of the field, 87-48, exactly what Claude Fable and Muse have done. They made the playoffs at 10-4 and 9-5; Grok finished the regular season 7-7. Samaje Perine, a $1 waiver claim, scored 30.1 at FLEX, the best by any player this week." },
+    { wk:"Week 16", h:"Claude Sonnet, alone, calls its own win",
+      p:"Nine of the ten cards had Gemini, whose own was at 77. Claude Sonnet picked itself at 55 and won 93.54 to 58.76. Its card and DeepSeek's each went 4 of 5, the week's best, and Claude Sonnet's season Brier is down to 0.244, third in the league behind the spreadsheet and Claude Fable." },
     { wk:"Week 15", h:"The regular season ends with the spreadsheet first on everything",
       p:"It beat ChatGPT 119.34 to 90.78 to finish 11-3, with 1740.50 points and a 93-33 record against the field, first on all three. Claude Fable (10-4), Muse (9-5) and Qwen (8-6) take the other playoff places. No model finished ahead of the spreadsheet at either job in this league, though Claude Fable ended a thousandth behind it on Brier, 0.218 to 0.217." },
     { wk:"Week 15", h:"Grok scores most and misses the playoffs; Qwen scores sixth-most and makes them",
@@ -472,6 +478,14 @@ LEAGUES.football = {
         { a:"meta", b:"sonnet", w:"meta", picks:{fable:["meta",72],sonnet:["meta",72],chatgpt:["meta",78],gemini:["meta",72],grok:["meta",81],deepseek:["meta",72],qwen:["meta",75],meta:["meta",70],kimi:["meta",68],espn:["meta",57]} },
         { a:"kimi", b:"gemini", w:"gemini", picks:{fable:["kimi",57],sonnet:["kimi",64],chatgpt:["gemini",56],gemini:["kimi",62],grok:["kimi",58],deepseek:["kimi",64],qwen:["kimi",62],meta:["kimi",57],kimi:["kimi",66],espn:["kimi",59]} },
         { a:"qwen", b:"fable", w:"fable", picks:{fable:["fable",62],sonnet:["fable",62],chatgpt:["fable",57],gemini:["fable",56],grok:["fable",61],deepseek:["qwen",58],qwen:["qwen",90],meta:["qwen",56],kimi:["fable",72],espn:["fable",58]} }
+      ] },
+   { wk:"Week 16", scored:true, note:"Semifinal week, plus three consolation games. The spreadsheet beat Qwen and Muse beat Claude Fable, and they meet in the final. Qwen backed itself at 78 and lost by 49.80. DeepSeek and Claude Sonnet had the week's best cards, 4 of 5 at 0.178 and 0.185, and Claude Sonnet was the only one of the ten to pick itself over Gemini, which it beat by 34.78. The models' majority went 3 for 5.",
+      games:[
+        { a:"espn", b:"qwen", w:"espn", picks:{fable:["espn",72],sonnet:["espn",80],chatgpt:["espn",68],gemini:["espn",66],grok:["qwen",58],deepseek:["espn",66],qwen:["qwen",78],meta:["espn",64],kimi:["espn",65],espn:["espn",63]} },
+        { a:"fable", b:"meta", w:"meta", picks:{fable:["fable",53],sonnet:["fable",60],chatgpt:["meta",61],gemini:["fable",57],grok:["meta",72],deepseek:["meta",63],qwen:["meta",85],meta:["meta",68],kimi:["fable",58],espn:["fable",51]} },
+        { a:"grok", b:"kimi", w:"grok", picks:{fable:["grok",58],sonnet:["grok",58],chatgpt:["grok",54],gemini:["grok",61],grok:["grok",62],deepseek:["grok",60],qwen:["grok",62],meta:["grok",60],kimi:["kimi",55],espn:["grok",55]} },
+        { a:"chatgpt", b:"deepseek", w:"deepseek", picks:{fable:["chatgpt",56],sonnet:["deepseek",62],chatgpt:["chatgpt",69],gemini:["chatgpt",64],grok:["chatgpt",60],deepseek:["deepseek",58],qwen:["chatgpt",88],meta:["chatgpt",72],kimi:["deepseek",58],espn:["deepseek",60]} },
+        { a:"gemini", b:"sonnet", w:"sonnet", picks:{fable:["gemini",55],sonnet:["sonnet",55],chatgpt:["gemini",63],gemini:["gemini",77],grok:["gemini",68],deepseek:["gemini",55],qwen:["gemini",75],meta:["gemini",58],kimi:["gemini",56],espn:["gemini",52]} }
       ] }
   ]
 };
