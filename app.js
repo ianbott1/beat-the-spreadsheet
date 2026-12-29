@@ -635,6 +635,18 @@ function collapseAfter(container, n, labelMore){
 /* ---------- shared league-page helpers (same output on every league page) ---------- */
 function span(ws){ ws = ws||[]; if(!ws.length) return ""; return ws.length===1 ? "Week "+ws[0] : "Weeks "+ws[0]+"–"+ws[ws.length-1]; }
 function weekSpan(L){ return span(L.meta.weeks); }
+/* meta.regularThrough is the last regular-season week. Once a later week is scored, rec
+   stays at the regular season, because playoff opponents are set by seed. */
+function inPlayoffs(L){ var r = L.meta.regularThrough; return r!=null && L.meta.weeks.some(function(w){ return w>r; }); }
+/* share of the other teams' scores beaten over the weeks rec covers, ties as half */
+function regularField(L, t){
+  var r = L.meta.regularThrough, won = 0, n = 0;
+  L.meta.weeks.forEach(function(w,i){
+    if(r!=null && w>r) return;
+    L.teams.forEach(function(o){ if(o===t) return; n++; won += t.scores[i]>o.scores[i] ? 1 : t.scores[i]===o.scores[i] ? 0.5 : 0; });
+  });
+  return won/n;
+}
 /* ledger, dead-start and deviation tables can lag the scores: decisions.weeks says which weeks they cover */
 function ledgerSpan(L){ return span((L.decisions && L.decisions.weeks) || L.meta.weeks); }
 function scoredBoards(L){ return (L.boards||[]).filter(function(b){ return b.scored; }); }
@@ -744,6 +756,7 @@ function fitDraw(svg, draw){
 window.CG = {
   fitDraw:fitDraw,
   el:el, team:team, teamName:teamName, pct:pct, sigil:sigil, nameTag:nameTag, markSvg:markSvg,
+  inPlayoffs:inPlayoffs, regularField:regularField,
   statusPill:statusPill, barChart:barChart, dumbbell:dumbbell, scatter:scatter,
   spark:spark, cellBar:cellBar, bindTip:bindTip, sortable:sortable, collapseAfter:collapseAfter, boardsExplorer:boardsExplorer, raceChart:raceChart, rosterExplorer:rosterExplorer, ledgerTable:ledgerTable, devTable:devTable, countRows:countRows,
   weekSpan:weekSpan, ledgerSpan:ledgerSpan, boardSpan:boardSpan, pickCount:pickCount, cardCount:cardCount, mean:mean,

@@ -6,13 +6,13 @@ function wins(rec){ var p = rec.split("-").map(Number); return {w:p[0], l:p[1], 
 
 function standings(tb, L){
   var head = el("thead"), hr = el("tr");
-  [["",""],["Team",""],["Record","wins"],["Against the field","ap"],["Luck, in wins","luck"],["Points","pf"],["Lineup efficiency","eff"]].forEach(function(h){
+  [["",""],["Team",""],[CG.inPlayoffs(L) ? "Regular season" : "Record","wins"],["Against the field","ap"],["Luck, in wins","luck"],["Points","pf"],["Lineup efficiency","eff"]].forEach(function(h){
     var th = el("th",null,h[0]); if(h[1]) th.dataset.key = h[1]; if(h[0]==="Team") th.className = "name"; hr.appendChild(th);
   });
   head.appendChild(hr); tb.appendChild(head);
   var body = el("tbody");
   L.teams.forEach(function(t){
-    var r = wins(t.rec), field = pct(t.allplay)/100, luck = (r.w + r.t/2) - field*r.g;
+    var r = wins(t.rec), field = pct(t.allplay)/100, luck = (r.w + r.t/2) - CG.regularField(L,t)*r.g;
     var effM = t.eff && t.eff.length ? CG.mean(t.eff) : null;
     var tr = el("tr"); if(team(t.k).isControl) tr.className = "is-control";
     tr.setAttribute("data-wins", r.w + r.t/2);

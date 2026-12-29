@@ -16,6 +16,7 @@ Ian says: "Update the site from docs/rounds/<file>." The session then:
 2. Adds the week to LEAGUES.<sport>: one entry on boards (the week's games, each with its two teams, its winner and
    every forecaster's card); the week number on meta.weeks and the week's score on every team's scores[]; each team's
    rec, pf, pa, allplay, pred, brier; one log entry; any errors; meta.through and meta.status; SITE.updated.
+   In the playoffs leave `rec` alone: it stops at meta.regularThrough (see docs/LAGGING-FIELDS.md).
    Note there is no `results` key: boards plus scores[] is where a week lives.
    The football playoff bracket fills itself in from scores[]; see "The playoff bracket" in docs/LAGGING-FIELDS.md.
 3. Checks the arithmetic by running it, not by eye: records and points for/against derived from the boards and the

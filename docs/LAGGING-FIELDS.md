@@ -562,10 +562,12 @@ styles are in `bracket.css`, which only `football.html` loads. Hockey and
 basketball can use the same thing with a `playoffs` block, the page section and
 that stylesheet. When the final is scored, `statusLabel` needs changing by hand.
 
-**Playoff weeks count in every column.** From Week 16, `rec`, `pf`, `pa`, `allplay`, `pred` and `brier` include the
-playoff week, consolation games and all, which is what `check-data.js` recomputes and what keeps luck (wins against
-field record) on the same games. So `rec` no longer equals ESPN's regular-season standings: the spreadsheet is 12-3
-here and 11-3 there. The bracket's `seeds` keep the regular-season records, and the football page says so under the table.
+**Records stop at the regular season; everything else counts playoff weeks.** Ian's ruling, 29 December 2026: playoff
+opponents are set by seed, not by a fixed schedule, so those wins do not mean the same thing. `rec` and the luck column
+stop at `meta.regularThrough` (15 in football). Luck compares `rec` with play against the field over the same weeks,
+worked out from `scores[]`. `pf`, `pa`, `allplay`, `pred` and `brier` include every scored week, consolation games and
+all. `check-data.js` enforces both halves. Leave football `rec` alone when Week 17 is scored. Hockey and basketball need
+their own `regularThrough` when their playoffs start; without it their records would go on counting.
 
 **Void claims in the free-agent round count too.** In Week 16 Muse tried to add Sean Tucker and Emanuel Wilson after
 other teams had won them on waivers. The chart counts bids on players another team owns, so `counts.voidClaims` has 2

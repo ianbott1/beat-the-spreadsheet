@@ -143,7 +143,7 @@ function sheet(){
     document.getElementById("tnote").textContent = "12 teams · 3 leagues";
   } else {
     var L = LG[mode], R = LB.leagues[mode], N = CG.pickCount(L);
-    H = [["Team",""],["Against the field","wcell"],["Field beaten","n"],["Record","n"],["Brier score","n"],["Picks right","n"],["Points","n"]];
+    H = [["Team",""],["Against the field","wcell"],["Field beaten","n"],[CG.inPlayoffs(L) ? "Regular season" : "Record","n"],["Brier score","n"],["Picks right","n"],["Points","n"]];
     rows = L.teams.map(function(x){ return x.k; }).sort(function(a,b){ return R[b].f-R[a].f; }).map(function(k){
       var x = L.teams.filter(function(q){ return q.k===k; })[0], r = R[k];
       return {k:k, cells:[ who(k), whisker(r.f*100,r.f_lo*100,r.f_hi*100,100,color(k)), pct(r.f), x.rec, r.b!=null ? r.b.toFixed(3) : "—", x.pred+"/"+N, x.pf.toFixed(1) ]}; });

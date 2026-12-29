@@ -105,7 +105,7 @@ function checkLeague(sport, L, TEAMS) {
     const have = P.semis.map(g => g.slice(0, 2).join(' v ')).join(', ');
     if (sd.length !== 4 || new Set(sd).size !== 4 || !sd.every(k => byKey[k])) bad(sport, 'playoff seeds', sd.join(', '), 'four different teams in this league', 'playoffs.seeds');
     if (have !== want) bad(sport, 'semifinal pairings', have, want, '1 v 4 and 2 v 3 from playoffs.seeds');
-    if (weeks[weeks.length - 1] < P.semiWeek) P.seeds.forEach(([k, rec]) => {
+    if (L.meta.regularThrough != null || weeks[weeks.length - 1] < P.semiWeek) P.seeds.forEach(([k, rec]) => {
       if (byKey[k] && byKey[k].rec !== rec) bad(sport, `${k} seed record`, rec, byKey[k].rec, 'the team\'s regular-season rec');
     });
     const won = (a, b, wk, named) => {
@@ -163,6 +163,9 @@ function checkLeague(sport, L, TEAMS) {
   /* ---- records, points for, points against ---- */
   const derived = {};
   keys.forEach(k => { derived[k] = { w: 0, l: 0, t: 0, pa: 0, opps: {} }; });
+  /* rec stops at meta.regularThrough; pa, pf and all-play run through every scored week */
+  const regEnd = L.meta.regularThrough == null ? Infinity : L.meta.regularThrough;
+  const regWeeks = weeks.filter(w => w <= regEnd);
   scored.forEach(b => {
     const i = weeks.indexOf(wkNum(b.wk));
     if (i < 0) return;
@@ -173,7 +176,7 @@ function checkLeague(sport, L, TEAMS) {
       if (sa != null) derived[g.b].pa += sa;
       derived[g.a].opps[wkNum(b.wk)] = g.b;
       derived[g.b].opps[wkNum(b.wk)] = g.a;
-      if (!g.w) return;
+      if (!g.w || wkNum(b.wk) > regEnd) return;
       if (g.w === g.a) { derived[g.a].w++; derived[g.b].l++; }
       else { derived[g.b].w++; derived[g.a].l++; }
     });
@@ -237,8 +240,8 @@ function checkLeague(sport, L, TEAMS) {
       const comp = { w: d.w, l: d.l, t: d.t, hasTie: stored.hasTie || d.t > 0 };
       if (recStr(comp) !== recStr(stored))
         bad(sport, `${t.k} rec`, t.rec, recStr(comp), 'derived from board winners');
-      if (stored.g !== weeks.length)
-        bad(sport, `${t.k} rec games`, stored.g, weeks.length, 'games in record vs weeks scored');
+      if (stored.g !== regWeeks.length)
+        bad(sport, `${t.k} rec games`, stored.g, regWeeks.length, 'games in record vs regular-season weeks scored');
       if (t.pa != null) {
         const comp2 = r2(d.pa);
         if (r2(t.pa) !== comp2)
